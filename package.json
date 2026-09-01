@@ -1,0 +1,33 @@
+{
+  "name": "js-tools-plugin",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:clean": "wp-env reset all",
+    "env:destroy": "wp-env destroy",
+    "wp": "wp-env run cli wp",
+    "test:php": "composer test",
+    "check:php": "composer check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JS-Wordpress/js-tools-plugin.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JS-Wordpress/js-tools-plugin/issues"
+  },
+  "homepage": "https://github.com/JS-Wordpress/js-tools-plugin#readme",
+  "devDependencies": {
+    "@wordpress/env": "^11.14.0"
+  }
+}

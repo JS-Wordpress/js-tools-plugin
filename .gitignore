@@ -1,0 +1,11 @@
+/vendor/
+/node_modules/
+/build/
+/coverage/
+/.wp-env.override.json
+
+.phpunit.result.cache
+.phpstan.cache
+
+.DS_Store
+*.log
