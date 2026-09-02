@@ -19,6 +19,8 @@ final class PluginActivator
             );
         }
 
+        Application::create()->activate();
+
         update_option(
             'js_tools_version',
             JS_TOOLS_VERSION,

@@ -16,15 +16,7 @@ final class TeamModule implements ModuleInterface
     }
 
     public function register(Container $container): void {
-        /*
-         * Später:
-         *
-         * $container->set(
-         *     TeamRepositoryInterface::class,
-         *     fn (): TeamRepositoryInterface =>
-         *         new WordPressTeamRepository()
-         * );
-         */
+        // Later
     }
 
     public function boot(): void {
