@@ -1,0 +1,241 @@
+# Copyright (C) 2026 JS WordPress
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-08T17:25:22+00:00\n"
+"Project-Id-Version: JS Tools 0.1.0-dev\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/js-tools\n"
+"X-Domain: js-tools\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: js-tools.php:3
+#: src/Workspace.php:35
+#: src/Workspace.php:70
+#: src/Workspace.php:110
+#: src/Workspace.php:117
+#: src/Workspace.php:146
+msgid "JS Tools"
+msgstr ""
+
+#. Description of the plugin
+#: js-tools.php:4
+msgid "Account-linked team profiles and a protected team workspace."
+msgstr ""
+
+#. Author of the plugin
+#: js-tools.php:8
+msgid "JS WordPress"
+msgstr ""
+
+#: js-tools.php:28
+msgid "JS Tools cannot start: Composer autoload files are missing. Run composer install in the plugin directory."
+msgstr ""
+
+#: src/Assets.php:12
+msgid "JS Tools frontend build is missing. Run npm run build in the plugin directory."
+msgstr ""
+
+#: src/Assets.php:17
+msgid "JS Tools frontend manifest is invalid. Rebuild the frontend."
+msgstr ""
+
+#: src/Assets.php:28
+msgid "JS Tools frontend manifest has an invalid chunk. Rebuild the frontend."
+msgstr ""
+
+#: src/Assets.php:33
+msgid "JS Tools frontend manifest has an invalid import. Rebuild the frontend."
+msgstr ""
+
+#: src/Assets.php:39
+msgid "JS Tools frontend manifest has an invalid stylesheet. Rebuild the frontend."
+msgstr ""
+
+#: src/Assets.php:46
+msgid "JS Tools frontend stylesheet is missing. Rebuild the frontend."
+msgstr ""
+
+#: src/Assets.php:53
+msgid "JS Tools frontend asset is missing or invalid. Rebuild the frontend."
+msgstr ""
+
+#: src/Plugin.php:31
+msgid "JS Tools team storage is unavailable. Database schema verification or its upgrade lock failed; team reads and writes are disabled. Check database permissions and retry."
+msgstr ""
+
+#: src/Plugin.php:40
+msgid "Activate JS Tools separately for each site, not network-wide."
+msgstr ""
+
+#: src/Plugin.php:44
+msgid "JS Tools schema installation failed. No schema version was advanced. Check database permissions and reactivate the plugin."
+msgstr ""
+
+#: src/RestApi.php:46
+msgid "Sign in again to use JS Tools."
+msgstr ""
+
+#: src/RestApi.php:50
+msgid "You do not have permission to access this resource."
+msgstr ""
+
+#: src/RestApi.php:98
+#: src/RestApi.php:116
+msgid "No profile exists for this team member."
+msgstr ""
+
+#: src/RestApi.php:103
+#: src/RestApi.php:137
+#: src/RestApi.php:158
+#: src/RestApi.php:190
+msgid "This account is no longer a team member."
+msgstr ""
+
+#: src/RestApi.php:113
+msgid "You may only change other team members with the required team permission."
+msgstr ""
+
+#: src/RestApi.php:130
+msgid "displayName, roleTitle and bio must be strings."
+msgstr ""
+
+#: src/RestApi.php:154
+#: src/RestApi.php:223
+msgid "A positive integer revision is required."
+msgstr ""
+
+#: src/RestApi.php:201
+msgid "page must be positive and perPage must be between 1 and 100."
+msgstr ""
+
+#: src/RestApi.php:215
+msgid "A JSON object is required."
+msgstr ""
+
+#: src/Team/Profile.php:36
+msgid "Use valid Unicode text: display name and role title allow at most 100 characters, and biography at most 500 characters."
+msgstr ""
+
+#: src/Team/Profile.php:40
+msgid "A display name is required."
+msgstr ""
+
+#: src/Team/Profile.php:54
+msgid "This profile changed. Reload the current profile before saving or approving it."
+msgstr ""
+
+#: src/Team/ProfilePictures.php:11
+msgid "Choose a JPEG, PNG or WebP profile picture."
+msgstr ""
+
+#: src/Team/ProfilePictures.php:17
+msgid "Use a JPEG, PNG or WebP image under 5 MB and 20 megapixels."
+msgstr ""
+
+#: src/Team/ProfilePictures.php:24
+msgid "This image could not be read. Choose another picture."
+msgstr ""
+
+#: src/Team/ProfilePictures.php:29
+msgid "The profile picture could not be resized."
+msgstr ""
+
+#: src/Team/ProfilePictures.php:33
+#: src/Team/ProfilePictures.php:40
+#: src/Team/ProfilePictures.php:48
+msgid "The profile picture could not be stored."
+msgstr ""
+
+#: src/Team/ProfilePictures.php:46
+msgid "Team profile picture"
+msgstr ""
+
+#: src/Team/Profiles.php:14
+msgid "Team storage is unavailable. Ask an administrator to check the JS Tools database schema."
+msgstr ""
+
+#: src/Team/Profiles.php:37
+msgid "Team member"
+msgstr ""
+
+#: src/Team/Profiles.php:41
+msgid "Could not create the team profile."
+msgstr ""
+
+#: src/Team/Profiles.php:46
+msgid "Could not read the team profile."
+msgstr ""
+
+#: src/Team/Profiles.php:54
+msgid "This account no longer has workspace access."
+msgstr ""
+
+#: src/Team/Profiles.php:65
+msgid "Could not save the team profile."
+msgstr ""
+
+#: src/Team/Profiles.php:68
+msgid "This profile changed. Reload before saving or approving it."
+msgstr ""
+
+#: src/Team/RolePolicy.php:16
+msgid "Head leader"
+msgstr ""
+
+#: src/Team/RolePolicy.php:17
+msgid "Group leader"
+msgstr ""
+
+#: src/Team/RolePolicy.php:18
+msgid "Leader"
+msgstr ""
+
+#: src/Team/RolePolicy.php:19
+msgid "Junior leader"
+msgstr ""
+
+#: src/Team/RolePolicy.php:20
+msgid "Trial leader"
+msgstr ""
+
+#: src/Team/TeamBlock.php:31
+msgid "Team storage is unavailable. Check the JS Tools admin notice."
+msgstr ""
+
+#: src/Team/TeamBlock.php:36
+msgid "Our team"
+msgstr ""
+
+#: src/Workspace.php:40
+msgid "JS Tools workspace is disabled because a WordPress page already uses its path. Change the js_tools_workspace_path filter or rename that page."
+msgstr ""
+
+#: src/Workspace.php:63
+#: src/Workspace.php:101
+msgid "Workspace access denied."
+msgstr ""
+
+#: assets/team-block.js:5
+msgid "Team"
+msgstr ""
+
+#: assets/team-block.js:8
+msgid "Approved public team profiles. Manage profiles and approvals in JS Tools."
+msgstr ""
+
+#: assets/block.json
+msgctxt "block title"
+msgid "Team"
+msgstr ""
+
+#: assets/block.json
+msgctxt "block description"
+msgid "Approved public team profiles."
+msgstr ""

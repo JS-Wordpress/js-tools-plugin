@@ -11,18 +11,14 @@
       "JSTools\\": "src/"
     }
   },
-  "autoload-dev": {
-    "psr-4": {
-      "JSTools\\Tests\\": "tests/"
-    }
-  },
+
   "config": {
     "sort-packages": true,
     "optimize-autoloader": true
   },
   "scripts": {
     "test": "phpunit",
-    "analyse": "phpstan analyse",
+    "analyse": "phpstan analyse --memory-limit=2G",
     "lint": "phpcs",
     "check": [
       "@lint",

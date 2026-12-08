@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<ruleset name="JS Tools">
+	<description>PHP syntax/style baseline; tabs and concrete WordPress integration.</description>
+	<file>js-tools.php</file>
+	<file>src/AppIcons.php</file><file>src/Assets.php</file><file>src/Plugin.php</file><file>src/RestApi.php</file><file>src/Schema.php</file><file>src/Workspace.php</file><file>src/Team</file>
+	<file>tests/php</file>
+	<arg name="extensions" value="php"/>
+	<rule ref="Generic.PHP.Syntax"/>
+	<rule ref="Generic.WhiteSpace.DisallowSpaceIndent"/>
+	<rule ref="Generic.WhiteSpace.DisallowTabIndent"><severity>0</severity></rule>
+	<rule ref="Generic.Files.EndFileNewline"/>
+	<rule ref="Generic.PHP.LowerCaseKeyword"/>
+	<rule ref="Generic.PHP.LowerCaseConstant"/>
+</ruleset>

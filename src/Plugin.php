@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace JSTools;
+
+use JSTools\Team\Profiles;
+use JSTools\Team\TeamBlock;
+
+final class Plugin {
+	public static function boot(): void {
+		global $wpdb;
+		add_action('init', static function (): void {
+			load_plugin_textdomain('js-tools', false, dirname(plugin_basename(JS_TOOLS_FILE)) . '/languages');
+		}, 0);
+		(new \JSTools\Team\RolePolicy())->register();
+		$schema = new Schema($wpdb);
+		$profiles = new Profiles($wpdb, $schema);
+		(new \JSTools\Team\Provisioning($profiles))->register();
+		$workspace = new Workspace(new Assets());
+		$api = new RestApi($profiles, $workspace);
+		$block = new TeamBlock($profiles);
+		$workspace->register();
+		add_action('rest_api_init', [$api, 'register']);
+		add_action('init', [$block, 'register']);
+		add_action('admin_init', static function () use ($schema): void {
+			$schema->ensure();
+		});
+		add_action('admin_notices', static function () use ($schema): void {
+			if (current_user_can('js_tools_manage_settings') && !$schema->ensure()) {
+				echo '<div class="notice notice-error"><p>' . esc_html__('JS Tools team storage is unavailable. Database schema verification or its upgrade lock failed; team reads and writes are disabled. Check database permissions and retry.', 'js-tools') . '</p></div>';
+			}
+		});
+	}
+
+	public static function activate(bool $networkWide = false): void {
+		global $wpdb;
+		load_plugin_textdomain('js-tools', false, dirname(plugin_basename(JS_TOOLS_FILE)) . '/languages');
+		if ($networkWide) {
+			wp_die(esc_html__('Activate JS Tools separately for each site, not network-wide.', 'js-tools'));
+		}
+		(new \JSTools\Team\RolePolicy())->upgrade();
+		if (!(new Schema($wpdb))->ensure()) {
+			wp_die(esc_html__('JS Tools schema installation failed. No schema version was advanced. Check database permissions and reactivate the plugin.', 'js-tools'));
+		}
+	}
+}

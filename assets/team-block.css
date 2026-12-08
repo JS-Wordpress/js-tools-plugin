@@ -1,0 +1,22 @@
+.js-tools-team {
+	color: var(--wp--preset--color--contrast, #172b29);
+}
+.js-tools-team .js-tools-team__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: var(--wp--preset--spacing--40, 1.5rem);
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.js-tools-team .js-tools-team__card {
+	padding: var(--wp--preset--spacing--40, 1.5rem);
+	border: 1px solid currentColor;
+	border-radius: .75rem;
+	background: var(--wp--preset--color--base, #fff);
+	overflow-wrap: anywhere;
+}
+.js-tools-team .js-tools-team__card h3 { margin: 0 0 .5rem; }
+.js-tools-team .js-tools-team__role { font-weight: 600; }
+.js-tools-team .js-tools-team__bio { margin-bottom: 0; line-height: 1.6; }
+.js-tools-team .js-tools-team__picture { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; margin-bottom: 1rem; }

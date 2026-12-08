@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "js-tools/team",
+	"title": "Team",
+	"category": "widgets",
+	"icon": "groups",
+	"description": "Approved public team profiles.",
+	"textdomain": "js-tools",
+	"editorScript": "js-tools-team-editor",
+	"style": "js-tools-team",
+	"supports": {"html": false}
+}

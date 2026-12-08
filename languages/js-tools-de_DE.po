@@ -1,0 +1,286 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: JS Tools 0.1.0-dev\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: js-tools.php:3 src/Workspace.php:35 src/Workspace.php:70
+#: src/Workspace.php:110 src/Workspace.php:117 src/Workspace.php:146
+msgid "JS Tools"
+msgstr "JS Tools"
+
+#: js-tools.php:4
+msgid "Account-linked team profiles and a protected team workspace."
+msgstr ""
+"Mit Benutzerkonten verknüpfte Teamprofile und ein geschützter "
+"Arbeitsbereich."
+
+#: js-tools.php:8
+msgid "JS WordPress"
+msgstr "JS WordPress"
+
+#: js-tools.php:28
+msgid ""
+"JS Tools cannot start: Composer autoload files are missing. Run composer "
+"install in the plugin directory."
+msgstr ""
+"JS Tools kann nicht starten: Die Composer-Autoload-Dateien fehlen. Führe "
+"composer install im Plugin-Verzeichnis aus."
+
+#: src/Assets.php:12
+msgid ""
+"JS Tools frontend build is missing. Run npm run build in the plugin "
+"directory."
+msgstr ""
+"Der Frontend-Build von JS Tools fehlt. Führe npm run build im Plugin-"
+"Verzeichnis aus."
+
+#: src/Assets.php:17
+msgid "JS Tools frontend manifest is invalid. Rebuild the frontend."
+msgstr ""
+"Das Frontend-Manifest von JS Tools ist ungültig. Erstelle den Frontend-Build"
+" erneut."
+
+#: src/Assets.php:28
+msgid "JS Tools frontend manifest has an invalid chunk. Rebuild the frontend."
+msgstr ""
+"Das Frontend-Manifest von JS Tools enthält einen ungültigen Dateieintrag. "
+"Erstelle den Frontend-Build erneut."
+
+#: src/Assets.php:33
+msgid ""
+"JS Tools frontend manifest has an invalid import. Rebuild the frontend."
+msgstr ""
+"Das Frontend-Manifest von JS Tools enthält einen ungültigen Import. Erstelle"
+" den Frontend-Build erneut."
+
+#: src/Assets.php:39
+msgid ""
+"JS Tools frontend manifest has an invalid stylesheet. Rebuild the frontend."
+msgstr ""
+"Das Frontend-Manifest von JS Tools enthält einen ungültigen Stylesheet-"
+"Eintrag. Erstelle den Frontend-Build erneut."
+
+#: src/Assets.php:46
+msgid "JS Tools frontend stylesheet is missing. Rebuild the frontend."
+msgstr ""
+"Das Frontend-Stylesheet von JS Tools fehlt. Erstelle den Frontend-Build "
+"erneut."
+
+#: src/Assets.php:53
+msgid "JS Tools frontend asset is missing or invalid. Rebuild the frontend."
+msgstr ""
+"Eine Frontend-Datei von JS Tools fehlt oder ist ungültig. Erstelle den "
+"Frontend-Build erneut."
+
+#: src/Plugin.php:31
+msgid ""
+"JS Tools team storage is unavailable. Database schema verification or its "
+"upgrade lock failed; team reads and writes are disabled. Check database "
+"permissions and retry."
+msgstr ""
+"Der Teamspeicher von JS Tools ist nicht verfügbar. Die Prüfung des "
+"Datenbankschemas oder dessen Aktualisierungssperre ist fehlgeschlagen. "
+"Teamdaten können nicht gelesen oder gespeichert werden. Prüfe die "
+"Datenbankberechtigungen und versuche es erneut."
+
+#: src/Plugin.php:40
+msgid "Activate JS Tools separately for each site, not network-wide."
+msgstr ""
+"Aktiviere JS Tools für jede Website einzeln, nicht für das gesamte Netzwerk."
+
+#: src/Plugin.php:44
+msgid ""
+"JS Tools schema installation failed. No schema version was advanced. Check "
+"database permissions and reactivate the plugin."
+msgstr ""
+"Die Installation des JS-Tools-Datenbankschemas ist fehlgeschlagen. Die "
+"Schemaversion wurde nicht erhöht. Prüfe die Datenbankberechtigungen und "
+"aktiviere das Plugin erneut."
+
+#: src/RestApi.php:46
+msgid "Sign in again to use JS Tools."
+msgstr "Melde dich erneut an, um JS Tools zu verwenden."
+
+#: src/RestApi.php:50
+msgid "You do not have permission to access this resource."
+msgstr "Du hast keine Berechtigung, auf diese Daten zuzugreifen."
+
+#: src/RestApi.php:98 src/RestApi.php:116
+msgid "No profile exists for this team member."
+msgstr "Für dieses Teammitglied ist kein Profil vorhanden."
+
+#: src/RestApi.php:103 src/RestApi.php:137 src/RestApi.php:158
+#: src/RestApi.php:190
+msgid "This account is no longer a team member."
+msgstr "Dieses Benutzerkonto ist kein Teammitglied mehr."
+
+#: src/RestApi.php:113
+msgid ""
+"You may only change other team members with the required team permission."
+msgstr ""
+"Du darfst nur mit der erforderlichen Teamberechtigung andere Teammitglieder "
+"bearbeiten."
+
+#: src/RestApi.php:130
+msgid "displayName, roleTitle and bio must be strings."
+msgstr "displayName, roleTitle und bio müssen Zeichenketten sein."
+
+#: src/RestApi.php:154 src/RestApi.php:223
+msgid "A positive integer revision is required."
+msgstr "Eine positive ganze Zahl als Revisionsnummer ist erforderlich."
+
+#: src/RestApi.php:201
+msgid "page must be positive and perPage must be between 1 and 100."
+msgstr "page muss positiv sein und perPage muss zwischen 1 und 100 liegen."
+
+#: src/RestApi.php:215
+msgid "A JSON object is required."
+msgstr "Ein JSON-Objekt ist erforderlich."
+
+#: src/Team/Profile.php:36
+msgid ""
+"Use valid Unicode text: display name and role title allow at most 100 "
+"characters, and biography at most 500 characters."
+msgstr ""
+"Verwende gültigen Unicode-Text: Anzeigename und Aufgabe erlauben jeweils "
+"höchstens 100 Zeichen, die Beschreibung höchstens 500 Zeichen."
+
+#: src/Team/Profile.php:40
+msgid "A display name is required."
+msgstr "Ein Anzeigename ist erforderlich."
+
+#: src/Team/Profile.php:54
+msgid ""
+"This profile changed. Reload the current profile before saving or approving "
+"it."
+msgstr ""
+"Dieses Profil wurde geändert. Lade den aktuellen Stand, bevor du es "
+"speicherst oder freigibst."
+
+#: src/Team/ProfilePictures.php:11
+msgid "Choose a JPEG, PNG or WebP profile picture."
+msgstr "Wähle ein Profilbild im JPEG-, PNG- oder WebP-Format."
+
+#: src/Team/ProfilePictures.php:17
+msgid "Use a JPEG, PNG or WebP image under 5 MB and 20 megapixels."
+msgstr "Verwende ein JPEG-, PNG- oder WebP-Bild unter 5 MB und 20 Megapixeln."
+
+#: src/Team/ProfilePictures.php:24
+msgid "This image could not be read. Choose another picture."
+msgstr "Dieses Bild konnte nicht gelesen werden. Wähle ein anderes Bild."
+
+#: src/Team/ProfilePictures.php:29
+msgid "The profile picture could not be resized."
+msgstr "Die Größe des Profilbilds konnte nicht angepasst werden."
+
+#: src/Team/ProfilePictures.php:33 src/Team/ProfilePictures.php:40
+#: src/Team/ProfilePictures.php:48
+msgid "The profile picture could not be stored."
+msgstr "Das Profilbild konnte nicht gespeichert werden."
+
+#: src/Team/ProfilePictures.php:46
+msgid "Team profile picture"
+msgstr "Teamprofilbild"
+
+#: src/Team/Profiles.php:14
+msgid ""
+"Team storage is unavailable. Ask an administrator to check the JS Tools "
+"database schema."
+msgstr ""
+"Der Teamspeicher ist nicht verfügbar. Bitte eine Administratorin oder einen "
+"Administrator, das Datenbankschema von JS Tools zu prüfen."
+
+#: src/Team/Profiles.php:37
+msgid "Team member"
+msgstr "Teammitglied"
+
+#: src/Team/Profiles.php:41
+msgid "Could not create the team profile."
+msgstr "Das Teamprofil konnte nicht erstellt werden."
+
+#: src/Team/Profiles.php:46
+msgid "Could not read the team profile."
+msgstr "Das Teamprofil konnte nicht geladen werden."
+
+#: src/Team/Profiles.php:54
+msgid "This account no longer has workspace access."
+msgstr "Dieses Benutzerkonto hat keinen Zugriff mehr auf den Arbeitsbereich."
+
+#: src/Team/Profiles.php:65
+msgid "Could not save the team profile."
+msgstr "Das Teamprofil konnte nicht gespeichert werden."
+
+#: src/Team/Profiles.php:68
+msgid "This profile changed. Reload before saving or approving it."
+msgstr ""
+"Dieses Profil wurde geändert. Lade es erneut, bevor du es speicherst oder "
+"freigibst."
+
+#: src/Team/RolePolicy.php:16
+msgid "Head leader"
+msgstr "Hauptleiter"
+
+#: src/Team/RolePolicy.php:17
+msgid "Group leader"
+msgstr "Gruppenleiter"
+
+#: src/Team/RolePolicy.php:18
+msgid "Leader"
+msgstr "Leiter"
+
+#: src/Team/RolePolicy.php:19
+msgid "Junior leader"
+msgstr "Minileiter"
+
+#: src/Team/RolePolicy.php:20
+msgid "Trial leader"
+msgstr "Schnupperleiter"
+
+#: src/Team/TeamBlock.php:31
+msgid "Team storage is unavailable. Check the JS Tools admin notice."
+msgstr ""
+"Der Teamspeicher ist nicht verfügbar. Beachte den Hinweis in der JS-Tools-"
+"Administration."
+
+#: src/Team/TeamBlock.php:36
+msgid "Our team"
+msgstr "Unser Team"
+
+#: src/Workspace.php:40
+msgid ""
+"JS Tools workspace is disabled because a WordPress page already uses its "
+"path. Change the js_tools_workspace_path filter or rename that page."
+msgstr ""
+"Der JS-Tools-Arbeitsbereich ist deaktiviert, da bereits eine WordPress-Seite"
+" diesen Pfad verwendet. Passe den Filter js_tools_workspace_path an oder "
+"benenne die Seite um."
+
+#: src/Workspace.php:63 src/Workspace.php:101
+msgid "Workspace access denied."
+msgstr "Zugriff auf den Arbeitsbereich verweigert."
+
+#: assets/team-block.js:5
+msgid "Team"
+msgstr "Team"
+
+#: assets/team-block.js:8
+msgid ""
+"Approved public team profiles. Manage profiles and approvals in JS Tools."
+msgstr ""
+"Freigegebene öffentliche Teamprofile. Verwalte Profile und Freigaben in JS "
+"Tools."
+
+#: assets/block.json
+msgctxt "block title"
+msgid "Team"
+msgstr "Team"
+
+#: assets/block.json
+msgctxt "block description"
+msgid "Approved public team profiles."
+msgstr "Freigegebene öffentliche Teamprofile."

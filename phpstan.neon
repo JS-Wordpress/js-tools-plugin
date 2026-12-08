@@ -1,0 +1,19 @@
+parameters:
+	treatPhpDocTypesAsCertain: false
+	dynamicConstantNames:
+		- ABSPATH
+	phpVersion: 80200
+	level: 5
+	paths:
+		- src/AppIcons.php
+		- src/Assets.php
+		- src/Plugin.php
+		- src/RestApi.php
+		- src/Schema.php
+		- src/Workspace.php
+		- src/Team
+		- js-tools.php
+	scanFiles:
+		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+	bootstrapFiles:
+		- tests/php/constants.php
