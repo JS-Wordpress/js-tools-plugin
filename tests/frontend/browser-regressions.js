@@ -15,13 +15,15 @@ function nav(path) {
 function route() { return location.hash ? location.hash.slice(1) : location.pathname.replace('/subdir/workspace', '') || '/'; }
 function input(selector, value) {
 	const element = document.querySelector(selector);
-	const prototype = element instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+	assert(element, `Input exists: ${selector}`);
+	const prototype = element instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : element instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
 	Object.getOwnPropertyDescriptor(prototype, 'value').set.call(element, value);
-	element.dispatchEvent(new Event('input', {bubbles: true}));
+	element.dispatchEvent(new Event(element instanceof HTMLSelectElement ? 'change' : 'input', {bubbles: true}));
 }
 async function control(query = '') { return (await fetch(`/fixture-control${query}`)).json(); }
 async function edit() {
-	if (route() !== '/team') { nav('/team'); await waitFor(() => document.querySelector('.jt-team-table'), 'team'); }
+	if (route() !== '/team') nav('/team');
+	await waitFor(() => document.querySelector('.jt-team-table'), 'team');
 	const link = document.querySelector('a[aria-label="Edit profile for Reviewed member"]');
 	assert(link, 'Other-member Edit link'); link.click();
 	await waitFor(() => document.querySelector('#jt-display-name'), 'managed editor');
@@ -41,7 +43,8 @@ export async function reviewRegression() {
 	let dialog = document.querySelector('dialog');
 	const state = await control();
 	assert(dialog.textContent.includes(state.member.displayName), 'Complete display name reviewed');
-	assert(dialog.textContent.includes(state.member.roleTitle), 'Complete responsibility reviewed');
+	assert(dialog.textContent.includes('Leader') && dialog.textContent.includes('Circle profile') && dialog.textContent.includes('Theme default'), 'Canonical role, photo layout and accent reviewed');
+	assert(!('roleTitle' in state.member), 'No redundant responsibility field in profile');
 	assert([...dialog.querySelectorAll('dd')].some(field => field.textContent === state.member.bio), 'Complete biography reviewed without truncation');
 	assert(document.activeElement.textContent === 'Cancel', 'Cancel receives initial keyboard focus');
 	assert(!state.calls.some(call => call.method === 'POST'), 'Review never approves implicitly');
@@ -71,7 +74,7 @@ export async function navigationRegression(failure = '') {
 	const originalName = document.querySelector('#jt-display-name').value;
 	const draft = '😀'.repeat(100);
 	input('#jt-display-name', draft);
-	input('#jt-role-title', '😀'.repeat(100));
+	assert(!document.querySelector('#jt-role-title'), 'Redundant responsibility input removed');
 	input('#jt-bio', '😀'.repeat(500));
 	await waitFor(() => !button('Save changes').disabled, 'Unicode draft');
 	assert(document.querySelector('#jt-display-name').value === draft, '100 astral name code points are not clipped');
@@ -109,9 +112,46 @@ export async function navigationRegression(failure = '') {
 	nav(target); await waitFor(() => document.querySelector('dialog[open]'), 'confirm navigation');
 	click('Discard draft and leave', document.querySelector('dialog'));
 	await waitFor(() => route() === target && !document.querySelector('#jt-display-name'), 'confirmed discard route');
-	assert(!unloadProtected(), 'Discard removes unload guard');
+	await waitFor(() => !unloadProtected(), 'discard removes unload guard');
 	await control('?failure=');
 	return [`${failure || 'dirty'}: Overview/Team cancellation preserves draft and revision state`, `${failure || 'dirty'}: back cancellation`, `${failure || 'dirty'}: explicit discard to ${target}`, `${failure || 'dirty'}: browser unload listener`];
+}
+
+export async function appearanceRegression({failure, upload = false}) {
+	await edit();
+	const initial = await control();
+	document.querySelector('input[value="portrait"]').click();
+	input('#jt-card-color', 'blue');
+	if (upload) {
+		const canvas = document.createElement('canvas'); canvas.width = 2; canvas.height = 3;
+		const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+		const files = new DataTransfer(); files.items.add(new File([blob], 'synthetic-portrait.png', {type: 'image/png'}));
+		const field = document.querySelector('#jt-picture'); field.files = files.files;
+		field.dispatchEvent(new Event('change', {bubbles: true}));
+	}
+	const label = upload ? 'Upload picture' : 'Save appearance';
+	await waitFor(() => button(label) && !button(label).disabled, 'appearance draft');
+	await control(`?failure=${failure}`); click(label);
+	await waitFor(() => button('Load server version'), 'appearance verification required');
+	assert(document.querySelector('#jt-card-color').matches(':disabled') && button(label).matches(':disabled'), 'Uncertain appearance blocks another write');
+	assert(document.querySelector('#jt-card-color').value === 'blue' && document.querySelector('input[value="portrait"]').checked, 'Local appearance draft survives failed write/readback');
+	const state = await control();
+	const writes = state.calls.filter(call => call.path === 'team/2/picture');
+	assert(writes.length === 1 && Number(writes[0].body.revision) === initial.member.revision, 'Appearance uses original revision without blind replay');
+	assert(writes[0].method === (upload ? 'POST' : 'PATCH') && writes[0].body.pictureStyle === 'portrait' && writes[0].body.cardColor === 'blue', 'Correct appearance payload and method');
+	if (upload) assert(writes[0].body.picture.type === 'image/png', 'Upload includes selected multipart picture');
+	nav('/team'); await waitFor(() => document.querySelector('dialog[open]'), 'appearance navigation guard');
+	click('Keep editing', document.querySelector('dialog'));
+	await waitFor(() => !document.querySelector('dialog'), 'keep appearance draft');
+	assert(route() === '/team/2' && unloadProtected(), 'Uncertain appearance remains guarded');
+	await control('?failure='); click('Load server version');
+	await waitFor(() => !document.querySelector('.jt-reconcile') && !document.querySelector('#jt-card-color').matches(':disabled'), 'canonical appearance reload');
+	assert(document.querySelector('#jt-card-color').value === (failure === 'conflict' ? '' : 'blue'), 'Canonical appearance replaces local draft');
+	await waitFor(() => !unloadProtected(), 'canonical read removes unload guard');
+	assert(document.querySelector('#jt-picture').files.length === 0, 'Canonical read clears pending upload');
+	assert((await control()).calls.filter(call => call.path === 'team/2/picture').length === 1, 'Canonical reload never resends a write');
+	const scenario = `${upload ? 'upload' : 'appearance'} ${failure}`;
+	return [`${scenario}: revisioned payload`, `${scenario}: draft retained and replay blocked`, `${scenario}: navigation protected`, `${scenario}: canonical recovery without replay`];
 }
 
 export async function policyRegression(mode) {

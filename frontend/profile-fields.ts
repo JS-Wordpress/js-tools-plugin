@@ -1,4 +1,4 @@
-export const profileLimits = { displayName: 100, roleTitle: 100, bio: 500 } as const;
+export const profileLimits = { displayName: 100, bio: 500 } as const;
 
 // Match the server's Unicode code-point limits, not HTML maxlength's UTF-16 units.
 export function codePointLength(value: string): number {

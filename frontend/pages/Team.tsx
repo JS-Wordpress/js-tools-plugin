@@ -91,7 +91,7 @@ export default function Team({ api, session }: { api: Api; session: Session }) {
 			{team.loading ? <Loading /> : data && data.members.length === 0 ? <div className="jt-empty"><h3>{t('team.emptyTitle')}</h3><p>{t('team.emptyDescription')}</p></div> : data && <table className="jt-team-table" role="table">
 				<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{t('team.person')}</th><th scope="col" role="columnheader">{t('team.status')}</th>{(session.capabilities.editTeam || session.capabilities.approveTeam) && <th scope="col" role="columnheader"><span className="jt-sr-only">{t('team.action')}</span></th>}</tr></thead>
 				<tbody role="rowgroup">{data.members.map((member) => <tr key={member.userId} role="row">
-					<td role="cell"><div className="jt-person"><Avatar name={member.displayName} src={member.pictureUrl} /><div><strong>{member.displayName}</strong><TeamRoleBadge role={member.teamRole} /><span className="jt-muted">{member.roleTitle || t('team.noRole')}</span></div></div></td>
+					<td role="cell"><div className="jt-person"><Avatar name={member.displayName} src={member.pictureUrl} /><div><strong>{member.displayName}</strong><TeamRoleBadge role={member.teamRole} /></div></div></td>
 					<td role="cell"><StatusBadge status={member.status} /></td>
 					{(session.capabilities.editTeam || session.capabilities.approveTeam) && <td role="cell" className="jt-row-action">{session.capabilities.editTeam && member.userId !== session.user.id && <Link className="jt-button jt-button--secondary" to={`/team/${member.userId}`} aria-label={t('team.editLabel', { name: member.displayName })}>{t('team.edit')}</Link>}{session.capabilities.approveTeam && member.userId !== session.user.id && member.status === 'pending' && <button type="button" className="jt-button jt-button--secondary" disabled={approving !== null || needsVerification} onClick={() => startReview(member)} aria-label={t('team.reviewLabel', { name: member.displayName })}>
 						{t('team.review')}
@@ -114,7 +114,8 @@ export default function Team({ api, session }: { api: Api; session: Session }) {
 			<dl className="jt-review-fields">
 				<dt>{t('team.person')}</dt><dd>{review.displayName}</dd>
 				<dt>{t('team.role')}</dt><dd><TeamRoleBadge role={review.teamRole} /></dd>
-				<dt>{t('profile.role')}</dt><dd>{review.roleTitle || t('team.noRole')}</dd>
+				<dt>{t('card.style')}</dt><dd>{t(review.pictureStyle === 'portrait' ? 'card.portrait' : 'card.circle')}</dd>
+				<dt>{t('card.color')}</dt><dd>{session.site.colors?.find(color => color.slug === review.cardColor)?.name || t('card.defaultColor')}</dd>
 				<dt>{t('profile.bio')}</dt><dd>{review.bio || t('team.noBio')}</dd>
 			</dl>
 			<div className="jt-form-actions">

@@ -46,9 +46,9 @@ test('only user preference selection falls back, using exact, base, then English
 
 test('profile limits count Unicode code points, allowing astral characters without HTML UTF-16 clipping', () => {
 	assert.equal(codePointLength('😀é中'), 3);
-	const draft = {displayName: '😀'.repeat(100), roleTitle: '中'.repeat(100), bio: '𐐀'.repeat(500)};
+	const draft = {displayName: '😀'.repeat(100), bio: '𐐀'.repeat(500)};
 	assert.equal(profileWithinLimits(draft), true);
-	for (const field of ['displayName', 'roleTitle', 'bio']) {
+	for (const field of ['displayName', 'bio']) {
 		assert.equal(profileWithinLimits({...draft, [field]: draft[field] + '😀'}), false, field);
 	}
 	// A combining mark is its own code point, matching the server rather than grapheme clusters.

@@ -6,7 +6,7 @@ namespace {
 
 	final class TestState {
 		public static array $access = [12 => true, 13 => false];
-		public static array $options = ['js_tools_schema_version' => 3];
+		public static array $options = ['js_tools_schema_version' => 4];
 		public static string $home = 'https://test-only.invalid/subdirectory';
 		public static string $workspacePath = 'intern';
 		public static bool $pageConflict = false;
@@ -15,8 +15,11 @@ namespace {
 		public static array $capabilities = ['js_tools_access_workspace' => true];
 		public static string $locale = 'de_DE';
 		public static array $userQueries = [];
+		public static array $imageUrlSizes = [];
+		public static array $globalColors = [];
 		public static array $scheduled = [];
 		public static array $hooks = [];
+		public static array $restRoutes = [];
 		public static array $users = [];
 		public static ?array $userMetaCache = null;
 		public static ?\Closure $afterUserRead = null;
@@ -33,6 +36,18 @@ namespace {
 			TestState::$installationDb->teamRoleColumn = true;
 			foreach (TestState::$installationDb->rows as &$row) {
 				$row += ['team_role' => null, 'picture_id' => 0];
+			}
+		}
+		if (TestState::$installationError === '' && str_contains($sql, "picture_style varchar(12) NOT NULL DEFAULT 'circle'")) {
+			TestState::$installationDb->pictureStyleColumn = true;
+			foreach (TestState::$installationDb->rows as &$row) {
+				$row += ['picture_style' => 'circle'];
+			}
+		}
+		if (TestState::$installationError === '' && str_contains($sql, "card_color varchar(64) NOT NULL DEFAULT ''")) {
+			TestState::$installationDb->cardColorColumn = true;
+			foreach (TestState::$installationDb->rows as &$row) {
+				$row += ['card_color' => ''];
 			}
 		}
 		return [];
@@ -88,6 +103,8 @@ namespace {
 		public string $method = 'GET';
 		public function get_param(string $key): mixed { return $this->params[$key] ?? null; }
 		public function get_method(): string { return $this->method; }
+		public function has_param(string $key): bool { return array_key_exists($key, $this->params); }
+		public function get_file_params(): array { throw new \LogicException('File processing was reached unexpectedly.'); }
 		public function get_json_params(): array {
 			return $this->body;
 		}
@@ -112,6 +129,8 @@ namespace {
 		public bool $validSchema = true;
 		public bool $statusIndex = true;
 		public bool $teamRoleColumn = true;
+		public bool $pictureStyleColumn = true;
+		public bool $cardColorColumn = true;
 		public bool $roleSyncConflict = false;
 		public bool $failWrite = false;
 		public bool $failRead = false;
@@ -145,8 +164,10 @@ namespace {
 		public function get_results(string $sql, mixed $output): array {
 			$this->last_error = '';
 			if (str_starts_with($sql, 'SHOW COLUMNS')) {
-				$fields = ['user_id' => 'bigint unsigned', 'display_name' => 'varchar(200)', 'role_title' => 'varchar(200)', 'bio' => 'text', 'status' => 'varchar(20)', 'revision' => 'bigint unsigned', 'picture_id' => 'bigint unsigned'];
+				$fields = ['user_id' => 'bigint unsigned', 'display_name' => 'varchar(200)', 'bio' => 'text', 'status' => 'varchar(20)', 'revision' => 'bigint unsigned', 'picture_id' => 'bigint unsigned'];
 				if ($this->teamRoleColumn) { $fields['team_role'] = 'varchar(32)'; }
+				if ($this->pictureStyleColumn) { $fields['picture_style'] = 'varchar(12)'; }
+				if ($this->cardColorColumn) { $fields['card_color'] = 'varchar(64)'; }
 				return $this->validSchema ? array_map(static fn(string $name, string $type): array => ['Field' => $name, 'Type' => $type, 'Null' => $name === 'team_role' ? 'YES' : 'NO'], array_keys($fields), $fields) : [];
 			}
 			if (str_starts_with($sql, 'SHOW INDEX')) {
@@ -179,7 +200,7 @@ namespace {
 				++$this->rows[$id]['revision'];
 				return 1;
 			}
-			if (preg_match("/^INSERT INTO \\w+ \\(user_id, display_name, role_title, bio, status, revision, team_role\\) VALUES \\(([0-9]+), '((?:[^']|'')*)', '', '', 'pending', 1, '([^']*)'\\) ON DUPLICATE KEY UPDATE user_id = user_id$/", $sql, $matches)) {
+			if (preg_match("/^INSERT INTO \\w+ \\(user_id, display_name, bio, status, revision, team_role\\) VALUES \\(([0-9]+), '((?:[^']|'')*)', '', 'pending', 1, '([^']*)'\\) ON DUPLICATE KEY UPDATE user_id = user_id$/", $sql, $matches)) {
 				$id = (int) $matches[1];
 				if ($this->beforeProfileInsert !== null) {
 					$interleave = $this->beforeProfileInsert;
@@ -187,7 +208,7 @@ namespace {
 					$interleave();
 				}
 				if (isset($this->rows[$id])) { return 0; }
-				$this->rows[$id] = ['user_id' => $id, 'display_name' => str_replace("''", "'", $matches[2]), 'role_title' => '', 'bio' => '', 'status' => 'pending', 'revision' => 1, 'picture_id' => 0, 'team_role' => $matches[3]];
+				$this->rows[$id] = ['user_id' => $id, 'display_name' => str_replace("''", "'", $matches[2]), 'bio' => '', 'status' => 'pending', 'revision' => 1, 'picture_id' => 0, 'picture_style' => 'circle', 'card_color' => '', 'team_role' => $matches[3]];
 				return 1;
 			}
 			throw new LogicException('Unsupported synthetic SQL: ' . $sql);
@@ -224,6 +245,11 @@ namespace {
 }
 
 namespace JSTools {
+	function register_rest_route(string $namespace, string $route, array $args): bool {
+		\TestState::$restRoutes[$namespace . $route] = $args;
+		return true;
+	}
+	function add_filter(string $hook, callable $callback, int $priority = 10, int $arguments = 1): void { \TestState::$hooks[$hook] = [$callback, $arguments]; }
 	function wp_get_current_user(): \WP_User { return \JSTools\Team\wp_get_current_user(); }
 	function get_bloginfo(string $key): string { return 'Test-only site'; }
 	function admin_url(): string { return 'https://test-only.invalid/wp-admin/'; }
@@ -290,7 +316,12 @@ namespace JSTools {
 }
 
 namespace JSTools\Team {
+	function wp_get_global_settings(array $path): array {
+		if ($path !== ['color']) { throw new \LogicException('Only global color settings are expected.'); }
+		return \TestState::$globalColors;
+	}
 	function wp_get_attachment_image_url(int $id, string $size): string|false {
+		\TestState::$imageUrlSizes[$id] = $size;
 		return $id > 0 ? 'https://test-only.invalid/portraits/' . $id . '.jpg' : false;
 	}
 	function wp_get_current_user(): \WP_User { return get_userdata(\TestState::$currentUser) ?: new \WP_User(); }

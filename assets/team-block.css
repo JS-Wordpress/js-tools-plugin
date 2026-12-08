@@ -1,22 +1,91 @@
 .js-tools-team {
-	color: var(--wp--preset--color--contrast, #172b29);
+	--js-team-default-accent: var(--wp--preset--color--blue, var(--wp--preset--color--primary, currentColor));
+	--js-team-accent: var(--js-team-default-accent);
+	--js-team-surface: var(--wp--preset--color--base, var(--wp--preset--color--white, Canvas));
+	--js-team-border: var(--wp--preset--color--border, color-mix(in srgb, currentColor 14%, transparent));
+	color: inherit;
 }
 .js-tools-team .js-tools-team__list {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-	gap: var(--wp--preset--spacing--40, 1.5rem);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+	gap: var(--wp--preset--spacing--30, 1.25rem);
 	list-style: none;
 	padding: 0;
 	margin: 0;
 }
 .js-tools-team .js-tools-team__card {
-	padding: var(--wp--preset--spacing--40, 1.5rem);
-	border: 1px solid currentColor;
-	border-radius: .75rem;
-	background: var(--wp--preset--color--base, #fff);
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid color-mix(in srgb, var(--js-team-accent) 14%, var(--js-team-border));
+	border-radius: 1.25rem;
+	background: color-mix(in srgb, var(--js-team-accent) 8%, var(--js-team-surface));
+	box-shadow: 0 .25rem 1rem color-mix(in srgb, currentColor 4%, transparent);
+	overflow: hidden;
 	overflow-wrap: anywhere;
 }
-.js-tools-team .js-tools-team__card h3 { margin: 0 0 .5rem; }
-.js-tools-team .js-tools-team__role { font-weight: 600; }
-.js-tools-team .js-tools-team__bio { margin-bottom: 0; line-height: 1.6; }
-.js-tools-team .js-tools-team__picture { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; margin-bottom: 1rem; }
+.js-tools-team .js-tools-team__media {
+	display: grid;
+	place-items: center;
+	min-width: 0;
+	background: transparent;
+}
+.js-tools-team .js-tools-team__card--circle .js-tools-team__media {
+	flex: 1;
+	min-height: 12.5rem;
+	padding: 2rem 1.5rem 1.25rem;
+}
+.js-tools-team .js-tools-team__card--circle .js-tools-team__picture,
+.js-tools-team .js-tools-team__initials {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 8rem;
+	height: 8rem;
+	margin: 0;
+	border: .25rem solid var(--js-team-surface);
+	border-radius: 50%;
+	object-fit: cover;
+	background: color-mix(in srgb, var(--js-team-accent) 20%, var(--js-team-surface));
+}
+.js-tools-team .js-tools-team__initials {
+	font-size: 2.5rem;
+	font-weight: 650;
+	text-transform: uppercase;
+}
+.js-tools-team .js-tools-team__card--portrait .js-tools-team__media {
+	position: relative;
+	aspect-ratio: 5 / 6;
+	margin: 1rem 1rem 0;
+	border-radius: .85rem;
+	overflow: hidden;
+}
+.js-tools-team .js-tools-team__card--portrait .js-tools-team__picture {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	margin: 0;
+	border-radius: 0;
+	object-fit: cover;
+	object-position: center 35%;
+}
+.js-tools-team .js-tools-team__body { padding: 1.25rem 1.5rem 1.5rem; }
+.js-tools-team .js-tools-team__card--circle .js-tools-team__body { text-align: center; padding-top: .75rem; }
+.js-tools-team .js-tools-team__name { margin: 0; color: inherit; font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.25; }
+.js-tools-team .js-tools-team__role {
+	display: inline-block;
+	max-width: 100%;
+	margin: .75rem 0 0;
+	padding: .35rem .75rem;
+	border-radius: 100vmax;
+	background: var(--js-team-surface);
+	font-size: .8rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+.js-tools-team .js-tools-team__bio { margin: 1rem 0 0; font-size: .92rem; line-height: 1.65; }

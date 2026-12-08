@@ -34,12 +34,12 @@ final class Profiles {
 			if (preg_match('/[^\s\p{Z}]/u', $name) !== 1) {
 				$name = __('Team member', 'js-tools');
 			}
-			$result = $this->db->query($this->db->prepare("INSERT INTO {$table} (user_id, display_name, role_title, bio, status, revision, team_role) VALUES (%d, %s, '', '', 'pending', 1, %s) ON DUPLICATE KEY UPDATE user_id = user_id", $userId, $name, $role));
+			$result = $this->db->query($this->db->prepare("INSERT INTO {$table} (user_id, display_name, bio, status, revision, team_role) VALUES (%d, %s, '', 'pending', 1, %s) ON DUPLICATE KEY UPDATE user_id = user_id", $userId, $name, $role));
 			if ($result === false) {
 				throw new \RuntimeException(__('Could not create the team profile.', 'js-tools'));
 			}
 			if ($result === 1) {
-				return new Profile($userId, $name, '', '', 'pending', 1, 0, $role);
+				return new Profile($userId, $name, '', 'pending', 1, 0, $role);
 			}
 			// Another creator won: re-read before a fresh sample, without another insert.
 			return $this->get($userId);
@@ -83,12 +83,13 @@ final class Profiles {
 		}
 		$result = $this->db->update($this->schema->table(), [
 			'display_name' => $profile->displayName,
-			'role_title' => $profile->roleTitle,
 			'bio' => $profile->bio,
 			'status' => $profile->status,
 			'revision' => $profile->revision,
 			'picture_id' => $profile->pictureId,
-		], ['user_id' => $profile->userId, 'revision' => $expectedRevision, 'team_role' => $profile->teamRole], ['%s', '%s', '%s', '%s', '%d', '%d'], ['%d', '%d', '%s']);
+			'picture_style' => $profile->pictureStyle,
+			'card_color' => $profile->cardColor,
+		], ['user_id' => $profile->userId, 'revision' => $expectedRevision, 'team_role' => $profile->teamRole], ['%s', '%s', '%s', '%d', '%d', '%s', '%s'], ['%d', '%d', '%s']);
 		if ($result === false) {
 			throw new \RuntimeException(__('Could not save the team profile.', 'js-tools'));
 		}
@@ -123,7 +124,7 @@ final class Profiles {
 
 	/** @return array<string,mixed> */
 	public function privateData(Profile $profile): array {
-		return $profile->toArray() + ['pictureUrl' => ProfilePictures::url($profile->pictureId)];
+		return $profile->toArray() + ['pictureUrl' => ProfilePictures::url($profile->pictureId, $profile->pictureStyle === 'portrait' ? 'large' : 'medium')];
 	}
 
 	/** @return list<Profile> */
@@ -147,7 +148,7 @@ final class Profiles {
 		} while (count($ids) === 100);
 	}
 
-	/** @return list<array{displayName:string,roleTitle:string,bio:string,teamRole:string,pictureUrl:?string}> */
+	/** @return list<array{displayName:string,bio:string,pictureStyle:string,cardColor:string,teamRole:string,pictureUrl:?string}> */
 	public function publicMembers(): array {
 		$members = [];
 		foreach ($this->iterate(true) as $profile) {
@@ -155,7 +156,7 @@ final class Profiles {
 			$role = $user instanceof \WP_User ? RolePolicy::teamRoleKey($user) : null;
 			$projection = $profile->publicProjection($role !== null && $role === $profile->teamRole);
 			if ($projection !== null && $role !== null) {
-				$members[] = $projection + ['teamRole' => $role, 'pictureUrl' => ProfilePictures::url($profile->pictureId)];
+				$members[] = $projection + ['teamRole' => $role, 'pictureUrl' => ProfilePictures::url($profile->pictureId, $profile->pictureStyle === 'portrait' ? 'large' : 'medium')];
 			}
 		}
 		return $members;
@@ -163,6 +164,6 @@ final class Profiles {
 
 	/** @param array<string,mixed> $row */
 	private function fromRow(array $row): Profile {
-		return new Profile((int) $row['user_id'], (string) $row['display_name'], (string) $row['role_title'], (string) $row['bio'], (string) $row['status'], (int) $row['revision'], (int) ($row['picture_id'] ?? 0), isset($row['team_role']) && $row['team_role'] !== '' ? (string) $row['team_role'] : null);
+		return new Profile((int) $row['user_id'], (string) $row['display_name'], (string) $row['bio'], (string) $row['status'], (int) $row['revision'], (int) ($row['picture_id'] ?? 0), isset($row['team_role']) && $row['team_role'] !== '' ? (string) $row['team_role'] : null, (string) ($row['picture_style'] ?? 'circle'), (string) ($row['card_color'] ?? ''));
 	}
 }

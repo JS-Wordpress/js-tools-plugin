@@ -43,10 +43,29 @@ final class RestPermissionTest extends TestCase {
 		TestState::$users = [];
 	}
 
+	public function testPictureRouteUsesSeparateAuthenticatedPresentationAndUploadPermissions(): void {
+		TestState::$users = [12 => new WP_User(12, ['js_tools_gruppenleiter']), 13 => new WP_User(13, ['js_tools_leiter'])];
+		TestState::$restRoutes = [];
+		$this->api->register();
+		$route = TestState::$restRoutes[RestApi::NAMESPACE . '/team/(?P<userId>[1-9][0-9]*)/picture'];
+		self::assertSame('PATCH', $route[0]['methods']);
+		self::assertSame('POST,DELETE', $route[1]['methods']);
+		self::assertTrue($route[0]['permission_callback']($this->request));
+		self::assertSame(403, $route[1]['permission_callback']($this->request)->data['status']);
+		foreach (['js_tools_hauptleiter', 'administrator'] as $role) {
+			TestState::$users[12]->roles = [$role];
+			self::assertTrue($route[0]['permission_callback']($this->request));
+			self::assertTrue($route[1]['permission_callback']($this->request));
+		}
+		$this->request->headers = [];
+		self::assertSame(401, $route[0]['permission_callback']($this->request)->data['status']);
+		TestState::$restRoutes = [];
+	}
+
 	public function testOtherMemberEditingAndApprovalFollowCanonicalRoles(): void {
 		TestState::$users = [12 => new WP_User(12, ['js_tools_gruppenleiter']), 13 => new WP_User(13, ['js_tools_leiter'])];
 		$this->request->params['userId'] = 13;
-		$this->request->body = ['displayName' => 'Other Member', 'roleTitle' => 'Music', 'bio' => '', 'revision' => 1];
+		$this->request->body = ['displayName' => 'Other Member', 'bio' => '', 'revision' => 1];
 		$result = $this->api->edit($this->request);
 		self::assertInstanceOf(WP_REST_Response::class, $result);
 		self::assertSame('pending', $result->data['status']);
@@ -68,7 +87,7 @@ final class RestPermissionTest extends TestCase {
 		TestState::$users = [12 => new WP_User(12, ['administrator', 'js_tools_hauptleiter']), 13 => new WP_User(13, ['js_tools_leiter'])];
 		self::assertSame(404, $this->api->me()->data['status']);
 		$this->request->params['userId'] = 13;
-		$this->request->body = ['displayName' => 'Maintained Member', 'roleTitle' => '', 'bio' => '', 'revision' => 1];
+		$this->request->body = ['displayName' => 'Maintained Member', 'bio' => '', 'revision' => 1];
 		self::assertInstanceOf(WP_REST_Response::class, $this->api->edit($this->request));
 		$session = $this->api->session()->data;
 		self::assertFalse($session['user']['teamMember']);
@@ -93,7 +112,7 @@ final class RestPermissionTest extends TestCase {
 	public function testInvalidUtf8IsRejectedBeforeSanitizationCanEraseIt(): void {
 		TestState::$users = [12 => new WP_User(12, ['js_tools_gruppenleiter']), 13 => new WP_User(13, ['js_tools_leiter'])];
 		$this->request->params['userId'] = 13;
-		$this->request->body = ['displayName' => 'Member', 'roleTitle' => "\xFF", 'bio' => '', 'revision' => 1];
+		$this->request->body = ['displayName' => 'Member', 'bio' => "\xFF", 'revision' => 1];
 		$result = $this->api->edit($this->request);
 		self::assertInstanceOf(WP_Error::class, $result);
 		self::assertSame(400, $result->data['status']);

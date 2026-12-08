@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace JSTools;
 
+use JSTools\Team\CardColors;
 use JSTools\Team\Profile;
 use JSTools\Team\Profiles;
 use JSTools\Team\ProfilePictures;
@@ -33,9 +34,12 @@ final class RestApi {
 		]);
 		register_rest_route(self::NAMESPACE, '/public/team', ['methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => [$this, 'publicTeam']]);
 		register_rest_route(self::NAMESPACE, '/team/(?P<userId>[1-9][0-9]*)/picture', [
-			'methods' => 'POST,DELETE',
-			'permission_callback' => fn(\WP_REST_Request $request): bool|\WP_Error => $this->permission($request, 'js_tools_upload_team_pictures'),
-			'callback' => [$this, 'picture'],
+			['methods' => 'PATCH', 'permission_callback' => $edit, 'callback' => [$this, 'picture']],
+			[
+				'methods' => 'POST,DELETE',
+				'permission_callback' => fn(\WP_REST_Request $request): bool|\WP_Error => $this->permission($request, 'js_tools_upload_team_pictures'),
+				'callback' => [$this, 'picture'],
+			],
 		]);
 		add_filter('rest_post_dispatch', [$this, 'noStore'], 10, 3);
 	}
@@ -79,7 +83,7 @@ final class RestApi {
 				'manageTeam' => $approve, 'manageSettings' => RolePolicy::isAdministrator($user),
 			],
 			'roles' => $roles,
-			'site' => ['name' => get_bloginfo('name'), 'homeUrl' => home_url('/'), 'adminUrl' => admin_url()],
+			'site' => ['name' => get_bloginfo('name'), 'homeUrl' => home_url('/'), 'adminUrl' => admin_url(), 'colors' => CardColors::choices()],
 			'workspace' => ['url' => $this->workspace->url()],
 			'logoutUrl' => wp_logout_url($this->workspace->url()),
 		]);
@@ -125,30 +129,40 @@ final class RestApi {
 		}
 		return $this->run(function () use ($request): array {
 			$body = $this->body($request);
-			foreach (['displayName', 'roleTitle', 'bio'] as $key) {
+			foreach (['displayName', 'bio'] as $key) {
 				if (!isset($body[$key]) || !is_string($body[$key])) {
-					throw new \InvalidArgumentException(__('displayName, roleTitle and bio must be strings.', 'js-tools'));
+					throw new \InvalidArgumentException(__('displayName and bio must be strings.', 'js-tools'));
 				}
 			}
-			Profile::validateFields($body['displayName'], $body['roleTitle'], $body['bio']);
+			Profile::validateFields($body['displayName'], $body['bio']);
 			$revision = $this->revision($body);
 			$profile = $this->profiles->get((int) $request->get_param('userId'), true);
 			if ($profile === null) {
 				throw new \InvalidArgumentException(__('This account is no longer a team member.', 'js-tools'));
 			}
-			$changed = $profile->edit(sanitize_text_field($body['displayName']), sanitize_text_field($body['roleTitle']), sanitize_textarea_field($body['bio']), $revision);
+			$changed = $profile->edit(sanitize_text_field($body['displayName']), sanitize_textarea_field($body['bio']), $revision);
 			return $this->profiles->privateData($this->profiles->save($changed, $revision));
 		});
 	}
 
 	public function picture(\WP_REST_Request $request): \WP_REST_Response|\WP_Error {
-		$permission = $this->mutationPermission($request, 'js_tools_upload_team_pictures');
+		$permission = $this->mutationPermission($request, $request->get_method() === 'PATCH' ? 'js_tools_edit_team' : 'js_tools_upload_team_pictures');
 		if ($permission instanceof \WP_Error) {
 			return $permission;
 		}
 		return $this->run(function () use ($request): array {
-			$revision = $request->get_method() === 'DELETE'
-				? $this->revision($this->body($request))
+			$method = $request->get_method();
+			$body = $method === 'POST' ? null : $this->body($request);
+			$pictureStyle = $method === 'POST' ? $request->get_param('pictureStyle') : ($body['pictureStyle'] ?? null);
+			if ($method === 'PATCH' || ($method === 'POST' && $request->has_param('pictureStyle'))) {
+				Profile::validatePictureStyle($pictureStyle);
+			}
+			$cardColor = $method === 'POST' ? $request->get_param('cardColor') : ($body['cardColor'] ?? null);
+			if ($method === 'PATCH' || ($method === 'POST' && $request->has_param('cardColor'))) {
+				CardColors::validate($cardColor);
+			}
+			$revision = $body !== null
+				? $this->revision($body)
 				: filter_var($request->get_param('revision'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 			if ($revision === false) {
 				throw new \InvalidArgumentException(__('A positive integer revision is required.', 'js-tools'));
@@ -157,17 +171,17 @@ final class RestApi {
 			if ($profile === null) {
 				throw new \InvalidArgumentException(__('This account is no longer a team member.', 'js-tools'));
 			}
-			$changed = $profile->withPicture(0, $revision);
+			$changed = $profile->withPicture($method === 'PATCH' ? $profile->pictureId : 0, $revision, $method === 'DELETE' ? null : $pictureStyle, $method === 'DELETE' ? null : $cardColor);
 			$pictures = new ProfilePictures();
 			$attachmentId = 0;
 			if ($request->get_method() === 'POST') {
 				$file = $request->get_file_params()['picture'] ?? [];
 				$attachmentId = $pictures->upload(is_array($file) ? $file : [], $profile->userId);
-				$changed = $profile->withPicture($attachmentId, $revision);
+				$changed = $profile->withPicture($attachmentId, $revision, $pictureStyle, $cardColor);
 			}
 			try {
 				$saved = $this->profiles->save($changed, $revision);
-			} catch (\DomainException | \InvalidArgumentException $error) {
+			} catch (\DomainException | \InvalidArgumentException | \RuntimeException $error) {
 				if ($attachmentId > 0) {
 					$pictures->discard($attachmentId);
 				}

@@ -69,9 +69,9 @@ final class ProfilesTest extends TestCase {
 			self::assertSame(0, TestState::$options['js_tools_schema_version']);
 			TestState::$installationError = '';
 			self::assertTrue((new Schema($this->db))->ensure());
-			self::assertSame(3, TestState::$options['js_tools_schema_version']);
+			self::assertSame(4, TestState::$options['js_tools_schema_version']);
 		} finally {
-			TestState::$options['js_tools_schema_version'] = 3;
+			TestState::$options['js_tools_schema_version'] = 4;
 			TestState::$installationError = '';
 			TestState::$installationDb = null;
 		}
@@ -94,7 +94,7 @@ final class ProfilesTest extends TestCase {
 	}
 
 	public function testPublicListingRechecksCurrentAccessAndOmitsPrivateMetadata(): void {
-		self::assertSame([['displayName' => 'Test-only Member', 'roleTitle' => 'Leader', 'bio' => 'Test-only biography', 'teamRole' => 'leiter', 'pictureUrl' => null]], $this->profiles->publicMembers());
+		self::assertSame([['displayName' => 'Test-only Member', 'bio' => 'Test-only biography', 'pictureStyle' => 'circle', 'cardColor' => '', 'teamRole' => 'leiter', 'pictureUrl' => null]], $this->profiles->publicMembers());
 		TestState::$access[12] = false;
 		self::assertSame([], $this->profiles->publicMembers());
 		self::assertNull($this->profiles->get(12, true));
@@ -105,7 +105,7 @@ final class ProfilesTest extends TestCase {
 		self::assertNotNull($original);
 		$this->db->race = true;
 		try {
-			$this->profiles->save($original->edit('Changed test-only name', '', '', 3), 3);
+			$this->profiles->save($original->edit('Changed test-only name', '', 3), 3);
 			self::fail('Expected a conflict.');
 		} catch (DomainException $error) {
 			self::assertStringContainsString('Reload', $error->getMessage());
@@ -116,7 +116,7 @@ final class ProfilesTest extends TestCase {
 	public function testEditingApprovedProfilePersistsPendingAndNextRevision(): void {
 		$profile = $this->profiles->get(12);
 		self::assertNotNull($profile);
-		$this->profiles->save($profile->edit('Updated test-only member', '', '', 3), 3);
+		$this->profiles->save($profile->edit('Updated test-only member', '', 3), 3);
 		self::assertSame('pending', $this->db->rows[12]['status']);
 		self::assertSame(4, $this->db->rows[12]['revision']);
 		self::assertSame([], $this->profiles->publicMembers());

@@ -41,7 +41,7 @@ export class Api {
 	constructor(private bootstrap: Bootstrap) {}
 
 	async request<T>(path: string, options: {
-		method?: 'GET' | 'PUT' | 'POST' | 'DELETE';
+		method?: 'GET' | 'PUT' | 'POST' | 'PATCH' | 'DELETE';
 		body?: unknown;
 		signal?: AbortSignal;
 		query?: Record<string, string>;

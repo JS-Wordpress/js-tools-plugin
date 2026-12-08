@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T17:25:22+00:00\n"
+"POT-Creation-Date: 2026-12-08T22:18:39+00:00\n"
 "Project-Id-Version: JS Tools 0.1.0-dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/js-tools\n"
 "X-Domain: js-tools\n"
@@ -78,56 +78,68 @@ msgstr ""
 msgid "JS Tools schema installation failed. No schema version was advanced. Check database permissions and reactivate the plugin."
 msgstr ""
 
-#: src/RestApi.php:46
+#: src/RestApi.php:50
 msgid "Sign in again to use JS Tools."
 msgstr ""
 
-#: src/RestApi.php:50
+#: src/RestApi.php:54
 msgid "You do not have permission to access this resource."
 msgstr ""
 
-#: src/RestApi.php:98
-#: src/RestApi.php:116
+#: src/RestApi.php:102
+#: src/RestApi.php:120
 msgid "No profile exists for this team member."
 msgstr ""
 
-#: src/RestApi.php:103
-#: src/RestApi.php:137
-#: src/RestApi.php:158
-#: src/RestApi.php:190
+#: src/RestApi.php:107
+#: src/RestApi.php:141
+#: src/RestApi.php:172
+#: src/RestApi.php:204
 msgid "This account is no longer a team member."
 msgstr ""
 
-#: src/RestApi.php:113
+#: src/RestApi.php:117
 msgid "You may only change other team members with the required team permission."
 msgstr ""
 
-#: src/RestApi.php:130
-msgid "displayName, roleTitle and bio must be strings."
+#: src/RestApi.php:134
+msgid "displayName and bio must be strings."
 msgstr ""
 
-#: src/RestApi.php:154
-#: src/RestApi.php:223
+#: src/RestApi.php:168
+#: src/RestApi.php:237
 msgid "A positive integer revision is required."
 msgstr ""
 
-#: src/RestApi.php:201
+#: src/RestApi.php:215
 msgid "page must be positive and perPage must be between 1 and 100."
 msgstr ""
 
-#: src/RestApi.php:215
+#: src/RestApi.php:229
 msgid "A JSON object is required."
 msgstr ""
 
-#: src/Team/Profile.php:36
-msgid "Use valid Unicode text: display name and role title allow at most 100 characters, and biography at most 500 characters."
+#: src/Team/CardColors.php:34
+msgid "Choose a card color from the current website palette."
 msgstr ""
 
-#: src/Team/Profile.php:40
+#: src/Team/Profile.php:37
+msgid "pictureStyle must be circle or portrait."
+msgstr ""
+
+#: src/Team/Profile.php:43
+msgid "cardColor must be empty or a color slug of at most 64 letters, numbers or hyphens."
+msgstr ""
+
+#: src/Team/Profile.php:51
+msgid "Use valid Unicode text: display name allows at most 100 characters, and biography at most 500 characters."
+msgstr ""
+
+#: src/Team/Profile.php:55
 msgid "A display name is required."
 msgstr ""
 
-#: src/Team/Profile.php:54
+#: src/Team/Profile.php:69
 msgid "This profile changed. Reload the current profile before saving or approving it."
 msgstr ""
 
@@ -144,16 +156,19 @@ msgid "This image could not be read. Choose another picture."
 msgstr ""
 
 #: src/Team/ProfilePictures.php:29
+#: src/Team/ProfilePictures.php:34
 msgid "The profile picture could not be resized."
 msgstr ""
 
-#: src/Team/ProfilePictures.php:33
-#: src/Team/ProfilePictures.php:40
-#: src/Team/ProfilePictures.php:48
+#: src/Team/ProfilePictures.php:38
+#: src/Team/ProfilePictures.php:45
+#: src/Team/ProfilePictures.php:56
+#: src/Team/ProfilePictures.php:59
+#: src/Team/ProfilePictures.php:69
 msgid "The profile picture could not be stored."
 msgstr ""
 
-#: src/Team/ProfilePictures.php:46
+#: src/Team/ProfilePictures.php:67
 msgid "Team profile picture"
 msgstr ""
 
@@ -161,28 +176,32 @@ msgstr ""
 msgid "Team storage is unavailable. Ask an administrator to check the JS Tools database schema."
 msgstr ""
 
-#: src/Team/Profiles.php:37
+#: src/Team/Profiles.php:35
 msgid "Team member"
 msgstr ""
 
-#: src/Team/Profiles.php:41
+#: src/Team/Profiles.php:39
 msgid "Could not create the team profile."
 msgstr ""
 
-#: src/Team/Profiles.php:46
-msgid "Could not read the team profile."
-msgstr ""
-
-#: src/Team/Profiles.php:54
-msgid "This account no longer has workspace access."
-msgstr ""
-
-#: src/Team/Profiles.php:65
+#: src/Team/Profiles.php:52
+#: src/Team/Profiles.php:94
 msgid "Could not save the team profile."
 msgstr ""
 
-#: src/Team/Profiles.php:68
+#: src/Team/Profiles.php:55
+#: src/Team/Profiles.php:59
+#: src/Team/Profiles.php:82
+#: src/Team/Profiles.php:97
 msgid "This profile changed. Reload before saving or approving it."
+msgstr ""
+
+#: src/Team/Profiles.php:70
+msgid "Could not read the team profile."
+msgstr ""
+
+#: src/Team/Profiles.php:78
+msgid "This account no longer has workspace access."
 msgstr ""
 
 #: src/Team/RolePolicy.php:16

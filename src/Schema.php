@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace JSTools;
 
 final class Schema {
-	public const VERSION = 3;
+	public const VERSION = 4;
 	private ?bool $ready = null;
 
 	public function __construct(private readonly \wpdb $db) {}
@@ -37,12 +37,13 @@ final class Schema {
 				dbDelta("CREATE TABLE {$table} (
 					user_id bigint(20) unsigned NOT NULL,
 					display_name varchar(200) NOT NULL,
-					role_title varchar(200) NOT NULL DEFAULT '',
 					bio text NOT NULL,
 					status varchar(20) NOT NULL DEFAULT 'pending',
 					revision bigint(20) unsigned NOT NULL DEFAULT 1,
 					picture_id bigint(20) unsigned NOT NULL DEFAULT 0,
 					team_role varchar(32) DEFAULT NULL,
+					picture_style varchar(12) NOT NULL DEFAULT 'circle',
+					card_color varchar(64) NOT NULL DEFAULT '',
 					PRIMARY KEY  (user_id),
 					KEY status (status)
 				) {$collation};");
@@ -72,7 +73,7 @@ final class Schema {
 		if (!is_array($columns) || $this->db->last_error !== '') {
 			return false;
 		}
-		$expected = ['user_id' => 'bigint', 'display_name' => 'varchar(200)', 'role_title' => 'varchar(200)', 'bio' => 'text', 'status' => 'varchar(20)', 'revision' => 'bigint', 'picture_id' => 'bigint', 'team_role' => 'varchar(32)'];
+		$expected = ['user_id' => 'bigint', 'display_name' => 'varchar(200)', 'bio' => 'text', 'status' => 'varchar(20)', 'revision' => 'bigint', 'picture_id' => 'bigint', 'team_role' => 'varchar(32)', 'picture_style' => 'varchar(12)', 'card_color' => 'varchar(64)'];
 		foreach ($columns as $column) {
 			$name = $column['Field'];
 			if (isset($expected[$name]) && str_starts_with(strtolower($column['Type']), $expected[$name]) && $column['Null'] === ($name === 'team_role' ? 'YES' : 'NO')) {

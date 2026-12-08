@@ -120,13 +120,12 @@ final class RoleSnapshotTest extends TestCase {
 		unset($this->db->rows[13]['team_role']);
 		$this->db->rows[13]['picture_id'] = 82;
 		$profile = $this->profiles->get(13);
-		self::assertSame(3, Schema::VERSION);
-		self::assertSame(3, TestState::$options['js_tools_schema_version']);
+		self::assertSame(4, Schema::VERSION);
+		self::assertSame(4, TestState::$options['js_tools_schema_version']);
 		self::assertSame('pending', $profile->status);
 		self::assertSame(8, $profile->revision);
 		self::assertSame(82, $profile->pictureId);
 		self::assertSame('Reviewed Name', $profile->displayName);
-		self::assertSame('Music', $profile->roleTitle);
 		self::assertSame('Retained biography', $profile->bio);
 		self::assertSame('leiter', $this->profiles->privateData($profile)['teamRole']);
 		self::assertSame(8, $this->profiles->get(13)->revision);
@@ -162,7 +161,6 @@ final class RoleSnapshotTest extends TestCase {
 		self::assertSame(8, $profile->revision);
 		self::assertSame('pending', $profile->status);
 		self::assertSame('Reviewed Name', $profile->displayName);
-		self::assertSame('Music', $profile->roleTitle);
 		self::assertSame('Retained biography', $profile->bio);
 		self::assertSame(82, $profile->pictureId);
 		self::assertSame(8, $this->profiles->get(13)->revision);
@@ -217,7 +215,7 @@ final class RoleSnapshotTest extends TestCase {
 		$this->db->beforeProfileInsert = function (): void {
 			TestState::$users[13]->roles = ['js_tools_minileiter'];
 			$created = $this->profiles->get(13, true);
-			$reviewed = $created->edit('Winning Name', 'Music', 'Winning biography', 1)->withPicture(82, 2)->approve(3);
+			$reviewed = $created->edit('Winning Name', 'Winning biography', 1)->withPicture(82, 2)->approve(3);
 			$this->profiles->save($reviewed, 1);
 		};
 		$profile = $this->profiles->get(13, true);
@@ -225,7 +223,6 @@ final class RoleSnapshotTest extends TestCase {
 		self::assertSame('approved', $profile->status);
 		self::assertSame(4, $profile->revision);
 		self::assertSame('Winning Name', $profile->displayName);
-		self::assertSame('Music', $profile->roleTitle);
 		self::assertSame('Winning biography', $profile->bio);
 		self::assertSame(82, $profile->pictureId);
 		self::assertSame(4, $this->profiles->get(13)->revision);
@@ -242,7 +239,7 @@ final class RoleSnapshotTest extends TestCase {
 		self::assertSame('pending', $profile->status);
 		self::assertSame(1, $profile->revision);
 		self::assertSame([13], array_keys($this->db->rows));
-		$changed = $profile->edit('Updated', 'Music', 'Bio', 1)->withPicture(82, 2)->approve(3);
+		$changed = $profile->edit('Updated', 'Bio', 1)->withPicture(82, 2)->approve(3);
 		self::assertSame('leiter', $changed->teamRole);
 		self::assertSame(82, $changed->pictureId);
 	}

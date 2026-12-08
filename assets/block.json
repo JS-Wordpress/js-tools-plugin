@@ -9,5 +9,5 @@
 	"textdomain": "js-tools",
 	"editorScript": "js-tools-team-editor",
 	"style": "js-tools-team",
-	"supports": {"html": false}
+	"supports": {"html": false, "align": ["wide", "full"], "spacing": {"margin": true, "padding": true}}
 }

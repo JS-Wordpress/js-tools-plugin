@@ -6,9 +6,9 @@
 		category: 'widgets',
 		icon: 'groups',
 		description: i18n.__('Approved public team profiles. Manage profiles and approvals in JS Tools.', 'js-tools'),
-		supports: {html: false},
-		edit: function () {
-			return element.createElement(serverSideRender.default || serverSideRender, {block: 'js-tools/team'});
+		supports: {html: false, align: ['wide', 'full'], spacing: {margin: true, padding: true}},
+		edit: function (props) {
+			return element.createElement(serverSideRender.default || serverSideRender, {block: 'js-tools/team', attributes: props.attributes});
 		},
 		save: function () { return null; }
 	});

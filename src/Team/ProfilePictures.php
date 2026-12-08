@@ -25,8 +25,11 @@ final class ProfilePictures {
 		}
 		$editor->set_quality(85);
 		$rotation = $editor->maybe_exif_rotate();
-		$edge = min(512, $details[0], $details[1]);
-		$result = is_wp_error($rotation) ? $rotation : $editor->resize($edge, $edge, true);
+		if (is_wp_error($rotation)) {
+			throw new \RuntimeException(__('The profile picture could not be resized.', 'js-tools'));
+		}
+		$dimensions = $editor->get_size();
+		$result = max($dimensions['width'], $dimensions['height']) > 1280 ? $editor->resize(1280, 1280, false) : true;
 		if (is_wp_error($result)) {
 			throw new \RuntimeException(__('The profile picture could not be resized.', 'js-tools'));
 		}
@@ -83,7 +86,7 @@ final class ProfilePictures {
 		}
 	}
 
-	public static function url(int $attachmentId): ?string {
-		return $attachmentId > 0 ? (wp_get_attachment_image_url($attachmentId, 'medium') ?: null) : null;
+	public static function url(int $attachmentId, string $size = 'medium'): ?string {
+		return $attachmentId > 0 ? (wp_get_attachment_image_url($attachmentId, $size) ?: null) : null;
 	}
 }

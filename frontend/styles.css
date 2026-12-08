@@ -36,10 +36,10 @@
 .js-tools-app p { font-size: inherit; line-height: inherit; }
 .js-tools-app a { color: var(--jt-brand); text-decoration: none; }
 .js-tools-app a:hover { color: var(--jt-brand-hover); }
-.js-tools-app :where(button, input, textarea) { font: inherit; }
+.js-tools-app :where(button, input, textarea, select) { font: inherit; }
 .js-tools-app button { cursor: pointer; }
 .js-tools-app button:disabled { cursor: not-allowed; opacity: .6; }
-.js-tools-app :where(a, button, input, textarea):focus-visible { outline: 3px solid var(--jt-brand); outline-offset: 3px; box-shadow: none; }
+.js-tools-app :where(a, button, input, textarea, select):focus-visible { outline: 3px solid var(--jt-brand); outline-offset: 3px; box-shadow: none; }
 .js-tools-app :where(svg) { flex-shrink: 0; vertical-align: middle; }
 .js-tools-app .jt-shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100svh; }
 .js-tools-app .jt-shell--admin { min-height: calc(100svh - 100px); }
@@ -129,11 +129,26 @@
 .js-tools-app .jt-empty p { margin-top: 8px; color: var(--jt-muted); }
 .js-tools-app .jt-footnote { color: var(--jt-muted); font-size: 13px; margin-top: 18px; max-width: 75ch; }
 .js-tools-app .jt-profile-layout { display: grid; grid-template-columns: minmax(200px, .75fr) minmax(0, 1.75fr); gap: 22px; align-items: start; }
-.js-tools-app .jt-profile-card { text-align: center; padding: 30px 22px; overflow-wrap: anywhere; }
+.js-tools-app .jt-profile-card { text-align: center; padding: 30px 22px; overflow-wrap: anywhere; border-top: 3px solid var(--jt-brand); }
+.js-tools-app .jt-profile-portrait { display: block; width: 100%; max-width: 240px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%; border-radius: var(--jt-radius); margin: 0 auto 20px; }
 .js-tools-app .jt-avatar { position: relative; overflow: hidden; }
 .js-tools-app .jt-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .js-tools-app .jt-avatar img[hidden] { display: none; }
 .js-tools-app .jt-picture-controls { margin-top: 24px; text-align: left; }
+.js-tools-app .jt-picture-controls h3 { margin-bottom: 16px; }
+.js-tools-app .jt-style-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0 0 20px; padding: 0; border: 0; }
+.js-tools-app .jt-style-options legend { margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.js-tools-app .jt-picture-controls .jt-style-options label { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; margin: 0; padding: 12px; border: 1px solid var(--jt-border); border-radius: 10px; cursor: pointer; font-size: 12px; }
+.js-tools-app .jt-style-options label:has(:checked) { background: var(--jt-cloud); border-color: var(--jt-brand); }
+.js-tools-app .jt-picture-controls .jt-style-options input { width: 16px; height: 16px; margin: 0; accent-color: var(--jt-brand); }
+.js-tools-app .jt-style-options label > span:last-child { grid-column: 1 / -1; }
+.js-tools-app .jt-style-icon { display: grid; place-items: center; width: 38px; height: 40px; border: 1px solid var(--jt-input-border); border-radius: 6px; background: var(--jt-surface); }
+.js-tools-app .jt-style-icon span { width: 20px; height: 20px; border-radius: 50%; background: var(--jt-brand); opacity: .7; }
+.js-tools-app .jt-style-icon--portrait span { width: 28px; height: 32px; border-radius: 3px; }
+.js-tools-app .jt-color-picker { display: flex; gap: 10px; align-items: center; }
+.js-tools-app .jt-color-swatch { flex: 0 0 24px; height: 24px; background: var(--jt-brand); border: 1px solid var(--jt-input-border); border-radius: 50%; }
+.js-tools-app .jt-color-picker select { flex: 1; min-width: 0; width: 100%; min-height: 46px; padding: 10px; border: 1px solid var(--jt-input-border); border-radius: 7px; background: var(--jt-surface); color: var(--jt-ink); }
+.js-tools-app .jt-picture-controls .jt-help { font-size: 12px; color: var(--jt-muted); margin: 8px 0; }
 .js-tools-app .jt-picture-controls label { display: block; margin-bottom: 8px; font-weight: 600; }
 .js-tools-app .jt-picture-controls input { width: 100%; font: inherit; font-size: 13px; }
 .js-tools-app .jt-picture-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -148,7 +163,7 @@
 .js-tools-app .jt-field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--jt-ink); }
 .js-tools-app .jt-field :where(input, textarea) { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 46px; margin: 0; padding: 11px 12px; color: var(--jt-ink); background: var(--jt-surface); border: 1px solid var(--jt-input-border); border-radius: 7px; box-shadow: none; line-height: 1.5; }
 .js-tools-app .jt-field textarea { resize: vertical; min-height: 138px; }
-.js-tools-app .jt-fieldset:disabled :where(input, textarea) { background: var(--jt-page); color: var(--jt-muted); }
+.js-tools-app .jt-fieldset:disabled :where(input, textarea, select) { background: var(--jt-page); color: var(--jt-muted); }
 .js-tools-app .jt-field .jt-help { color: var(--jt-muted); font-size: 12px; margin-top: 7px; }
 .js-tools-app .jt-form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding-top: 22px; border-top: 1px solid var(--jt-border); }
 .js-tools-app .jt-dialog { width: min(600px, calc(100vw - 32px)); max-height: calc(100svh - 48px); padding: 28px; color: var(--jt-ink); background: var(--jt-surface); border: 1px solid var(--jt-border); border-radius: var(--jt-radius); overflow: auto; }
