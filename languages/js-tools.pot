@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T14:27:27+00:00\n"
+"POT-Creation-Date: 2026-12-10T16:13:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: js-tools\n"
@@ -88,7 +88,7 @@ msgstr ""
 
 #: src/Contact/Api.php:77
 #: src/Forms/Api.php:63
-#: src/Planning/Api.php:50
+#: src/Planning/Api.php:73
 #: src/RestApi.php:230
 msgid "A JSON object is required."
 msgstr ""
@@ -481,12 +481,20 @@ msgstr ""
 msgid "Invalid browser push public key."
 msgstr ""
 
-#: src/Planning/Api.php:40
-#: src/Planning/Api.php:42
+#: src/Planning/Api.php:46
+msgid "Use includeDrafts=1 to explicitly export drafts."
+msgstr ""
+
+#: src/Planning/Api.php:53
+msgid "Provide a calendar, semester and calendar file content."
+msgstr ""
+
+#: src/Planning/Api.php:63
+#: src/Planning/Api.php:65
 msgid "Invalid planning ID."
 msgstr ""
 
-#: src/Planning/Api.php:48
+#: src/Planning/Api.php:71
 msgid "The planning request is too large."
 msgstr ""
 
@@ -498,20 +506,20 @@ msgstr ""
 msgid "No upcoming events."
 msgstr ""
 
-#: src/Planning/Block.php:64
+#: src/Planning/Block.php:65
 msgid "Calendar subscriptions"
 msgstr ""
 
-#: src/Planning/Block.php:66
+#: src/Planning/Block.php:67
 #, php-format
 msgid "Subscribe to %s"
 msgstr ""
 
-#: src/Planning/Block.php:72
+#: src/Planning/Block.php:73
 msgid "The agenda is currently unavailable."
 msgstr ""
 
-#: src/Planning/Block.php:91
+#: src/Planning/Block.php:92
 msgid "All day"
 msgstr ""
 
@@ -535,37 +543,213 @@ msgstr ""
 msgid "Use a local date and time."
 msgstr ""
 
-#: src/Planning/Definition.php:49
+#: src/Planning/Definition.php:51
 msgid "This local time does not exist or is ambiguous because of daylight saving time."
 msgstr ""
 
-#: src/Planning/Definition.php:56
+#: src/Planning/Definition.php:58
 msgid "Choose a calendar color and explicit visibility."
 msgstr ""
 
-#: src/Planning/Definition.php:64
+#: src/Planning/Definition.php:66
 msgid "Semester ends must not precede their start."
 msgstr ""
 
-#: src/Planning/Definition.php:74
+#: src/Planning/Definition.php:76
 msgid "Choose an event status and all-day flag."
 msgstr ""
 
-#: src/Planning/Definition.php:77
+#: src/Planning/Definition.php:79
 msgid "Event ends must be later than their start."
 msgstr ""
 
-#: src/Planning/Definition.php:91
+#: src/Planning/Definition.php:93
 msgid "The event must fit inside its semester."
 msgstr ""
 
-#: src/Planning/Definition.php:100
+#: src/Planning/Definition.php:102
 msgid "Query at most 366 inclusive days."
 msgstr ""
 
-#: src/Planning/Definition.php:105
 #: src/Planning/Definition.php:107
+#: src/Planning/Definition.php:109
 msgid "Invalid planning pagination or filter."
+msgstr ""
+
+#: src/Planning/Import.php:30
+msgid "Invalid calendar component nesting."
+msgstr ""
+
+#: src/Planning/Import.php:33
+msgid "Import at most 200 events."
+msgstr ""
+
+#: src/Planning/Import.php:36
+msgid "Unsupported calendar components were ignored; custom timezone definitions are not used."
+msgstr ""
+
+#: src/Planning/Import.php:40
+msgid "Invalid calendar component closing."
+msgstr ""
+
+#: src/Planning/Import.php:46
+msgid "Invalid calendar structure or too many component properties."
+msgstr ""
+
+#: src/Planning/Import.php:49
+msgid "Duplicate calendar property."
+msgstr ""
+
+#: src/Planning/Import.php:53
+msgid "Provide one complete version 2.0 Gregorian VCALENDAR."
+msgstr ""
+
+#: src/Planning/Import.php:54
+msgid "Calendar scheduling method ignored; preview creates new drafts only."
+msgstr ""
+
+#: src/Planning/Import.php:59
+msgid "Malformed event property."
+msgstr ""
+
+#: src/Planning/Import.php:60
+msgid "Alarms ignored."
+msgstr ""
+
+#. translators: %s: reason the imported event was skipped.
+#: src/Planning/Import.php:64
+#, php-format
+msgid "Skipped: %s"
+msgstr ""
+
+#. translators: 1: event number in the imported file, 2: warning.
+#: src/Planning/Import.php:67
+#, php-format
+msgid "Event %1$d: %2$s"
+msgstr ""
+
+#: src/Planning/Import.php:74
+msgid "Calendar exceeds 512 KiB."
+msgstr ""
+
+#: src/Planning/Import.php:77
+msgid "Invalid calendar control characters."
+msgstr ""
+
+#: src/Planning/Import.php:79
+msgid "Too many calendar lines."
+msgstr ""
+
+#: src/Planning/Import.php:83
+msgid "Empty calendar content line."
+msgstr ""
+
+#: src/Planning/Import.php:85
+msgid "Invalid calendar folding."
+msgstr ""
+
+#: src/Planning/Import.php:88
+msgid "Calendar content line is too long."
+msgstr ""
+
+#: src/Planning/Import.php:90
+msgid "Calendar must use UTF-8."
+msgstr ""
+
+#: src/Planning/Import.php:101
+msgid "Malformed calendar property."
+msgstr ""
+
+#: src/Planning/Import.php:103
+msgid "Too many calendar parameters."
+msgstr ""
+
+#: src/Planning/Import.php:105
+msgid "Malformed property name."
+msgstr ""
+
+#: src/Planning/Import.php:107
+msgid "Unsupported or malformed property parameter."
+msgstr ""
+
+#: src/Planning/Import.php:109
+msgid "Duplicate property parameter."
+msgstr ""
+
+#: src/Planning/Import.php:120
+msgid "Duplicate event property."
+msgstr ""
+
+#: src/Planning/Import.php:123
+msgid "Recurrence is unsupported and is never expanded."
+msgstr ""
+
+#: src/Planning/Import.php:124
+msgid "DURATION is unsupported; provide DTEND."
+msgstr ""
+
+#: src/Planning/Import.php:128
+msgid "Attachments ignored; nothing is fetched or executed."
+msgstr ""
+
+#: src/Planning/Import.php:128
+msgid "Unsupported event metadata ignored; imported status is draft."
+msgstr ""
+
+#: src/Planning/Import.php:131
+msgid "DTSTART and SUMMARY are required."
+msgstr ""
+
+#: src/Planning/Import.php:133
+msgid "Floating times interpreted in the destination timezone."
+msgstr ""
+
+#: src/Planning/Import.php:136
+msgid "DTSTART and DTEND must use compatible value types."
+msgstr ""
+
+#: src/Planning/Import.php:139
+msgid "Timezone conversion requires unsupported seconds."
+msgstr ""
+
+#: src/Planning/Import.php:143
+msgid "Timed events without DTEND are unsupported."
+msgstr ""
+
+#: src/Planning/Import.php:147
+msgid "Unsupported text parameters."
+msgstr ""
+
+#: src/Planning/Import.php:148
+msgid "Alternate text representation ignored; nothing is fetched."
+msgstr ""
+
+#: src/Planning/Import.php:152
+msgid "Invalid TEXT escape."
+msgstr ""
+
+#: src/Planning/Import.php:162
+msgid "Unsupported date parameters."
+msgstr ""
+
+#: src/Planning/Import.php:165
+msgid "Invalid DATE value."
+msgstr ""
+
+#: src/Planning/Import.php:168
+msgid "Invalid DATE-TIME value."
+msgstr ""
+
+#: src/Planning/Import.php:169
+msgid "Nonzero seconds cannot be represented without loss."
+msgstr ""
+
+#: src/Planning/Import.php:170
+msgid "UTC times must not have TZID."
+msgstr ""
+
+#: src/Planning/Import.php:172
+msgid "Custom timezone definitions are unsupported."
 msgstr ""
 
 #: src/Planning/Planning.php:22
@@ -580,37 +764,70 @@ msgstr ""
 msgid "Planning item not found."
 msgstr ""
 
-#: src/Planning/Planning.php:81
+#: src/Planning/Planning.php:83
 msgid "Configure an IANA site timezone for planning."
 msgstr ""
 
-#: src/Planning/Planning.php:116
+#: src/Planning/Planning.php:118
 #: src/Planning/Subscriptions.php:69
 #: src/Planning/Subscriptions.php:156
 msgid "Calendar not found."
 msgstr ""
 
-#: src/Planning/Planning.php:145
+#: src/Planning/Planning.php:147
 msgid "Event not found."
 msgstr ""
 
-#: src/Planning/Planning.php:159
+#: src/Planning/Planning.php:161
 msgid "This calendar exceeds the feed limit."
 msgstr ""
 
-#: src/Planning/Planning.php:187
-msgid "New items cannot have a revision."
-msgstr ""
-
-#: src/Planning/Planning.php:189
-msgid "The revision is exhausted."
+#: src/Planning/Planning.php:184
+msgid "This semester exceeds the planning collection limit."
 msgstr ""
 
 #: src/Planning/Planning.php:204
+msgid "The calendar file is too large."
+msgstr ""
+
+#: src/Planning/Planning.php:212
+#, php-format
+msgid "Imported event %d: %s"
+msgstr ""
+
+#: src/Planning/Planning.php:224
+msgid "Provide at most 200 event rows."
+msgstr ""
+
+#: src/Planning/Planning.php:227
+msgid "Each row needs a unique ASCII client ID of at most 64 characters."
+msgstr ""
+
+#: src/Planning/Planning.php:230
+msgid "An event may only appear once in a batch."
+msgstr ""
+
+#: src/Planning/Planning.php:235
+msgid "Every event must belong to the selected semester."
+msgstr ""
+
+#: src/Planning/Planning.php:244
+msgid "The existing event belongs to another semester."
+msgstr ""
+
+#: src/Planning/Planning.php:287
 msgid "The planning collection limit has been reached."
 msgstr ""
 
-#: src/Planning/Planning.php:256
+#: src/Planning/Planning.php:296
+msgid "New items cannot have a revision."
+msgstr ""
+
+#: src/Planning/Planning.php:298
+msgid "The revision is exhausted."
+msgstr ""
+
+#: src/Planning/Planning.php:383
 msgid "Existing events must remain inside the semester."
 msgstr ""
 
