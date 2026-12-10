@@ -26,6 +26,9 @@
 .js-tools-app .jt-planner-table .jt-planner-cell--invalid { box-shadow: inset 0 -2px var(--jt-danger); }
 .js-tools-app .jt-planner-cell-error { display: block; padding: 2px 7px 5px; color: var(--jt-danger); font-size: 11px; overflow-wrap: anywhere; }
 .js-tools-app .jt-planner-row--dirty > th { box-shadow: inset 3px 0 var(--jt-brand); }
+.js-tools-app .jt-planner-row--deleted > th { box-shadow: inset 3px 0 var(--jt-danger); }
+.js-tools-app .jt-planner-row--deleted > td { opacity: .55; }
+.js-tools-app .jt-planner-row--deleted .jt-field input { text-decoration: line-through; }
 .js-tools-app .jt-planner-new { display: block; color: var(--jt-brand); font-size: 16px; line-height: 12px; }
 .js-tools-app .jt-planner-table .jt-planner-empty { padding: 40px 20px; color: var(--jt-muted); text-align: center; }
 .js-tools-app .jt-planner-details { border: 0; margin: 0; padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; min-width: 0; }

@@ -6,7 +6,7 @@ namespace JSTools\Gallery;
 
 /** Independently versioned, additive-only gallery storage; incompatible existing tables fail closed. */
 final class Schema {
-	public const VERSION = 1;
+	public const VERSION = 2;
 	private const TABLES = ['galleries' => 'js_tools_galleries', 'photos' => 'js_tools_gallery_photos', 'limits' => 'js_tools_gallery_limits'];
 	private ?bool $ready = null;
 
@@ -20,7 +20,7 @@ final class Schema {
 	/** @return array<string,array<string,string>> */
 	private function columns(): array {
 		return [
-			'galleries' => ['id' => 'bigint unsigned', 'title' => 'varchar(120)', 'gallery_date' => 'date', 'status' => 'varchar(9)', 'password_hash' => 'varchar(255)', 'password_revision' => 'bigint unsigned', 'revision' => 'bigint unsigned', 'created_at' => 'datetime', 'updated_at' => 'datetime'],
+			'galleries' => ['id' => 'bigint unsigned', 'title' => 'varchar(120)', 'gallery_date' => 'date', 'status' => 'varchar(9)', 'password_hash' => 'varchar(255)', 'password_revision' => 'bigint unsigned', 'revision' => 'bigint unsigned', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'cover_photo_id' => 'bigint unsigned'],
 			'photos' => ['id' => 'bigint unsigned', 'gallery_id' => 'bigint unsigned', 'uuid' => 'char(36)', 'source_hash' => 'char(64)', 'taken_at' => 'datetime', 'width' => 'int unsigned', 'height' => 'int unsigned', 'thumb_width' => 'int unsigned', 'thumb_height' => 'int unsigned', 'bytes' => 'int unsigned', 'created_at' => 'datetime'],
 			'limits' => ['bucket' => 'char(64)', 'hits' => 'int unsigned', 'window_start' => 'bigint unsigned'],
 		];
@@ -53,7 +53,7 @@ final class Schema {
 				foreach ($this->columns() as $name => $columns) {
 					$parts = [];
 					foreach ($columns as $column => $type) {
-						$parts[] = "{$column} {$type} NOT NULL" . ($column === 'id' ? ' AUTO_INCREMENT' : '');
+						$parts[] = "{$column} {$type} NOT NULL" . ($column === 'id' ? ' AUTO_INCREMENT' : '') . ($column === 'cover_photo_id' ? ' DEFAULT 0' : '');
 					}
 					foreach ($this->indexes()[$name] as $key => [$nonUnique, $fields]) {
 						$parts[] = ($key === 'PRIMARY' ? 'PRIMARY KEY' : ($nonUnique === 0 ? 'UNIQUE KEY ' : 'KEY ') . $key) . ' (' . implode(',', $fields) . ')';
@@ -63,6 +63,7 @@ final class Schema {
 					$collation = $this->db->get_charset_collate();
 					if ($this->db->query("CREATE TABLE IF NOT EXISTS `{$table}` ({$definition}) ENGINE=InnoDB {$collation}") === false) { return false; }
 				}
+				if (!$this->addCover()) { return false; }
 			}
 			if (!$this->verify()) { return false; }
 			if ($version !== self::VERSION) {
@@ -73,6 +74,17 @@ final class Schema {
 		} finally {
 			$this->db->get_var($this->db->prepare('SELECT RELEASE_LOCK(%s)', $lock));
 		}
+	}
+
+	/** Version 2: a v1 galleries table gains cover_photo_id (0 = none). Idempotent, so an interrupted
+	 * upgrade simply repeats; DEFAULT 0 keeps v1 writers still running during cutover working.
+	 */
+	private function addCover(): bool {
+		$table = $this->table('galleries');
+		$columns = $this->rows("SHOW COLUMNS FROM `{$table}`");
+		if ($columns === null) { return false; }
+		if (in_array('cover_photo_id', array_column($columns, 'Field'), true)) { return true; }
+		return $this->db->query("ALTER TABLE `{$table}` ADD COLUMN cover_photo_id bigint unsigned NOT NULL DEFAULT 0") !== false;
 	}
 
 	/** @return list<array<string,mixed>>|null */

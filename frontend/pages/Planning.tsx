@@ -1,6 +1,6 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useBeforeUnload, useBlocker, useLocation, useNavigate } from 'react-router';
-import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Copy, Globe, Info, Link2, LockKeyhole, MapPin, Pencil, Plus, RefreshCw, Save, Table2, X } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Copy, Globe, Info, Link2, LockKeyhole, MapPin, Pencil, Plus, RefreshCw, Save, Table2, Trash2, X } from 'lucide-react';
 import { Api, ApiError, apiUrl, errorMessage, readBootstrap } from '../api';
 import { Loading, Notice, Retry } from '../components';
 import { Dialog } from '../Dialog';
@@ -140,6 +140,11 @@ function PlanningEditor({ api, kind, initial, settings }: { api: Api; kind: Plan
 	const [reviewPages, setReviewPages] = useState(1);
 	const [error, setError] = useState('');
 	const [feedback, setFeedback] = useState('');
+	const [confirmDelete, setConfirmDelete] = useState(false);
+	const [removing, setRemoving] = useState(false);
+	const [deleted, setDeleted] = useState(false);
+	// Leave only after the guard has re-rendered inactive; navigating in the same tick would still be blocked.
+	useEffect(() => { if (deleted) navigate('/planning'); }, [deleted, navigate]);
 	const dirty = !baseline || JSON.stringify(draft) !== JSON.stringify(editablePlanning(baseline));
 	const locked = working || uncertain;
 	const valid = validPlanningDraft(draft, settings);
@@ -152,11 +157,11 @@ function PlanningEditor({ api, kind, initial, settings }: { api: Api; kind: Plan
 		return record;
 	}
 	function accept(record: PlanningRecord) {
-		setBaseline(record); setKnownId(record.id); setDraft(editablePlanning(record)); setUncertain(false); setCanonical(null); setReview(null); setError('');
+		setBaseline(record); setKnownId(record.id); setDraft(editablePlanning(record)); setUncertain(false); setRemoving(false); setCanonical(null); setReview(null); setError('');
 	}
 	async function save() {
 		if (busy.current || uncertain || !dirty || !valid) return;
-		busy.current = true; setWorking(true); setError(''); setFeedback('');
+		busy.current = true; setWorking(true); setRemoving(false); setError(''); setFeedback('');
 		let acknowledged = false;
 		try {
 			const response = await api.request<PlanningRecord>(knownId ? `planning/${kind}/${knownId}` : `planning/${kind}`, { method: knownId ? 'PUT' : 'POST', body: { ...editablePlanning(draft), ...(baseline ? { revision: baseline.revision } : {}) }, signal: lifetime.current?.signal });
@@ -168,6 +173,21 @@ function PlanningEditor({ api, kind, initial, settings }: { api: Api; kind: Plan
 		} catch (failure) {
 			if (!lifetime.current?.signal.aborted) {
 				setUncertain(acknowledged || !(failure instanceof ApiError) || failure.status === 409 || failure.status >= 500 || failure.status < 400);
+				setError(errorMessage(failure, t));
+			}
+		} finally { busy.current = false; if (!lifetime.current?.signal.aborted) setWorking(false); }
+	}
+	async function remove() {
+		if (busy.current || uncertain || !baseline || !knownId) return;
+		busy.current = true; setWorking(true); setConfirmDelete(false); setRemoving(true); setError(''); setFeedback('');
+		try {
+			await api.request<{ deleted: true }>(`planning/${kind}/${knownId}`, { method: 'DELETE', query: { revision: String(baseline.revision) }, signal: lifetime.current?.signal });
+			if (!lifetime.current?.signal.aborted) setDeleted(true);
+		} catch (failure) {
+			if (lifetime.current?.signal.aborted) return;
+			if (failure instanceof ApiError && failure.status === 404) setDeleted(true);
+			else {
+				setUncertain(!(failure instanceof ApiError) || failure.status === 409 || failure.status >= 500 || failure.status < 400);
 				setError(errorMessage(failure, t));
 			}
 		} finally { busy.current = false; if (!lifetime.current?.signal.aborted) setWorking(false); }
@@ -187,13 +207,17 @@ function PlanningEditor({ api, kind, initial, settings }: { api: Api; kind: Plan
 				const current = await api.request<PlanningSettings>('planning', { signal: lifetime.current?.signal });
 				if (!lifetime.current?.signal.aborted) { setReview(kind === 'calendars' ? current.calendars : current.semesters); setReviewPage(1); setReviewPages(1); }
 			}
-		} catch (failure) { if (!lifetime.current?.signal.aborted) setError(errorMessage(failure, t)); }
-		finally { busy.current = false; if (!lifetime.current?.signal.aborted) setWorking(false); }
+		} catch (failure) {
+			if (lifetime.current?.signal.aborted) return;
+			// A deletion whose outcome was unknown is complete once the record is gone.
+			if (removing && failure instanceof ApiError && failure.status === 404) setDeleted(true);
+			else setError(errorMessage(failure, t));
+		} finally { busy.current = false; if (!lifetime.current?.signal.aborted) setWorking(false); }
 	}
-	return <div className="jt-planning jt-planning-editor"><PlanningGuard active={dirty || working || uncertain} pending={working} uncertain={uncertain} /><header className="jt-page-heading"><h1>{t(knownId ? editorTitles[kind].edit : editorTitles[kind].create)}</h1><div className="jt-form-actions">{kind === 'semesters' && knownId && <Link className="jt-button" to={`/planning/semesters/${knownId}/planner`}><Table2 size={17} aria-hidden="true" />{t('planner.open')}</Link>}<Link className="jt-button jt-button--secondary" to="/planning"><ArrowLeft size={17} aria-hidden="true" />{t('planning.back')}</Link></div></header>
+	return <div className="jt-planning jt-planning-editor"><PlanningGuard active={!deleted && (dirty || working || uncertain)} pending={working} uncertain={uncertain} /><header className="jt-page-heading"><h1>{t(knownId ? editorTitles[kind].edit : editorTitles[kind].create)}</h1><div className="jt-form-actions">{kind === 'semesters' && knownId && <Link className="jt-button" to={`/planning/semesters/${knownId}/planner`}><Table2 size={17} aria-hidden="true" />{t('planner.open')}</Link>}<Link className="jt-button jt-button--secondary" to="/planning"><ArrowLeft size={17} aria-hidden="true" />{t('planning.back')}</Link></div></header>
 		{error && <Notice error>{error}</Notice>}{feedback && <Notice><Check size={17} aria-hidden="true" />{feedback}</Notice>}
-		{uncertain && <section className="jt-panel jt-planning-recovery"><h2>{t('planning.recovery')}</h2><p>{t(knownId ? 'planning.uncertain' : 'planning.creationUncertain')}</p><button type="button" className="jt-button jt-button--secondary" disabled={working} onClick={() => void recover()}><RefreshCw size={16} aria-hidden="true" />{t('planning.readServer')}</button>
-			{canonical && <><details><summary>{t('planning.reviewServer')}</summary><pre>{JSON.stringify(editablePlanning(canonical), null, 2)}</pre></details><div className="jt-form-actions"><button className="jt-button jt-button--secondary" disabled={working} onClick={() => { if (window.confirm(t('planning.confirmDiscard'))) accept(canonical); }}>{t('planning.useServer')}</button><button className="jt-button jt-button--secondary" disabled={working} onClick={() => { if (window.confirm(t('planning.confirmRebase'))) { setBaseline(canonical); setCanonical(null); setUncertain(false); setError(''); } }}>{t('planning.keepDraft')}</button></div></>}
+		{uncertain && <section className="jt-panel jt-planning-recovery"><h2>{t('planning.recovery')}</h2><p>{t(removing ? 'planning.deleteUncertain' : knownId ? 'planning.uncertain' : 'planning.creationUncertain')}</p><button type="button" className="jt-button jt-button--secondary" disabled={working} onClick={() => void recover()}><RefreshCw size={16} aria-hidden="true" />{t('planning.readServer')}</button>
+			{canonical && <><details><summary>{t('planning.reviewServer')}</summary><pre>{JSON.stringify(editablePlanning(canonical), null, 2)}</pre></details><div className="jt-form-actions"><button className="jt-button jt-button--secondary" disabled={working} onClick={() => { if (window.confirm(t('planning.confirmDiscard'))) accept(canonical); }}>{t('planning.useServer')}</button><button className="jt-button jt-button--secondary" disabled={working} onClick={() => { if (window.confirm(t('planning.confirmRebase'))) { setBaseline(canonical); setCanonical(null); setUncertain(false); setRemoving(false); setError(''); } }}>{t('planning.keepDraft')}</button></div></>}
 			{review && <><h3>{t('planning.reviewCreated')}</h3><ul>{review.map(item => <li key={item.id}><Link className="jt-text-link" to={`/planning/${kind}/${item.id}`}>{item.title} · #{number(item.id)} · {t('planning.revision', { revision: number(item.revision) })}</Link></li>)}</ul>{reviewPages > 1 && <div className="jt-form-actions"><button className="jt-button jt-button--secondary" disabled={working || reviewPage <= 1} onClick={() => void recover(reviewPage - 1)}>{t('planning.previous')}</button><span>{t('planning.page', { page: number(reviewPage), total: number(reviewPages) })}</span><button className="jt-button jt-button--secondary" disabled={working || reviewPage >= reviewPages} onClick={() => void recover(reviewPage + 1)}>{t('planning.next')}</button></div>}<button className="jt-button jt-button--secondary" disabled={working} onClick={() => { if (window.confirm(t('planning.confirmAbandon'))) navigate('/planning'); }}>{t('planning.abandon')}</button></>}
 		</section>}
 		<form onSubmit={event => { event.preventDefault(); void save(); }} aria-busy={working}><fieldset className="jt-fieldset jt-panel jt-planning-fields" disabled={locked}>
@@ -207,7 +231,8 @@ function PlanningEditor({ api, kind, initial, settings }: { api: Api; kind: Plan
 				<div className="jt-planning-two"><div className="jt-field"><label htmlFor="planning-timezone">{t('planning.timezone')}</label><input id="planning-timezone" required value={draft.timezone} onChange={event => change({ ...draft, timezone: event.target.value })} /></div><div className="jt-field"><label htmlFor="planning-status">{t('planning.status')}</label><select id="planning-status" value={draft.status} onChange={event => { const status = event.target.value; if (status === 'draft' || status === 'published' || status === 'cancelled') change({ ...draft, status }); }}>{(['draft', 'published', 'cancelled'] as const).map(status => <option key={status} value={status}>{t(`planning.${status}`)}</option>)}</select></div></div>
 				<div className="jt-field"><label htmlFor="planning-location">{t('planning.location')}</label><input id="planning-location" value={draft.location} onChange={event => change({ ...draft, location: event.target.value })} /></div><div className="jt-field"><label htmlFor="planning-description">{t('planning.description')}</label><textarea id="planning-description" rows={5} value={draft.description} onChange={event => change({ ...draft, description: event.target.value })} /></div><details><summary><Info size={15} aria-hidden="true" />{t('planning.help')}</summary><p>{t('planning.dateHelp')}</p></details>
 			</>}
-		</fieldset><div className="jt-form-actions jt-planning-save"><button type="submit" className="jt-button" disabled={locked || !dirty || !valid}><Save size={17} aria-hidden="true" />{t(working ? 'planning.working' : 'planning.save')}</button><span className="jt-small jt-muted" role="status">{t(dirty ? 'planning.dirty' : 'planning.clean')}</span>{!valid && <p className="jt-small">{t('planning.validation')}</p>}</div></form>
+		</fieldset><div className="jt-form-actions jt-planning-save"><button type="submit" className="jt-button" disabled={locked || !dirty || !valid}><Save size={17} aria-hidden="true" />{t(working ? 'planning.working' : 'planning.save')}</button><span className="jt-small jt-muted" role="status">{t(dirty ? 'planning.dirty' : 'planning.clean')}</span>{!valid && <p className="jt-small">{t('planning.validation')}</p>}{kind !== 'calendars' && knownId && baseline && <button type="button" className="jt-button jt-planning-danger" disabled={locked} onClick={() => setConfirmDelete(true)}><Trash2 size={17} aria-hidden="true" />{t(working && removing ? 'planning.deleting' : 'planning.delete')}</button>}</div></form>
+		{confirmDelete && baseline && <Dialog title={t('planning.delete')} onCancel={() => setConfirmDelete(false)}><p>{'startDate' in baseline ? t('planning.deleteSemesterConfirm', { title: baseline.title, count: number(baseline.eventCount ?? 0) }) : t('planning.deleteEventConfirm', { title: baseline.title })}</p><div className="jt-form-actions"><button type="button" className="jt-button jt-button--secondary" autoFocus onClick={() => setConfirmDelete(false)}>{t('profile.keepEditing')}</button><button type="button" className="jt-button jt-planning-danger" disabled={locked} onClick={() => void remove()}><Trash2 size={17} aria-hidden="true" />{t('planning.delete')}</button></div></Dialog>}
 	</div>;
 }
 

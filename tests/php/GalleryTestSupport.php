@@ -118,6 +118,13 @@ namespace JSTools\Gallery {
 				foreach ($rows as &$row) { $row['photo_count'] = (string) count(array_filter($this->data['photos'], static fn(array $photo): bool => $photo['gallery_id'] === $row['id'])); }
 				unset($row);
 			}
+			if (str_contains($sql, 'AS cover_uuid')) {
+				foreach ($rows as &$row) {
+					$cover = $this->data['photos'][$row['cover_photo_id'] ?? 0] ?? null;
+					$row['cover_uuid'] = $cover !== null && $cover['gallery_id'] === $row['id'] ? $cover['uuid'] : null;
+				}
+				unset($row);
+			}
 			usort($rows, static fn(array $a, array $b): int => $name === 'galleries' ? [$b['gallery_date'], $b['id']] <=> [$a['gallery_date'], $a['id']] : [$a['taken_at'], $a['id']] <=> [$b['taken_at'], $b['id']]);
 			if (preg_match('/LIMIT (\d+)(?: OFFSET (\d+))?/', $sql, $m)) { $rows = array_slice($rows, (int) ($m[2] ?? 0), (int) $m[1]); }
 			// Native wpdb returns strings for every column.
@@ -142,6 +149,13 @@ namespace JSTools\Gallery {
 				if (array_filter(array_keys($this->locks), static fn(string $key): bool => str_contains($key, '_edit_')) !== []) { throw new \LogicException('DDL inside mutation lock.'); }
 				preg_match('/CREATE TABLE IF NOT EXISTS `([^`]+)`/', $sql, $m);
 				$this->ddl[$this->name($m[1])] ??= $sql;
+				return 0;
+			}
+			if (preg_match('/^ALTER TABLE `([^`]+)` ADD COLUMN (\w+ bigint unsigned NOT NULL DEFAULT 0)$/', $sql, $m)) {
+				$name = $this->name($m[1]);
+				$this->ddl[$name] = (string) preg_replace('/, PRIMARY KEY/', ', ' . $m[2] . ', PRIMARY KEY', $this->ddl[$name], 1);
+				foreach ($this->data[$name] as &$row) { $row[explode(' ', $m[2])[0]] = 0; }
+				unset($row);
 				return 0;
 			}
 			if ($sql === 'START TRANSACTION') { $this->snapshot = $this->data; return 0; }

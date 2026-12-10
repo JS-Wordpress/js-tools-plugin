@@ -5,7 +5,7 @@ export const PLANNER_LIMIT = 200;
 export const IMPORT_LIMIT = 512 * 1024;
 export const columns = ['startDate', 'title', 'startTime', 'endDate', 'endTime', 'location'] as const;
 export type PlannerColumn = typeof columns[number];
-export interface PlannerRow extends EventDraft { clientId: string; id?: number; revision?: number; endDateInput?: string }
+export interface PlannerRow extends EventDraft { clientId: string; id?: number; revision?: number; endDateInput?: string; deleted?: boolean }
 export interface Cell { row: number; col: number }
 export interface Selection { anchor: Cell; focus: Cell }
 export type RowErrors = Partial<Record<PlannerColumn | 'description' | 'timezone' | 'calendarId' | 'status' | 'semesterId', string>>;
@@ -114,7 +114,12 @@ export function pasteCells(rows: PlannerRow[], origin: Cell, cells: string[][], 
 }
 export function changedRows(rows: PlannerRow[], baseline: PlannerRow[]): PlannerRow[] {
 	const originals = new Map(baseline.filter(row => row.id !== undefined).map(row => [row.id, JSON.stringify(draftFields(row))]));
-	return rows.filter(row => row.id === undefined || originals.get(row.id) !== JSON.stringify(draftFields(row)));
+	return rows.filter(row => row.id === undefined || row.deleted || originals.get(row.id) !== JSON.stringify(draftFields(row)));
+}
+/** Unsaved rows in the range vanish; saved rows are marked for deletion, or restored when all are already marked. */
+export function toggleDeletion(rows: PlannerRow[], top: number, bottom: number): PlannerRow[] {
+	const deleted = !rows.slice(top, bottom + 1).every(row => row.id === undefined || row.deleted);
+	return rows.flatMap((row, index) => index < top || index > bottom ? [row] : row.id === undefined ? [] : [{...row, deleted}]);
 }
 export function batchPayload(rows: PlannerRow[], baseline: PlannerRow[], semesterId: number) {
 	const existingIds = rows.filter(row => row.id !== undefined).map(row => row.id);
@@ -124,10 +129,15 @@ export function batchPayload(rows: PlannerRow[], baseline: PlannerRow[], semeste
 		if (row.id !== undefined && (!Number.isSafeInteger(row.id) || row.id < 1 || !Number.isSafeInteger(row.revision) || row.revision! < 1 || !baseline.some(original => original.id === row.id && original.revision === row.revision))) throw new Error('invalidRows');
 		if (row.id === undefined && row.revision !== undefined) throw new Error('invalidRows');
 	}
-	return {events: changedRows(rows, baseline).map(row => ({clientId: row.clientId, ...draftFields(row), ...(row.id === undefined ? {} : {id: row.id, revision: row.revision})}))};
+	const changes = changedRows(rows, baseline);
+	return {
+		events: changes.filter(row => !row.deleted).map(row => ({clientId: row.clientId, ...draftFields(row), ...(row.id === undefined ? {} : {id: row.id, revision: row.revision})})),
+		deletions: changes.filter(row => row.deleted).map(row => ({id: row.id!, revision: row.revision!})),
+	};
 }
 export function rowErrors(row: PlannerRow, settings: PlanningSettings, semesterId: number): RowErrors {
 	const errors: RowErrors = {};
+	if (row.deleted) return errors;
 	const invalid = 'planner.invalidCell';
 	if (!row.title.trim() || Array.from(row.title).length > 160) errors.title = invalid;
 	if (Array.from(row.location).length > 300) errors.location = invalid;

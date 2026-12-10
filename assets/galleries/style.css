@@ -16,32 +16,61 @@
 	outline-offset: 3px;
 }
 
-/* Gallery list */
+/* Gallery list: cards, each one link (cover, title, date · count) */
 .js-tools-galleries .js-tools-galleries__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+	gap: 1.5rem 1.25rem;
 	list-style: none;
 	padding: 0;
 	margin: 0;
 }
-.js-tools-galleries .js-tools-galleries__item {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: .25rem 1rem;
-	padding-block: .75rem;
-	border-block-end: 1px solid currentColor;
-	border-block-end-color: color-mix(in srgb, currentColor 25%, transparent);
+.js-tools-galleries .js-tools-galleries__item { min-width: 0; margin: 0; }
+.js-tools-galleries .js-tools-galleries__card {
+	display: grid;
+	gap: .625rem;
+	height: 100%;
+	color: inherit;
+	text-decoration: none;
 }
+.js-tools-galleries .js-tools-galleries__cover {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: .75rem;
+	background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.js-tools-galleries .js-tools-galleries__cover img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transition: transform .25s ease-out;
+}
+.js-tools-galleries .js-tools-galleries__placeholder {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.js-tools-galleries .js-tools-galleries__body { display: grid; gap: .125rem; min-width: 0; }
 .js-tools-galleries .js-tools-galleries__title {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-	max-width: 100%;
 	font-weight: 600;
+	line-height: 1.3;
 }
-.js-tools-galleries .js-tools-galleries__meta { font-size: .875em; }
-.js-tools-galleries .js-tools-galleries__back a,
-.js-tools-galleries .js-tools-galleries__pagination a {
+.js-tools-galleries .js-tools-galleries__card:hover .js-tools-galleries__title { text-decoration: underline; text-underline-offset: .15em; }
+.js-tools-galleries .js-tools-galleries__card:hover .js-tools-galleries__cover img { transform: scale(1.03); }
+.js-tools-galleries .js-tools-galleries__card:focus-visible { outline-offset: 4px; border-radius: .75rem; }
+.js-tools-galleries .js-tools-galleries__meta {
+	font-size: .875em;
+	color: color-mix(in srgb, currentColor 72%, transparent);
+}
+.js-tools-galleries .js-tools-galleries__back a {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
@@ -76,12 +105,43 @@
 	outline-offset: -3px;
 	box-shadow: 0 0 0 3px currentColor;
 }
-.js-tools-galleries .js-tools-galleries__pagination {
+
+/* Gallery header: title/meta left, round page buttons right */
+.js-tools-galleries .js-tools-galleries__header {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: .5rem 1.5rem;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: .5rem 1rem;
+	margin-block-end: 1rem;
 }
+.js-tools-galleries .js-tools-galleries__intro { min-width: 0; }
+.js-tools-galleries .js-tools-galleries__intro > :last-child { margin-block-end: 0; }
+.js-tools-galleries .js-tools-galleries__pagination {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	margin-inline-start: auto;
+}
+.js-tools-galleries .js-tools-galleries__pages {
+	margin-inline-end: .25rem;
+	font-size: .875em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.js-tools-galleries .js-tools-galleries__page {
+	display: inline-grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 44px;
+	height: 44px;
+	border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	border-radius: 50%;
+	color: inherit;
+	text-decoration: none;
+}
+.js-tools-galleries a.js-tools-galleries__page[href]:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.js-tools-galleries .js-tools-galleries__page[aria-disabled="true"] { opacity: .35; cursor: default; }
 
 /* Password form */
 .js-tools-galleries .js-tools-galleries__unlock {
@@ -203,4 +263,5 @@ html:has(.js-tools-galleries__lightbox[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.js-tools-galleries__lightbox[open] { animation: none; }
+	.js-tools-galleries .js-tools-galleries__cover img { transition: none; }
 }

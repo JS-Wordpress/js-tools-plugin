@@ -559,6 +559,14 @@ msgstr "Übermittle genau das neue Passwort und die Revision."
 msgid "Use a gallery password with 8 to 200 characters."
 msgstr "Verwende ein Galeriepasswort mit 8 bis 200 Zeichen."
 
+#: src/Gallery/Galleries.php:103
+msgid "Provide exactly the cover photo and revision."
+msgstr "Übermittle genau das Titelbild und die Revision."
+
+#: src/Gallery/Galleries.php:113
+msgid "The photo was not found in this gallery."
+msgstr "Das Foto wurde in dieser Galerie nicht gefunden."
+
 #: src/Gallery/Galleries.php:115
 msgid "The gallery was deleted, but its files could not be removed yet. The daily cleanup will remove them."
 msgstr "Die Galerie wurde gelöscht, aber ihre Dateien konnten noch nicht entfernt werden. Die tägliche Bereinigung entfernt sie."
@@ -1041,6 +1049,14 @@ msgstr "Importierter Termin %d: %s"
 #: src/Planning/Planning.php:224
 msgid "Provide at most 200 event rows."
 msgstr "Übermittle höchstens 200 Terminzeilen."
+
+#: src/Planning/Planning.php
+msgid "Provide at most 200 deletions."
+msgstr "Übermittle höchstens 200 Löschungen."
+
+#: src/Planning/Planning.php
+msgid "Each deletion needs an ID and revision."
+msgstr "Jede Löschung benötigt eine ID und eine Revision."
 
 #: src/Planning/Planning.php:227
 msgid "Each row needs a unique ASCII client ID of at most 64 characters."

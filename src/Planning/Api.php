@@ -17,6 +17,10 @@ final class Api {
 		foreach (['calendars' => 'saveCalendar', 'semesters' => 'saveSemester', 'events' => 'saveEvent'] as $collection => $method) {
 			$routes = [['methods' => 'POST', 'permission_callback' => $manage, 'callback' => fn(\WP_REST_Request $request): \WP_REST_Response|\WP_Error => $this->run(fn(): array => $this->planning->{$method}(null, $this->body($request)))]];
 			$item = [['methods' => 'PUT', 'permission_callback' => $manage, 'callback' => fn(\WP_REST_Request $request): \WP_REST_Response|\WP_Error => $this->run(fn(): array => $this->planning->{$method}($this->id($request), $this->body($request)))]];
+			if ($collection !== 'calendars') {
+				$delete = $collection === 'events' ? 'deleteEvent' : 'deleteSemester';
+				$item[] = ['methods' => 'DELETE', 'permission_callback' => $manage, 'callback' => fn(\WP_REST_Request $request): \WP_REST_Response|\WP_Error => $this->run(fn(): array => $this->planning->{$delete}($this->id($request), $this->positiveId($request->get_param('revision'))))];
+			}
 			if ($collection === 'events') {
 				$routes[] = ['methods' => 'GET', 'permission_callback' => $read, 'callback' => fn(\WP_REST_Request $request): \WP_REST_Response|\WP_Error => $this->run(fn(): array => $this->planning->events($this->query($request)))];
 				$item[] = ['methods' => 'GET', 'permission_callback' => $read, 'callback' => fn(\WP_REST_Request $request): \WP_REST_Response|\WP_Error => $this->run(fn(): array => $this->planning->event($this->id($request)))];

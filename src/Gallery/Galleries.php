@@ -46,7 +46,7 @@ final class Galleries {
 		if ($value['status'] === 'published') { throw self::needsPassword(); }
 		return $this->transaction(function (int $connection, string $lock) use ($value): array {
 			$now = gmdate('Y-m-d H:i:s');
-			$columns = $value + ['password_hash' => '', 'password_revision' => random_int(1 << 20, 1 << 52), 'revision' => 1, 'created_at' => $now, 'updated_at' => $now];
+			$columns = $value + ['password_hash' => '', 'password_revision' => random_int(1 << 20, 1 << 52), 'revision' => 1, 'created_at' => $now, 'updated_at' => $now, 'cover_photo_id' => 0];
 			$id = $this->insert('galleries', $columns, $connection, $lock);
 			return $this->dto(['id' => $id, 'photo_count' => 0] + $columns);
 		}, fn(array $expected): array => $this->committed($expected));
@@ -88,6 +88,34 @@ final class Galleries {
 			$columns = ['password_hash' => $hash, 'password_revision' => (int) $current['password_revision'] + 1, 'revision' => $revision + 1, 'updated_at' => gmdate('Y-m-d H:i:s')];
 			$this->change($id, $revision, $columns, $connection, $lock);
 			return $this->dto(array_replace($current, $columns));
+		}, fn(array $expected): array => $this->committed($expected));
+	}
+
+	/** The cover thumbnail becomes public for a published gallery (Delivery), so only a photo of
+	 * this gallery can be chosen; null removes the cover.
+	 * @param array<string,mixed> $body {photoId:int|null,revision:int} @return array<string,mixed>
+	 */
+	public function setCover(int $id, array $body): array {
+		$this->manager();
+		$id = self::id($id);
+		$keys = array_keys($body);
+		sort($keys);
+		if ($keys !== ['photoId', 'revision']) { throw new \InvalidArgumentException(__('Provide exactly the cover photo and revision.', 'js-tools')); }
+		$photoId = $body['photoId'] === null ? null : self::id($body['photoId']);
+		$revision = self::revision($body['revision']);
+		return $this->transaction(function (int $connection, string $lock) use ($id, $photoId, $revision): array {
+			$current = $this->row($id);
+			if ((int) $current['revision'] !== $revision) { throw self::conflict(); }
+			$uuid = null;
+			if ($photoId !== null) {
+				$photo = $this->db->get_row($this->db->prepare('SELECT * FROM ' . $this->schema->table('photos') . ' WHERE id = %d AND gallery_id = %d', $photoId, $id), ARRAY_A);
+				if ($this->db->last_error !== '') { throw Failure::storage(); }
+				if (!is_array($photo)) { throw new Failure(404, __('The photo was not found in this gallery.', 'js-tools')); }
+				$uuid = (string) $photo['uuid'];
+			}
+			$columns = ['cover_photo_id' => $photoId ?? 0, 'revision' => $revision + 1, 'updated_at' => gmdate('Y-m-d H:i:s')];
+			$this->change($id, $revision, $columns, $connection, $lock);
+			return $this->dto(array_replace($current, $columns, ['cover_uuid' => $uuid]));
 		}, fn(array $expected): array => $this->committed($expected));
 	}
 
@@ -203,13 +231,22 @@ final class Galleries {
 		$photos = $this->schema->table('photos');
 		$where = $this->db->prepare("FROM {$photos} WHERE gallery_id = %d", $id) . ' AND id IN (' . implode(',', $ids) . ')';
 		$result = $this->transaction(function (int $connection, string $lock) use ($id, $ids, $where): array {
-			$this->row($id);
+			$current = $this->row($id);
 			$rows = $this->rows("SELECT * {$where}");
 			if (count($rows) !== count($ids)) { throw new Failure(404, __('One or more photos were not found in this gallery.', 'js-tools')); }
 			if ($this->execute("DELETE {$where} AND " . $this->locked($connection, $lock)) !== count($ids)) { throw Failure::storage(); }
+			// A deleted cover is cleared atomically; it is a dependent reference, not an edit, so the revision stays.
+			$cover = (int) $current['cover_photo_id'];
+			if (in_array($cover, $ids, true)) {
+				$sql = 'UPDATE ' . $this->schema->table('galleries') . $this->db->prepare(' SET cover_photo_id = 0 WHERE id = %d AND revision = %d AND cover_photo_id = %d', $id, (int) $current['revision'], $cover);
+				if ($this->execute($sql . ' AND ' . $this->locked($connection, $lock)) !== 1) { throw Failure::storage(); }
+			}
 			return ['deleted' => count($ids), 'uuids' => array_column($rows, 'uuid')];
-		}, function (array $expected) use ($where): array {
+		}, function (array $expected) use ($id, $ids, $where): array {
 			if ((int) $this->scalar("SELECT COUNT(*) {$where}") !== 0) { throw Failure::storage(); }
+			try { $gallery = $this->row($id); }
+			catch (Failure) { throw Failure::storage(); }
+			if (in_array((int) $gallery['cover_photo_id'], $ids, true)) { throw Failure::storage(); }
 			return $expected;
 		});
 		$failed = false;
@@ -228,13 +265,14 @@ final class Galleries {
 		return ['status' => $status['status'], 'location' => $status['location'], 'maxUploadBytes' => min(wp_max_upload_size(), self::MAX_UPLOAD_BYTES)];
 	}
 
-	/** Public, unauthenticated: published galleries only, without any image reference.
-	 * @return list<array{id:int,title:string,date:string,photoCount:int}>
+	/** Public, unauthenticated: published galleries only; the only image reference is the chosen
+	 * cover thumbnail, which Delivery serves to anyone while the gallery is published.
+	 * @return list<array{id:int,title:string,date:string,photoCount:int,coverUrl:?string}>
 	 */
 	public function publicList(): array {
 		return $this->quiet(function (): array {
 			$rows = $this->rows($this->select() . " WHERE g.status = 'published' ORDER BY g.gallery_date DESC, g.id DESC LIMIT 100");
-			return array_map(static fn(array $row): array => ['id' => (int) $row['id'], 'title' => $row['title'], 'date' => $row['gallery_date'], 'photoCount' => (int) $row['photo_count']], $rows);
+			return array_map(fn(array $row): array => ['id' => (int) $row['id'], 'title' => $row['title'], 'date' => $row['gallery_date'], 'photoCount' => (int) $row['photo_count'], 'coverUrl' => $this->coverUrl($row)], $rows);
 		});
 	}
 
@@ -298,7 +336,7 @@ final class Galleries {
 
 	private function select(): string {
 		$photos = $this->schema->table('photos');
-		return "SELECT g.*, (SELECT COUNT(*) FROM {$photos} p WHERE p.gallery_id = g.id) AS photo_count FROM " . $this->schema->table('galleries') . ' g';
+		return "SELECT g.*, (SELECT COUNT(*) FROM {$photos} p WHERE p.gallery_id = g.id) AS photo_count, (SELECT c.uuid FROM {$photos} c WHERE c.id = g.cover_photo_id AND c.gallery_id = g.id) AS cover_uuid FROM " . $this->schema->table('galleries') . ' g';
 	}
 
 	/** @return array<string,mixed> */
@@ -330,7 +368,14 @@ final class Galleries {
 			'id' => (int) $row['id'], 'title' => (string) $row['title'], 'date' => (string) $row['gallery_date'], 'status' => (string) $row['status'],
 			'hasPassword' => $row['password_hash'] !== '', 'photoCount' => (int) $row['photo_count'], 'revision' => (int) $row['revision'],
 			'createdAt' => str_replace(' ', 'T', (string) $row['created_at']) . 'Z', 'updatedAt' => str_replace(' ', 'T', (string) $row['updated_at']) . 'Z',
+			'coverPhotoId' => (int) $row['cover_photo_id'] > 0 ? (int) $row['cover_photo_id'] : null, 'coverUrl' => $this->coverUrl($row),
 		];
+	}
+
+	/** @param array<string,mixed> $row */
+	private function coverUrl(array $row): ?string {
+		$uuid = (string) ($row['cover_uuid'] ?? '');
+		return $uuid === '' ? null : Delivery::url($uuid, 'thumb');
 	}
 
 	/** takenAt is camera wall-clock time without a zone (EXIF carries none). @param array<string,mixed> $row @return array<string,mixed> */

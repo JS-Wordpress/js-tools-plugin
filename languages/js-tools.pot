@@ -572,6 +572,14 @@ msgstr ""
 msgid "Use a gallery password with 8 to 200 characters."
 msgstr ""
 
+#: src/Gallery/Galleries.php:103
+msgid "Provide exactly the cover photo and revision."
+msgstr ""
+
+#: src/Gallery/Galleries.php:113
+msgid "The photo was not found in this gallery."
+msgstr ""
+
 #: src/Gallery/Galleries.php:115
 msgid "The gallery was deleted, but its files could not be removed yet. The daily cleanup will remove them."
 msgstr ""
@@ -1053,6 +1061,14 @@ msgstr ""
 
 #: src/Planning/Planning.php:224
 msgid "Provide at most 200 event rows."
+msgstr ""
+
+#: src/Planning/Planning.php
+msgid "Provide at most 200 deletions."
+msgstr ""
+
+#: src/Planning/Planning.php
+msgid "Each deletion needs an ID and revision."
 msgstr ""
 
 #: src/Planning/Planning.php:227

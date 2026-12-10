@@ -22,8 +22,8 @@ final class GalleryBlockTest extends TestCase {
 		$this->access = new Access();
 		$this->block = new Block($this->galleries, $this->access);
 		$this->galleries->list = [
-			['id' => 7, 'title' => 'Summer <camp>', 'date' => '2026-07-14', 'photoCount' => 130],
-			['id' => 3, 'title' => 'Spring', 'date' => '2026-03-01', 'photoCount' => 1],
+			['id' => 7, 'title' => 'Summer <camp>', 'date' => '2026-07-14', 'photoCount' => 130, 'coverUrl' => null],
+			['id' => 3, 'title' => 'Spring', 'date' => '2026-03-01', 'photoCount' => 1, 'coverUrl' => null],
 		];
 		$this->galleries->galleries = [
 			7 => ['id' => 7, 'title' => 'Summer <camp>', 'date' => '2026-07-14', 'status' => 'published', 'password_revision' => 2],
@@ -46,6 +46,17 @@ final class GalleryBlockTest extends TestCase {
 		self::assertStringNotContainsString('<img', $html);
 		self::assertStringNotContainsString('js-tools-photo', $html);
 		self::assertSame([['publicList']], $this->galleries->calls);
+	}
+
+	public function testListCardsAreSingleLinksWithPublicCoverOrNeutralPlaceholder(): void {
+		$this->galleries->list[0]['coverUrl'] = 'https://test-only.invalid/?js-tools-photo=00000000-0000-4000-8000-000000000007&size=thumb';
+		$html = $this->block->render([]);
+		self::assertSame(2, substr_count($html, '<a class="js-tools-galleries__card"'));
+		self::assertSame(2, substr_count($html, '<a '), 'The whole card is the only link.');
+		self::assertSame(1, substr_count($html, '<img '));
+		self::assertStringContainsString('<a class="js-tools-galleries__card" href="https://test-only.invalid/fotos/?lang=de&amp;q=a+b%26c&amp;js-gallery=7"><span class="js-tools-galleries__cover"><img src="https://test-only.invalid/?js-tools-photo=00000000-0000-4000-8000-000000000007&amp;size=thumb" alt="" loading="lazy" decoding="async"></span>', $html);
+		self::assertSame(1, substr_count($html, 'js-tools-galleries__placeholder'));
+		self::assertStringContainsString('aria-hidden="true" focusable="false"', $html);
 	}
 
 	public function testEmptyListAndServiceFailureAreNeutral(): void {
@@ -79,6 +90,10 @@ final class GalleryBlockTest extends TestCase {
 		self::assertStringContainsString('href="https://test-only.invalid/fotos/?lang=de&amp;q=a+b%26c&amp;js-gallery=7"', $html, 'previous page is page 1 without page arg');
 		self::assertStringContainsString('href="https://test-only.invalid/fotos/?lang=de&amp;q=a+b%26c&amp;js-gallery=7&amp;js-gallery-page=3"', $html);
 		self::assertStringContainsString('Page 2 of 3', $html);
+		self::assertStringContainsString('aria-label="Previous page"', $html);
+		self::assertStringContainsString('aria-label="Next page"', $html);
+		self::assertStringNotContainsString('aria-disabled', $html);
+		self::assertLessThan(strpos($html, 'js-tools-galleries__grid'), strpos($html, 'js-tools-galleries__pagination'), 'Paging sits in the header row above the photos.');
 		self::assertStringNotContainsString('password', strtolower(strip_tags($html)));
 	}
 
@@ -89,6 +104,7 @@ final class GalleryBlockTest extends TestCase {
 		self::assertContains(['publicPhotos', 7, 3, 60], $this->galleries->calls);
 		self::assertSame(10, substr_count($html, '<img '));
 		self::assertStringNotContainsString('js-gallery-page=4', $html);
+		self::assertMatchesRegularExpression('/<a class="js-tools-galleries__page" role="link" aria-disabled="true" aria-label="Next page">/', $html, 'The last page shows a disabled next button without a link.');
 		foreach (['0', '-1', '2abc', '1.5', ['2']] as $page) {
 			$this->galleries->calls = [];
 			$_GET = ['js-gallery' => '7', 'js-gallery-page' => $page];

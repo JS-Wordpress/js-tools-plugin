@@ -11,6 +11,8 @@ export interface PlanningSemester {
 	startDate: string;
 	endDate: string;
 	revision: number;
+	/** Present in the settings list only, for delete confirmations. */
+	eventCount?: number;
 }
 export interface PlanningEvent {
 	id: number;

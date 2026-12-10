@@ -184,6 +184,11 @@ final class PlanningFeedTest extends TestCase {
 		self::assertStringContainsString('style="padding:2rem"', $html);
 		self::assertStringContainsString('rest_route=/js-tools/v1/calendars/1/feed.ics', $html);
 		self::assertStringNotContainsString('calendars/2/feed.ics', $html);
+		// Month group, date column, site-timezone label hidden, single-calendar pill hidden.
+		self::assertStringContainsString('<time datetime="2026-12">December 2026</time>', $html);
+		self::assertStringContainsString('<span class="js-tools-agenda__day" aria-hidden="true">15</span>', $html);
+		self::assertStringNotContainsString('js-tools-agenda__timezone', $html);
+		self::assertStringNotContainsString('js-tools-agenda__calendar', $html);
 		foreach ([['calendarId' => 2], ['calendarId' => '1'], ['calendarId' => -1], ['semesterId' => 1.5], ['limit' => 101], ['limit' => 0]] as $attributes) {
 			self::assertStringContainsString('currently unavailable', $block->render($attributes));
 		}

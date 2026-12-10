@@ -139,6 +139,22 @@ final class GalleryDeliveryTest extends TestCase {
 		$this->assertSame(404, $this->get(self::PHOTO)['status']);
 	}
 
+	/** The chosen cover of a published gallery is the only anonymous photo, and only as a thumbnail. */
+	public function testAnonymousMayLoadOnlyThePublishedCoverThumbnail(): void {
+		$this->db->galleries[5]['cover_photo_id'] = 41;
+		$this->db->galleries[6]['cover_photo_id'] = 42;
+		$cover = $this->get(self::PHOTO);
+		$this->assertSame(200, $cover['status']);
+		$this->assertSame($this->storage->path(5, self::PHOTO, 'thumb'), $cover['path']);
+		$this->assertSame('private, no-cache', $cover['headers']['Cache-Control']);
+		$this->assertSame(404, $this->get(self::PHOTO, 'web')['status'], 'The web size still needs access.');
+		$this->assertSame(404, $this->get(self::PHOTO, 'web', ['download' => '1'])['status']);
+		$this->assertSame(404, $this->get(self::OTHER_PHOTO)['status'], 'A thumbnail that is not the cover stays private.');
+		$this->assertSame(404, $this->get(self::DRAFT_PHOTO)['status'], 'A draft gallery cover is not public.');
+		$this->db->galleries[5]['cover_photo_id'] = 0;
+		$this->assertSame(404, $this->get(self::PHOTO)['status'], 'Removing the cover closes it again.');
+	}
+
 	public function testManagerSeesDrafts(): void {
 		$this->signIn(13);
 		$this->assertSame(200, $this->get(self::DRAFT_PHOTO, 'web')['status']);

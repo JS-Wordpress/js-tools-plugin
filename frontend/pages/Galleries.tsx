@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import type {DragEvent} from 'react';
 import {Link, useBeforeUnload, useBlocker, useLocation, useNavigate} from 'react-router';
-import {ArrowLeft, Check, CheckCheck, ChevronRight, CircleCheck, CircleX, Clock, CloudUpload, CopyCheck, ImageUp, Images, Info, KeyRound, ListX, LoaderCircle, LockKeyhole, Maximize2, Plus, RefreshCw, RotateCcw, Save, ShieldAlert, Trash2, X} from 'lucide-react';
+import {ArrowLeft, Check, CheckCheck, ChevronRight, CircleCheck, CircleX, Clock, CloudUpload, CopyCheck, ImageUp, Images, Info, KeyRound, ListX, LoaderCircle, LockKeyhole, Maximize2, Plus, RefreshCw, RotateCcw, Save, ShieldAlert, Star, Trash2, X} from 'lucide-react';
 import {Api, ApiError, errorMessage, safeHref} from '../api';
 import {Loading, Notice, Retry} from '../components';
 import {Dialog} from '../Dialog';
@@ -54,6 +54,11 @@ function GalleryBadges({gallery}: {gallery: Pick<Gallery, 'status' | 'hasPasswor
 	</span>;
 }
 
+function GalleryCover({url}: {url: string | null}) {
+	const src = url ? safeHref(url) : undefined;
+	return src ? <img className="jt-gallery-row-cover" src={src} alt="" loading="lazy" decoding="async" /> : <span className="jt-feature-icon" aria-hidden="true"><Images size={20} /></span>;
+}
+
 /** Storage self-check; uploads are only possible for private or protected storage. */
 function useStorage(api: Api) {
 	const {t} = useI18n();
@@ -104,7 +109,7 @@ function GalleryList({api}: {api: Api}) {
 		{list.loading ? <Loading /> : list.error || !list.data ? <Notice error><p>{list.error}</p><Retry onClick={() => void list.reload().catch(() => {})} /></Notice>
 			: !galleries.length ? <section className="jt-panel jt-quiet-empty"><Images size={30} aria-hidden="true" /><h2>{t('gallery.empty')}</h2><Link className="jt-button" to="/galleries/new"><Plus size={17} aria-hidden="true" />{t('gallery.create')}</Link></section>
 			: <ul className="jt-panel jt-gallery-list">{galleries.map(gallery => <li key={gallery.id}><Link className="jt-gallery-row" to={`/galleries/${gallery.id}`}>
-				<span className="jt-feature-icon" aria-hidden="true"><Images size={20} /></span>
+				<GalleryCover url={gallery.coverUrl} />
 				<span className="jt-gallery-row-main"><strong>{gallery.title}</strong><span className="jt-muted"><time dateTime={gallery.date}>{formatDate(gallery.date)}</time> · <PhotoCount count={gallery.photoCount} /></span></span>
 				<GalleryBadges gallery={gallery} />
 				<ChevronRight className="jt-gallery-row-chevron" size={18} aria-hidden="true" />
@@ -222,6 +227,23 @@ function GalleryEditor({api, initial}: {api: Api; initial: Gallery | null}) {
 			else setDialogError(failureMessage(failure));
 		} finally { busy.current = false; if (alive()) setWorking(false); }
 	}
+	/** Same uncertainty rules as the password: the cover is a revisioned write on the gallery row. */
+	async function setCover(photoId: number | null) {
+		if (busy.current || locked || !baseline) return;
+		busy.current = true; setWorking(true); setError(''); setFeedback('');
+		let acknowledged = false;
+		try {
+			await api.request<Gallery>(`galleries/${baseline.id}/cover`, {method: 'PUT', body: {photoId, revision: baseline.revision}, signal: signal()});
+			acknowledged = true;
+			if (!alive()) return;
+			const current = await readGallery(baseline.id);
+			if (alive()) { rebase(current); setFeedback(t(photoId === null ? 'gallery.coverRemoved' : 'gallery.coverSaved')); }
+		} catch (failure) {
+			if (!alive()) return;
+			if (uncertainFailure(failure, acknowledged)) { setUncertain(true); setError(`${t('gallery.coverUncertain')} ${failureMessage(failure)}`); }
+			else setError(failureMessage(failure));
+		} finally { busy.current = false; if (alive()) setWorking(false); }
+	}
 	async function deleteGallery() {
 		if (busy.current || locked || uploadsActive || !baseline) return;
 		busy.current = true; setWorking(true); setDialogError('');
@@ -255,7 +277,7 @@ function GalleryEditor({api, initial}: {api: Api; initial: Gallery | null}) {
 			<div className="jt-form-actions"><button type="submit" className="jt-button" disabled={locked || !dirty || !valid}><Save size={17} aria-hidden="true" />{t(working ? 'gallery.working' : knownId ? 'gallery.save' : 'gallery.createSubmit')}</button><span className="jt-small jt-muted" role="status">{baseline ? t(dirty ? 'gallery.dirty' : 'gallery.clean') : ''}</span>{baseline && <span className="jt-small jt-muted">{t('gallery.revision', {revision: number(baseline.revision)})}</span>}</div>
 			{!baseline && <details className="jt-gallery-help"><summary><Info size={15} aria-hidden="true" />{t('common.help')}</summary><p>{t('gallery.createHelp')}</p></details>}
 		</form>
-		{baseline && !gone && <PhotoManager key={baseline.id} api={api} galleryId={baseline.id} onUploadsChange={setUploadsActive} />}
+		{baseline && !gone && <PhotoManager key={baseline.id} api={api} galleryId={baseline.id} coverPhotoId={baseline.coverPhotoId} coverLocked={locked} onCover={photoId => void setCover(photoId)} onUploadsChange={setUploadsActive} />}
 		{baseline && !gone && <section className="jt-panel jt-gallery-danger" aria-labelledby="gallery-danger-title"><div><h2 id="gallery-danger-title">{t('gallery.deleteGallery')}</h2><p className="jt-small jt-muted">{t('gallery.deleteGalleryHint')}</p></div><button type="button" className="jt-button jt-gallery-danger-button" disabled={locked || uploadsActive} onClick={() => { setDialogError(''); setDialog('delete'); }}><Trash2 size={16} aria-hidden="true" />{t('gallery.deleteGallery')}</button></section>}
 		{dialog === 'password' && <PasswordDialog replacing={hasPassword} working={working} error={dialogError} onSubmit={password => void setPassword(password)} onCancel={() => { if (!busy.current) setDialog(null); }} />}
 		{dialog === 'delete' && baseline && <Dialog title={t('gallery.deleteGalleryTitle', {title: baseline.title})} onCancel={() => { if (!busy.current) setDialog(null); }}>
@@ -285,7 +307,7 @@ function PasswordDialog({replacing, working, error, onSubmit, onCancel}: {replac
 	</Dialog>;
 }
 
-function PhotoManager({api, galleryId, onUploadsChange}: {api: Api; galleryId: number; onUploadsChange: (active: boolean) => void}) {
+function PhotoManager({api, galleryId, coverPhotoId, coverLocked, onCover, onUploadsChange}: {api: Api; galleryId: number; coverPhotoId: number | null; coverLocked: boolean; onCover: (photoId: number | null) => void; onUploadsChange: (active: boolean) => void}) {
 	const {t, number} = useI18n();
 	const lifetime = useLifetime();
 	const storage = useStorage(api);
@@ -462,7 +484,7 @@ function PhotoManager({api, galleryId, onUploadsChange}: {api: Api; galleryId: n
 		</section>
 		<section className="jt-panel jt-gallery-photos" aria-labelledby="gallery-photos-title">
 			<div className="jt-gallery-heading">
-				<h2 id="gallery-photos-title"><PhotoCount count={photos.length} /></h2>
+				<div><h2 id="gallery-photos-title"><PhotoCount count={photos.length} /></h2>{photos.length > 0 && coverPhotoId === null && <p className="jt-small jt-muted jt-gallery-cover-hint"><Star size={14} aria-hidden="true" />{t('gallery.coverHint')}</p>}</div>
 				{photos.length > 0 && <div className="jt-gallery-actions">
 					{selected.size > 0 && <span className="jt-small jt-muted" role="status">{t('gallery.selected', {count: number(selected.size)})}</span>}
 					<button type="button" className="jt-icon-button" title={t('gallery.selectAll')} aria-label={t('gallery.selectAll')} disabled={selectionLocked || selected.size === photos.length} onClick={() => setSelected(new Set(photos.map(photo => photo.id)))}><CheckCheck size={18} aria-hidden="true" /></button>
@@ -475,11 +497,14 @@ function PhotoManager({api, galleryId, onUploadsChange}: {api: Api; galleryId: n
 			{photosLoading && !photos.length ? <Loading /> : !photos.length ? !photosError && <div className="jt-quiet-empty"><ImageUp size={28} aria-hidden="true" /><h3>{t('gallery.noPhotos')}</h3></div>
 				: <ul className="jt-gallery-grid" aria-busy={photosLoading || deleting}>{photos.map((photo, index) => {
 					const href = safeHref(photo.webUrl);
+					const isCover = photo.id === coverPhotoId;
 					return <li key={photo.id} className={selected.has(photo.id) ? 'is-selected' : undefined}>
 						<label className="jt-gallery-tile">
 							<input type="checkbox" className="jt-gallery-check" checked={selected.has(photo.id)} disabled={selectionLocked} aria-label={t('gallery.selectPhoto', {number: number(index + 1), total: number(photos.length)})} onChange={() => toggle(photo.id)} />
 							<img src={safeHref(photo.thumbUrl)} alt="" width={photo.thumbWidth || undefined} height={photo.thumbHeight || undefined} loading="lazy" decoding="async" />
 						</label>
+						<button type="button" className={`jt-gallery-cover-toggle${isCover ? ' is-cover' : ''}`} aria-pressed={isCover} disabled={coverLocked || deleting} aria-label={t('gallery.coverPhoto', {number: number(index + 1)})} title={t(isCover ? 'gallery.coverCurrent' : 'gallery.cover')} onClick={() => onCover(isCover ? null : photo.id)}><Star size={16} fill={isCover ? 'currentColor' : 'none'} aria-hidden="true" /></button>
+						{isCover && <span className="jt-gallery-cover-badge" aria-hidden="true">{t('gallery.coverBadge')}</span>}
 						{href && <a className="jt-gallery-open" href={href} target="_blank" rel="noopener" aria-label={t('gallery.openPhoto', {number: number(index + 1)})} title={t('gallery.openPhoto', {number: number(index + 1)})}><Maximize2 size={16} aria-hidden="true" /></a>}
 					</li>;
 				})}</ul>}

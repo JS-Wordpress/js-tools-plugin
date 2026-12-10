@@ -107,7 +107,9 @@ final class Planning {
 			$table = $this->schema->table('semesters');
 			$rows = $this->rows("SELECT * FROM {$table} ORDER BY start_date ASC,id ASC LIMIT 201");
 			if (count($rows) > 200) { throw Failure::storage(); }
-			return array_map(fn(array $row): array => $this->dto('semesters', $row), $rows);
+			$counts = array_column($this->rows('SELECT semester_id, COUNT(*) AS total FROM ' . $this->schema->table('events') . ' WHERE semester_id > 0 GROUP BY semester_id'), 'total', 'semester_id');
+			// List-only metadata for delete confirmations; single-semester DTOs stay revision-comparable.
+			return array_map(fn(array $row): array => $this->dto('semesters', $row) + ['eventCount' => (int) ($counts[$row['id']] ?? 0)], $rows);
 		});
 	}
 
@@ -221,8 +223,18 @@ final class Planning {
 	public function saveEventBatch(int $semesterId, array $body): array {
 		$this->manager();
 		Definition::positiveId($semesterId);
-		if (array_keys($body) !== ['events'] || !is_array($body['events']) || !array_is_list($body['events']) || count($body['events']) > 200) { throw new \InvalidArgumentException(__('Provide at most 200 event rows.', 'js-tools')); }
-		$rows = []; $clientIds = []; $ids = [];
+		$keys = array_keys($body); sort($keys);
+		if (($keys !== ['events'] && $keys !== ['deletions', 'events']) || !is_array($body['events']) || !array_is_list($body['events']) || count($body['events']) > 200) { throw new \InvalidArgumentException(__('Provide at most 200 event rows.', 'js-tools')); }
+		$deletions = $body['deletions'] ?? [];
+		if (!is_array($deletions) || !array_is_list($deletions) || count($deletions) > 200) { throw new \InvalidArgumentException(__('Provide at most 200 deletions.', 'js-tools')); }
+		$rows = []; $clientIds = []; $ids = []; $removals = [];
+		foreach ($deletions as $deletion) {
+			if (!is_array($deletion) || count($deletion) !== 2 || !array_key_exists('id', $deletion)) { throw new \InvalidArgumentException(__('Each deletion needs an ID and revision.', 'js-tools')); }
+			$id = Definition::positiveId($deletion['id']);
+			if (isset($ids[$id])) { throw new \InvalidArgumentException(__('An event may only appear once in a batch.', 'js-tools')); }
+			$ids[$id] = true;
+			$removals[$id] = $this->revision($id, $deletion);
+		}
 		foreach ($body['events'] as $row) {
 			if (!is_array($row) || !isset($row['clientId']) || !is_string($row['clientId']) || preg_match('/\A[\x20-\x7E]{1,64}\z/', $row['clientId']) !== 1 || isset($clientIds[$row['clientId']])) { throw new \InvalidArgumentException(__('Each row needs a unique ASCII client ID of at most 64 characters.', 'js-tools')); }
 			$clientId = $row['clientId']; $clientIds[$clientId] = true;
@@ -235,10 +247,15 @@ final class Planning {
 			if ($value['semesterId'] !== $semesterId) { throw new \InvalidArgumentException(__('Every event must belong to the selected semester.', 'js-tools')); }
 			$rows[] = ['clientId' => $clientId, 'id' => $id, 'revision' => $revision, 'value' => $value];
 		}
-		return $this->transaction(function (int $connection, string $lock) use ($semesterId, $rows): array {
+		return $this->transaction(function (int $connection, string $lock) use ($semesterId, $rows, $removals): array {
 			$this->current('semesters', $semesterId);
 			$validated = [];
 			// Check every relationship and revision before the first mutation.
+			foreach ($removals as $id => $revision) {
+				$current = $this->current('events', $id);
+				if ($current['semesterId'] !== $semesterId) { throw new \InvalidArgumentException(__('The existing event belongs to another semester.', 'js-tools')); }
+				if ($current['revision'] !== $revision) { throw Failure::conflict(); }
+			}
 			foreach ($rows as $row) {
 				$current = $row['id'] === null ? null : $this->current('events', $row['id']);
 				if ($current !== null && $current['semesterId'] !== $semesterId) { throw new \InvalidArgumentException(__('The existing event belongs to another semester.', 'js-tools')); }
@@ -246,10 +263,12 @@ final class Planning {
 				$this->relationships('events', $row['id'], $row['value']);
 				$validated[] = $row + ['current' => $current];
 			}
+			foreach ($removals as $id => $revision) { $this->delete('events', $this->db->prepare('id = %d AND revision = %d', $id, $revision), 1, $connection, $lock); }
 			$result = [];
 			foreach ($validated as $row) { $result[] = ['clientId' => $row['clientId'], 'event' => $this->write('events', $row['id'], $row['value'], $row['revision'], $row['current'], $connection, $lock)]; }
-			return ['events' => $result];
+			return ['events' => $result, 'deleted' => array_keys($removals)];
 		}, function (array $expected): array {
+			foreach ($expected['deleted'] as $id) { $this->absent('events', 'id', $id); }
 			foreach ($expected['events'] as $row) { $this->committed('events', $row['event']); }
 			return $expected;
 		});
@@ -271,6 +290,38 @@ final class Planning {
 	public function saveEvent(?int $id, array $body): array {
 		$this->manager();
 		return $this->save('events', $id, $body, Definition::event($body));
+	}
+
+	/** @return array{deleted:true} */
+	public function deleteEvent(int $id, int $revision): array {
+		$this->manager();
+		$revision = $this->revision($id, ['revision' => $revision]);
+		return $this->transaction(function (int $connection, string $lock) use ($id, $revision): array {
+			if ($this->current('events', $id)['revision'] !== $revision) { throw Failure::conflict(); }
+			$this->delete('events', $this->db->prepare('id = %d AND revision = %d', $id, $revision), 1, $connection, $lock);
+			return ['deleted' => true];
+		}, function (array $expected) use ($id): array {
+			$this->absent('events', 'id', $id);
+			return $expected;
+		});
+	}
+
+	/** Deletes the semester together with every event assigned to it. @return array{deleted:true,events:int} */
+	public function deleteSemester(int $id, int $revision): array {
+		$this->manager();
+		$revision = $this->revision($id, ['revision' => $revision]);
+		return $this->transaction(function (int $connection, string $lock) use ($id, $revision): array {
+			if ($this->current('semesters', $id)['revision'] !== $revision) { throw Failure::conflict(); }
+			// The shared edit lock serializes planning writers, so the count is exact for this transaction.
+			$events = (int) $this->scalar($this->db->prepare('SELECT COUNT(*) FROM ' . $this->schema->table('events') . ' WHERE semester_id = %d', $id));
+			if ($events > 0) { $this->delete('events', $this->db->prepare('semester_id = %d', $id), $events, $connection, $lock); }
+			$this->delete('semesters', $this->db->prepare('id = %d AND revision = %d', $id, $revision), 1, $connection, $lock);
+			return ['deleted' => true, 'events' => $events];
+		}, function (array $expected) use ($id): array {
+			$this->absent('semesters', 'id', $id);
+			$this->absent('events', 'semester_id', $id);
+			return $expected;
+		});
 	}
 
 	/** Shared relationship lock; DDL is complete before this transaction starts.
@@ -347,9 +398,7 @@ final class Planning {
 			$columns['created_at'] = $current === null ? gmdate('Y-m-d H:i:s') : str_replace('T', ' ', substr($current['createdAt'], 0, 19));
 			$columns['updated_at'] = gmdate('Y-m-d H:i:s');
 		}
-		$this->manager();
-		$this->guard($connection, $lock);
-		$guard = $this->db->prepare('CONNECTION_ID() = %d AND IS_USED_LOCK(%s) = %d', $connection, $lock, $connection);
+		$guard = $this->owned($connection, $lock);
 		$table = $this->schema->table($kind);
 		if ($id === null) {
 			$fields = implode(',', array_keys($columns));
@@ -363,6 +412,22 @@ final class Planning {
 		}
 		if ($affected !== 1 || $id < 1) { throw Failure::storage(); }
 		return $this->dto($kind, ['id' => $id] + $columns);
+	}
+
+	private function delete(string $kind, string $where, int $expected, int $connection, string $lock): void {
+		$guard = $this->owned($connection, $lock);
+		if ($this->execute('DELETE FROM ' . $this->schema->table($kind) . " WHERE {$where} AND {$guard}") !== $expected) { throw Failure::storage(); }
+	}
+
+	private function absent(string $kind, string $column, int $id): void {
+		if ((int) $this->scalar($this->db->prepare('SELECT COUNT(*) FROM ' . $this->schema->table($kind) . " WHERE {$column} = %d", $id)) !== 0) { throw Failure::storage(); }
+	}
+
+	/** Fresh authority and lock ownership, returned as the SQL guard every mutation must carry. */
+	private function owned(int $connection, string $lock): string {
+		$this->manager();
+		$this->guard($connection, $lock);
+		return $this->db->prepare('CONNECTION_ID() = %d AND IS_USED_LOCK(%s) = %d', $connection, $lock, $connection);
 	}
 
 	private function guard(int $connection, string $lock): void {

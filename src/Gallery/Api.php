@@ -29,6 +29,7 @@ final class Api {
 			$route('DELETE', fn(\WP_REST_Request $request): array => $this->galleries->delete($this->id($request), $this->number($request->get_query_params()['revision'] ?? null, Galleries::MAX_ID))),
 		]);
 		register_rest_route(RestApi::NAMESPACE, $item . '/password', [$route('PUT', fn(\WP_REST_Request $request): array => $this->galleries->setPassword($this->id($request), $this->body($request)))]);
+		register_rest_route(RestApi::NAMESPACE, $item . '/cover', [$route('PUT', fn(\WP_REST_Request $request): array => $this->galleries->setCover($this->id($request), $this->body($request)))]);
 		register_rest_route(RestApi::NAMESPACE, $item . '/photos', [
 			$route('GET', fn(\WP_REST_Request $request): array => $this->photos($request)),
 			$route('POST', fn(\WP_REST_Request $request): array => $this->upload($request)),

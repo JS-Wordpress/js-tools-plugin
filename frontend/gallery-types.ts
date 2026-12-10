@@ -9,6 +9,9 @@ export interface Gallery {
 	revision: number;
 	createdAt: string;
 	updatedAt: string;
+	/** Chosen cover photo; its thumbnail is public while the gallery is published. */
+	coverPhotoId: number | null;
+	coverUrl: string | null;
 }
 export interface GalleryPhoto {
 	id: number;

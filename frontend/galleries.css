@@ -24,6 +24,8 @@
 .js-tools-app .jt-gallery-row-main { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .js-tools-app .jt-gallery-row-main > .jt-muted { font-size: 13px; }
 .js-tools-app .jt-gallery-row-chevron { color: var(--jt-muted); }
+.js-tools-app .jt-gallery-row-cover, .js-tools-app .jt-gallery-row .jt-feature-icon { display: block; width: 60px; height: 45px; object-fit: cover; border-radius: 8px; background: var(--jt-cloud); }
+.js-tools-app .jt-gallery-row .jt-feature-icon { display: grid; }
 
 /* Settings form */
 .js-tools-app .jt-gallery-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px 20px; }
@@ -85,6 +87,12 @@
 .js-tools-app .jt-gallery-open { position: absolute; right: 0; bottom: 0; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; color: #fff; background: linear-gradient(135deg, transparent 40%, rgb(15 23 42 / 55%)); }
 .js-tools-app .jt-gallery-open:hover { color: #fff; }
 .js-tools-app .jt-gallery-open:focus-visible { outline-offset: -3px; }
+.js-tools-app .jt-gallery-cover-toggle { position: absolute; top: 0; right: 0; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; color: #fff; background: linear-gradient(225deg, rgb(15 23 42 / 55%), transparent 60%); cursor: pointer; }
+.js-tools-app .jt-gallery-cover-toggle.is-cover { color: #fbbf24; }
+.js-tools-app .jt-gallery-cover-badge { position: absolute; left: 6px; bottom: 6px; z-index: 1; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: rgb(15 23 42 / 70%); pointer-events: none; }
+.js-tools-app .jt-gallery-cover-hint { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; }
+.js-tools-app .jt-gallery-cover-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.js-tools-app .jt-gallery-cover-toggle:focus-visible { outline: 3px solid var(--jt-brand); outline-offset: -3px; }
 
 /* Destructive actions */
 .js-tools-app .jt-gallery .jt-gallery-danger-button, .js-tools-app .jt-dialog .jt-gallery-danger-button { background: var(--jt-danger); border-color: var(--jt-danger); color: #fff; }
@@ -105,10 +113,9 @@
 @media (max-width: 480px) {
 	.js-tools-app .jt-gallery-fields { grid-template-columns: minmax(0, 1fr); }
 	.js-tools-app .jt-gallery .jt-page-heading > .jt-button { width: 100%; }
-	.js-tools-app .jt-gallery-row .jt-feature-icon { display: none; }
-	.js-tools-app .jt-gallery-row { grid-template-columns: minmax(0, 1fr) auto; }
-	.js-tools-app .jt-gallery-row > .jt-gallery-badges { grid-column: 1 / -1; }
-	.js-tools-app .jt-gallery-row-chevron { grid-column: 2; }
+	/* The cover stays visible on phones; the 760px row layout already wraps the badges. */
+	.js-tools-app .jt-gallery-row { gap: 10px 12px; padding-inline: 12px; }
+	.js-tools-app .jt-gallery-row-cover, .js-tools-app .jt-gallery-row .jt-feature-icon { width: 48px; height: 36px; }
 	.js-tools-app .jt-gallery-actions { margin-left: 0; }
 	.js-tools-app .jt-gallery-danger > .jt-button { width: 100%; }
 }

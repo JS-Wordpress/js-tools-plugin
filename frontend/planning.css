@@ -64,3 +64,6 @@
 	.js-tools-app .jt-planning .jt-page-heading > .jt-button { width: 100%; }
 	.js-tools-app .jt-planning-subscription .jt-form-actions > .jt-button { flex: 1 1 100%; }
 }
+.js-tools-app .jt-button.jt-planning-danger { background: var(--jt-danger); border-color: var(--jt-danger); color: #fff; }
+.js-tools-app .jt-button.jt-planning-danger:hover:not(:disabled) { background: #861f2b; border-color: #861f2b; color: #fff; }
+.js-tools-app .jt-planning-save > .jt-planning-danger { margin-left: auto; }

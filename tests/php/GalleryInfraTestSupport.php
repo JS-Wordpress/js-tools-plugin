@@ -277,11 +277,11 @@ namespace JSTools\Gallery {
 				$row = $this->galleries[(int) $m[1]] ?? null;
 				return $row === null ? null : array_map('strval', array_intersect_key($row, array_flip(['id', 'status', 'password_hash', 'password_revision'])));
 			}
-			if (preg_match("/^SELECT p\\.id,p\\.gallery_id,g\\.title,g\\.status,g\\.password_revision FROM test_only_js_tools_gallery_photos p INNER JOIN test_only_js_tools_galleries g ON g\\.id = p\\.gallery_id WHERE p\\.uuid = '([^']*)'$/", $sql, $m) === 1) {
+			if (preg_match("/^SELECT p\\.id,p\\.gallery_id,g\\.title,g\\.status,g\\.password_revision,g\\.cover_photo_id FROM test_only_js_tools_gallery_photos p INNER JOIN test_only_js_tools_galleries g ON g\\.id = p\\.gallery_id WHERE p\\.uuid = '([^']*)'$/", $sql, $m) === 1) {
 				foreach ($this->photos as $id => $photo) {
 					$gallery = $this->galleries[$photo['gallery_id']] ?? null;
 					if ($photo['uuid'] === $m[1] && $gallery !== null) {
-						return ['id' => (string) $id, 'gallery_id' => (string) $photo['gallery_id'], 'title' => $gallery['title'], 'status' => $gallery['status'], 'password_revision' => (string) $gallery['password_revision']];
+						return ['id' => (string) $id, 'gallery_id' => (string) $photo['gallery_id'], 'title' => $gallery['title'], 'status' => $gallery['status'], 'password_revision' => (string) $gallery['password_revision'], 'cover_photo_id' => (string) ($gallery['cover_photo_id'] ?? 0)];
 					}
 				}
 				return null;

@@ -226,7 +226,7 @@ final class PlanningBatchTest extends TestCase {
 		self::assertInstanceOf(WP_REST_Response::class, $result);
 		self::assertCount(200, $result->data['events']);
 		self::assertCount(200, $this->planning->semesterEvents(1)['events']);
-		self::assertSame(['events' => []], $batch($this->request(['events' => []], ['id' => '1']))->data);
+		self::assertSame(['events' => [], 'deleted' => []], $batch($this->request(['events' => []], ['id' => '1']))->data);
 		self::assertCount(200, $this->db->data['events']);
 		$this->failure(404, fn() => $this->planning->saveEventBatch(999, ['events' => []]));
 	}
@@ -277,5 +277,62 @@ final class PlanningBatchTest extends TestCase {
 		self::assertSame(1, $result->data['total']);
 		self::assertNotEmpty($result->data['warnings']);
 		self::assertSame($before, $this->db->data);
+	}
+
+	public function testDeleteEventRequiresCurrentRevisionAndManagerAuthority(): void {
+		$event = $this->planning->saveEvent(null, $this->draft());
+		$before = $this->db->data;
+		$this->failure(409, fn() => $this->planning->deleteEvent($event['id'], 2));
+		self::assertSame($before, $this->db->data);
+		TestState::$users[12] = new WP_User(12, ['js_tools_leiter']);
+		$this->failure(403, fn() => $this->planning->deleteEvent($event['id'], 1));
+		TestState::$users[12] = new WP_User(12, ['administrator']);
+		$delete = $this->routes()['js-tools/v1/planning/events/(?P<id>[1-9][0-9]*)'];
+		$route = array_values(array_filter($delete, static fn(array $item): bool => $item['methods'] === 'DELETE'))[0]['callback'];
+		self::assertSame(400, $route($this->request([], ['id' => (string) $event['id']]))->data['status']);
+		self::assertSame(['deleted' => true], $route($this->request([], ['id' => (string) $event['id'], 'revision' => '1']))->data);
+		self::assertSame([], $this->db->data['events']);
+		self::assertSame(404, $route($this->request([], ['id' => (string) $event['id'], 'revision' => '1']))->data['status']);
+	}
+
+	public function testDeleteSemesterRemovesOnlyItsEventsAndReportsUncertainCommit(): void {
+		$other = $this->planning->saveSemester(null, ['title' => 'Other', 'startDate' => '2026-04-01', 'endDate' => '2026-04-30']);
+		$this->planning->saveEvent(null, $this->draft());
+		$this->planning->saveEvent(null, $this->draft(['title' => 'Second']));
+		$kept = [$this->planning->saveEvent(null, $this->draft(['semesterId' => $other['id'], 'startsAt' => '2026-04-01', 'endsAt' => '2026-04-02'])), $this->planning->saveEvent(null, $this->draft(['semesterId' => null]))];
+		self::assertSame([2, 1], array_column($this->planning->semesters(), 'eventCount'));
+		$before = $this->db->data;
+		$this->failure(409, fn() => $this->planning->deleteSemester($this->semester['id'], 2));
+		self::assertSame($before, $this->db->data);
+		self::assertSame(['deleted' => true, 'events' => 2], $this->planning->deleteSemester($this->semester['id'], 1));
+		self::assertSame([$other['id']], array_keys($this->db->data['semesters']));
+		self::assertSame(array_column($kept, 'id'), array_keys($this->db->data['events']));
+		$this->db->afterCommit = static function (): void { TestState::$users[12] = new WP_User(12, ['js_tools_leiter']); };
+		$this->failure(503, fn() => $this->planning->deleteSemester($other['id'], 1));
+		self::assertSame([], $this->db->data['semesters']);
+	}
+
+	public function testBatchDeletionsApplyAtomicallyWithUpsertsAndStayInsideTheSemester(): void {
+		$other = $this->planning->saveSemester(null, ['title' => 'Other', 'startDate' => '2026-04-01', 'endDate' => '2026-04-30']);
+		$keep = $this->planning->saveEvent(null, $this->draft());
+		$remove = $this->planning->saveEvent(null, $this->draft(['title' => 'Remove']));
+		$foreign = $this->planning->saveEvent(null, $this->draft(['semesterId' => $other['id'], 'startsAt' => '2026-04-01', 'endsAt' => '2026-04-02']));
+		$upserts = [$this->draft(['clientId' => 'keep', 'id' => $keep['id'], 'revision' => 1, 'title' => 'Kept']), $this->draft(['clientId' => 'new'])];
+		$before = $this->db->data;
+		foreach ([409 => [['id' => $remove['id'], 'revision' => 2]], 400 => [['id' => $foreign['id'], 'revision' => 1]], 0 => [['id' => $keep['id'], 'revision' => 1]], 404 => [['id' => 999, 'revision' => 1]]] as $status => $deletions) {
+			$operation = fn() => $this->planning->saveEventBatch($this->semester['id'], ['events' => $upserts, 'deletions' => $deletions]);
+			if ($status === 409 || $status === 404) { $this->failure($status, $operation); } else { $this->invalid($operation); }
+			self::assertSame($before, $this->db->data);
+		}
+		$this->invalid(fn() => $this->planning->saveEventBatch($this->semester['id'], ['events' => [], 'deletions' => [['id' => $remove['id'], 'revision' => 1], ['id' => $remove['id'], 'revision' => 1]]]));
+		$this->db->afterWrite = function (): void { $this->db->failOn = 'INSERT INTO'; };
+		$this->failure(503, fn() => $this->planning->saveEventBatch($this->semester['id'], ['events' => $upserts, 'deletions' => [['id' => $remove['id'], 'revision' => 1]]]));
+		self::assertSame($before, $this->db->data);
+		$this->db->failOn = null;
+		$result = $this->planning->saveEventBatch($this->semester['id'], ['deletions' => [['id' => $remove['id'], 'revision' => 1]], 'events' => $upserts]);
+		self::assertSame([$remove['id']], $result['deleted']);
+		self::assertSame(['Kept', 'Event'], array_column(array_column($result['events'], 'event'), 'title'));
+		self::assertArrayNotHasKey($remove['id'], $this->db->data['events']);
+		self::assertArrayHasKey($foreign['id'], $this->db->data['events']);
 	}
 }

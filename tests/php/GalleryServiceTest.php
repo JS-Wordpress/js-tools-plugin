@@ -26,7 +26,7 @@ final class GalleryServiceTest extends TestCase {
 	private Images $images;
 	private Access $access;
 	private Galleries $galleries;
-	private const DTO_KEYS = ['id', 'title', 'date', 'status', 'hasPassword', 'photoCount', 'revision', 'createdAt', 'updatedAt'];
+	private const DTO_KEYS = ['id', 'title', 'date', 'status', 'hasPassword', 'photoCount', 'revision', 'createdAt', 'updatedAt', 'coverPhotoId', 'coverUrl'];
 	private const PHOTO_KEYS = ['id', 'uuid', 'width', 'height', 'thumbWidth', 'thumbHeight', 'takenAt', 'sourceHash', 'thumbUrl', 'webUrl', 'downloadUrl'];
 
 	protected function setUp(): void {
@@ -397,7 +397,7 @@ final class GalleryServiceTest extends TestCase {
 			$this->invalid(fn() => $this->galleries->publicPhotos(3, $number, $size));
 		}
 		$this->failure(404, fn() => $this->galleries->photos(99, 1, 10));
-		self::assertSame([['id' => 3, 'title' => 'New', 'date' => '2026-08-01', 'photoCount' => 3], ['id' => 2, 'title' => 'Old', 'date' => '2024-05-01', 'photoCount' => 0]], $this->galleries->publicList());
+		self::assertSame([['id' => 3, 'title' => 'New', 'date' => '2026-08-01', 'photoCount' => 3, 'coverUrl' => null], ['id' => 2, 'title' => 'Old', 'date' => '2024-05-01', 'photoCount' => 0, 'coverUrl' => null]], $this->galleries->publicList());
 		$public = $this->galleries->publicPhotos(3, 1, 2);
 		self::assertSame(['photos', 'total'], array_keys($public));
 		self::assertSame(array_slice($page['photos'], 0, 2), $public['photos']);
@@ -405,6 +405,52 @@ final class GalleryServiceTest extends TestCase {
 		$this->access->manager = false;
 		self::assertCount(2, $this->galleries->publicList(), 'Public projections need no manager authority; callers apply Access::canView.');
 		self::assertSame(1, $this->galleries->publicGallery(1)['id']);
+	}
+
+	public function testCoverMustBelongToTheGalleryUsesCasAndIsPublicOnlyWhenPublished(): void {
+		$this->gallery();
+		$this->gallery(['title' => 'Other']);
+		$photo = $this->galleries->upload(1, $this->upload('cover'))['photo'];
+		$foreign = $this->galleries->upload(2, $this->upload('foreign'))['photo'];
+		self::assertNull($this->galleries->get(1)['coverPhotoId']);
+		$this->db->sql = [];
+		foreach ([['photoId' => $photo['id']], ['photoId' => '1', 'revision' => 1], ['photoId' => 0, 'revision' => 1], ['photoId' => $photo['id'], 'revision' => 1, 'extra' => 1]] as $body) {
+			$this->invalid(fn() => $this->galleries->setCover(1, $body));
+		}
+		$this->failure(404, fn() => $this->galleries->setCover(1, ['photoId' => $foreign['id'], 'revision' => 1]));
+		$this->failure(409, fn() => $this->galleries->setCover(1, ['photoId' => $photo['id'], 'revision' => 7]));
+		self::assertSame([], $this->mutations());
+		$this->access->manager = false;
+		$this->failure(403, fn() => $this->galleries->setCover(1, ['photoId' => $photo['id'], 'revision' => 1]));
+		$this->access->manager = true;
+		$covered = $this->galleries->setCover(1, ['photoId' => $photo['id'], 'revision' => 1]);
+		self::assertSame(self::DTO_KEYS, array_keys($covered));
+		self::assertSame([$photo['id'], $photo['thumbUrl'], 2], [$covered['coverPhotoId'], $covered['coverUrl'], $covered['revision']]);
+		self::assertSame($covered, $this->galleries->get(1));
+		self::assertSame([], $this->galleries->publicList(), 'Drafts stay out of the public list.');
+		$revision = $this->galleries->setPassword(1, ['password' => 'synthetic secret', 'revision' => 2])['revision'];
+		$this->galleries->update(1, ['title' => 'Summer camp', 'date' => '2026-07-14', 'status' => 'published', 'revision' => $revision]);
+		self::assertSame([['id' => 1, 'title' => 'Summer camp', 'date' => '2026-07-14', 'photoCount' => 1, 'coverUrl' => $photo['thumbUrl']]], $this->galleries->publicList());
+		$removed = $this->galleries->setCover(1, ['photoId' => null, 'revision' => $revision + 1]);
+		self::assertSame([null, null], [$removed['coverPhotoId'], $removed['coverUrl']]);
+		self::assertSame(0, $this->db->data['galleries'][1]['cover_photo_id']);
+		self::assertNull($this->galleries->publicList()[0]['coverUrl']);
+	}
+
+	public function testDeletingTheCoverPhotoClearsTheCoverInTheSameTransaction(): void {
+		$this->gallery();
+		$cover = $this->galleries->upload(1, $this->upload('cover'))['photo'];
+		$other = $this->galleries->upload(1, $this->upload('other'))['photo'];
+		$revision = $this->galleries->setCover(1, ['photoId' => $cover['id'], 'revision' => 1])['revision'];
+		$this->galleries->deletePhotos(1, ['ids' => [$other['id']]]);
+		self::assertSame($cover['id'], $this->galleries->get(1)['coverPhotoId'], 'Deleting another photo keeps the cover.');
+		$this->db->failOn = 'SET cover_photo_id = 0';
+		$this->failure(503, fn() => $this->galleries->deletePhotos(1, ['ids' => [$cover['id']]]));
+		self::assertArrayHasKey($cover['id'], $this->db->data['photos'], 'A failed cover reset rolls the photo deletion back.');
+		$this->db->failOn = null;
+		self::assertSame(['deleted' => 1], $this->galleries->deletePhotos(1, ['ids' => [$cover['id']]]));
+		$gallery = $this->galleries->get(1);
+		self::assertSame([null, null, $revision], [$gallery['coverPhotoId'], $gallery['coverUrl'], $gallery['revision']], 'The dependent reset keeps the editor revision.');
 	}
 
 	public function testStorageReportsStatusAndUploadLimitWithoutPath(): void {

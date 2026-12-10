@@ -84,6 +84,10 @@ final class PlanningDatabase extends \wpdb {
 			}
 			return $this->validIndexes ? $rows : [];
 		}
+		if (str_contains($sql, 'GROUP BY semester_id')) {
+			$counts = array_count_values(array_filter(array_column($this->data['events'], 'semester_id')));
+			return array_map(static fn(int $id, int $total): array => ['semester_id' => (string) $id, 'total' => (string) $total], array_keys($counts), $counts);
+		}
 		return $this->select($sql);
 	}
 
@@ -143,6 +147,17 @@ final class PlanningDatabase extends \wpdb {
 			foreach ($sets as $set) { $this->data[$name][$id][$set[1]] = str_starts_with($set[2], "'") ? str_replace("''", "'", substr($set[2], 1, -1)) : (int) $set[2]; }
 			$this->written();
 			return 1;
+		}
+		if (preg_match('/DELETE FROM (\w+) WHERE (.*?) AND CONNECTION_ID/s', $sql, $m)) {
+			$name = $this->name($m[1]);
+			preg_match_all('/(?<!\w)(\w+) = (\d+)/', $m[2], $conditions, PREG_SET_ORDER);
+			$deleted = 0;
+			foreach ($this->data[$name] as $id => $row) {
+				foreach ($conditions as $condition) { if ((int) $row[$condition[1]] !== (int) $condition[2]) { continue 2; } }
+				unset($this->data[$name][$id]); ++$deleted;
+			}
+			$this->written();
+			return $deleted;
 		}
 		throw new \LogicException('Unexpected planning mutation: ' . $sql);
 	}

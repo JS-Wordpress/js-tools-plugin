@@ -62,7 +62,8 @@ final class Delivery {
 	}
 
 	/**
-	 * Missing, invalid and denied requests share one 404 so photo existence never leaks.
+	 * Missing, invalid and denied requests share one 404 so photo existence never leaks. The only
+	 * anonymous exception is the thumbnail of a published gallery's chosen cover.
 	 *
 	 * @param array<mixed> $query
 	 * @return array{status:int,headers:array<string,string>,path:?string,body:string}
@@ -147,8 +148,12 @@ final class Delivery {
 		}
 		$photos = $this->schema->table('photos');
 		$galleries = $this->schema->table('galleries');
-		$row = $this->db->get_row($this->db->prepare("SELECT p.id,p.gallery_id,g.title,g.status,g.password_revision FROM {$photos} p INNER JOIN {$galleries} g ON g.id = p.gallery_id WHERE p.uuid = %s", $uuid), ARRAY_A);
-		if (!is_array($row) || $this->db->last_error !== '' || !$this->access->canView(['id' => (int) $row['gallery_id'], 'status' => (string) $row['status'], 'password_revision' => (int) $row['password_revision']])) {
+		$row = $this->db->get_row($this->db->prepare("SELECT p.id,p.gallery_id,g.title,g.status,g.password_revision,g.cover_photo_id FROM {$photos} p INNER JOIN {$galleries} g ON g.id = p.gallery_id WHERE p.uuid = %s", $uuid), ARRAY_A);
+		if (!is_array($row) || $this->db->last_error !== '') {
+			return $this->notFound();
+		}
+		$publicCover = $size === 'thumb' && $row['status'] === 'published' && (int) $row['cover_photo_id'] === (int) $row['id'];
+		if (!$publicCover && !$this->access->canView(['id' => (int) $row['gallery_id'], 'status' => (string) $row['status'], 'password_revision' => (int) $row['password_revision']])) {
 			return $this->notFound();
 		}
 		try {

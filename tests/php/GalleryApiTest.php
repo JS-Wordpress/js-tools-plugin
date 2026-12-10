@@ -80,7 +80,7 @@ final class GalleryApiTest extends TestCase {
 	public function testRegistersExactManagerRoutesBehindCookieNonceAndGalleryCapability(): void {
 		$expected = [
 			'js-tools/v1/galleries' => ['GET', 'POST'], 'js-tools/v1/galleries/storage' => ['GET'], self::ITEM => ['GET', 'PUT', 'DELETE'],
-			self::ITEM . '/password' => ['PUT'], self::ITEM . '/photos' => ['GET', 'POST'], self::ITEM . '/photos/delete' => ['POST'],
+			self::ITEM . '/password' => ['PUT'], self::ITEM . '/cover' => ['PUT'], self::ITEM . '/photos' => ['GET', 'POST'], self::ITEM . '/photos/delete' => ['POST'],
 		];
 		self::assertSame($expected, array_map(static fn(array $endpoints): array => array_column($endpoints, 'methods'), $this->routes));
 		$cookie = $_COOKIE;
@@ -123,6 +123,9 @@ final class GalleryApiTest extends TestCase {
 		$password = $this->call(self::ITEM . '/password', 'PUT', $this->request(['password' => 'synthetic secret', 'revision' => 2], ['id' => '1']));
 		self::assertSame([true, 3], [$password->data['hasPassword'], $password->data['revision']]);
 		self::assertArrayNotHasKey('password_hash', $password->data);
+		self::assertSame(404, $this->httpStatus($this->call(self::ITEM . '/cover', 'PUT', $this->request(['photoId' => 5, 'revision' => 3], ['id' => '1']))));
+		$cover = $this->call(self::ITEM . '/cover', 'PUT', $this->request(['photoId' => null, 'revision' => 3], ['id' => '1']));
+		self::assertSame([null, null, 4], [$cover->data['coverPhotoId'], $cover->data['coverUrl'], $cover->data['revision']]);
 	}
 
 	public function testDeleteReadsRevisionFromQueryOnly(): void {

@@ -138,7 +138,7 @@ final class PlanningBackendTest extends TestCase {
 		$semester = $this->planning->saveSemester(null, ['title' => 'Synthetic semester', 'startDate' => '2026-03-01', 'endDate' => '2026-03-31']);
 		$this->planning->saveEvent(null, $this->body($calendar['id'], ['semesterId' => $semester['id'], 'endsAt' => '2026-04-01']));
 		try { $this->planning->saveSemester($semester['id'], ['title' => 'Shorter', 'startDate' => '2026-03-01', 'endDate' => '2026-03-30', 'revision' => 1]); self::fail('Allowed semester to exclude existing event.'); }
-		catch (InvalidArgumentException) { self::assertSame($semester, $this->planning->semesters()[0]); }
+		catch (InvalidArgumentException) { self::assertSame($semester + ['eventCount' => 1], $this->planning->semesters()[0]); }
 		try { $this->planning->saveEvent(null, $this->body($calendar['id'], ['semesterId' => $semester['id'], 'endsAt' => '2026-04-02'])); self::fail('Allowed event beyond semester.'); }
 		catch (InvalidArgumentException) { self::assertCount(1, $this->db->data['events']); }
 		$this->failure(404, fn() => $this->planning->saveEvent(null, $this->body(999)));

@@ -1,38 +1,162 @@
+/* Colours derive from the theme's text colour so any palette or block colour setting carries through. */
 .js-tools-agenda {
+	--js-tools-agenda-line: color-mix(in srgb, currentColor 14%, transparent);
+	--js-tools-agenda-tint: color-mix(in srgb, currentColor 4%, transparent);
+	--js-tools-agenda-accent: color-mix(in srgb, currentColor 8%, transparent);
+	--js-tools-agenda-muted: color-mix(in srgb, currentColor 70%, transparent);
 	font-family: inherit;
 	overflow-wrap: anywhere;
 }
-.js-tools-agenda .js-tools-agenda__day {
-	display: grid;
-	grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
-	gap: 1rem 2rem;
-	padding-block: 1.5rem;
-	border-block-start: 1px solid currentColor;
-}
 .js-tools-agenda h3,
 .js-tools-agenda h4,
-.js-tools-agenda p {
-	margin-block: 0 .5em;
+.js-tools-agenda p,
+.js-tools-agenda ul {
+	margin: 0;
 	font-family: inherit;
 	color: inherit;
 }
-.js-tools-agenda h3,
-.js-tools-agenda h4 { font-size: 1em; }
 .js-tools-agenda .js-tools-agenda__events,
 .js-tools-agenda .js-tools-agenda__subscriptions {
 	list-style: none;
 	padding: 0;
-	margin: 0;
 }
-.js-tools-agenda .js-tools-agenda__event + .js-tools-agenda__event { margin-block-start: 1.5rem; }
-.js-tools-agenda .js-tools-agenda__meta,
+.js-tools-agenda .js-tools-agenda__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Month groups */
+.js-tools-agenda .js-tools-agenda__month + .js-tools-agenda__month { margin-block-start: 2rem; }
+.js-tools-agenda .js-tools-agenda__month-title {
+	display: flex;
+	align-items: center;
+	gap: .75rem;
+	margin-block-end: .75rem;
+	font-size: 1em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.js-tools-agenda .js-tools-agenda__month-title::after {
+	content: "";
+	flex: 1;
+	border-block-start: 1px solid var(--js-tools-agenda-line);
+}
+.js-tools-agenda .js-tools-agenda__events {
+	display: grid;
+	gap: .75rem;
+}
+
+/* Event cards */
+.js-tools-agenda .js-tools-agenda__card {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 1rem;
+	align-items: start;
+	padding: 1rem;
+	border: 1px solid var(--js-tools-agenda-line);
+	border-radius: 14px;
+	background: var(--js-tools-agenda-tint);
+}
+.js-tools-agenda .js-tools-agenda__date {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	box-sizing: border-box;
+	min-inline-size: 4rem;
+	padding: .5rem .375rem;
+	border-radius: 10px;
+	background: var(--js-tools-agenda-accent);
+	line-height: 1.15;
+	text-align: center;
+}
+.js-tools-agenda .js-tools-agenda__day {
+	font-size: 1.5em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.js-tools-agenda .is-range .js-tools-agenda__day { font-size: 1.125em; }
+.js-tools-agenda .js-tools-agenda__month-short {
+	font-size: .75em;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+.js-tools-agenda .js-tools-agenda__weekday {
+	font-size: .75em;
+	color: var(--js-tools-agenda-muted);
+}
+.js-tools-agenda .js-tools-agenda__body {
+	display: grid;
+	gap: .375rem;
+	min-width: 0;
+}
+.js-tools-agenda .js-tools-agenda__title {
+	font-size: 1.0625em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+.js-tools-agenda .js-tools-agenda__labels {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .375rem;
+}
+.js-tools-agenda .js-tools-agenda__calendar,
+.js-tools-agenda .js-tools-agenda__status {
+	padding: .125em .625em;
+	border-radius: 999px;
+	font-size: .75em;
+	font-weight: 600;
+	line-height: 1.5;
+}
+.js-tools-agenda .js-tools-agenda__calendar { border: 1px solid var(--js-tools-agenda-line); }
+.js-tools-agenda .js-tools-agenda__status {
+	border: 1px solid currentColor;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+.js-tools-agenda .js-tools-agenda__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25rem 1rem;
+	font-size: .875em;
+	color: var(--js-tools-agenda-muted);
+}
+.js-tools-agenda .js-tools-agenda__time,
+.js-tools-agenda .js-tools-agenda__location {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: .375em;
+	min-width: 0;
+}
+.js-tools-agenda .js-tools-agenda__icon {
+	flex: none;
+	width: 1em;
+	height: 1em;
+	margin-block-start: .2em;
+}
 .js-tools-agenda .js-tools-agenda__timezone { font-size: .875em; }
-.js-tools-agenda .js-tools-agenda__status { font-weight: 700; }
-.js-tools-agenda .is-cancelled h4 { text-decoration: line-through; }
+.js-tools-agenda .js-tools-agenda__description {
+	font-size: .875em;
+	color: var(--js-tools-agenda-muted);
+}
+
+/* Cancelled events stay listed but recede; the status pill keeps full contrast. */
+.js-tools-agenda .is-cancelled .js-tools-agenda__card {
+	border-style: dashed;
+	background: transparent;
+}
+.js-tools-agenda .is-cancelled :is(.js-tools-agenda__date, .js-tools-agenda__title, .js-tools-agenda__meta, .js-tools-agenda__description) { opacity: .6; }
+.js-tools-agenda .is-cancelled .js-tools-agenda__title { text-decoration: line-through; }
+
+/* Subscription pills */
 .js-tools-agenda .js-tools-agenda__subscriptions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: .75rem 1.5rem;
+	gap: .75rem;
 	margin-block-end: 1.5rem;
 }
 .js-tools-agenda .js-tools-agenda__subscriptions li {
@@ -46,18 +170,30 @@
 	min-height: 44px;
 	max-width: 100%;
 	padding: .5em 1em;
-	border: 1px solid currentColor;
+	border: 1px solid var(--js-tools-agenda-line);
 	border-radius: 999px;
+	background: var(--js-tools-agenda-tint);
 	color: inherit;
 	font-size: .875em;
 	font-weight: 600;
 	text-decoration: none;
 }
-.js-tools-agenda .js-tools-agenda__subscriptions a:hover { text-decoration: underline; }
+.js-tools-agenda .js-tools-agenda__subscriptions a:hover {
+	border-color: currentColor;
+	background: var(--js-tools-agenda-accent);
+}
 .js-tools-agenda .js-tools-agenda__subscriptions a:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 3px;
 }
-@media (max-width: 600px) {
-	.js-tools-agenda .js-tools-agenda__day { grid-template-columns: minmax(0, 1fr); }
+@media (prefers-reduced-motion: no-preference) {
+	.js-tools-agenda .js-tools-agenda__subscriptions a { transition: background-color .15s ease, border-color .15s ease; }
+}
+
+@media (max-width: 480px) {
+	.js-tools-agenda .js-tools-agenda__card {
+		gap: .75rem;
+		padding: .75rem;
+	}
+	.js-tools-agenda .js-tools-agenda__date { min-inline-size: 3.5rem; }
 }

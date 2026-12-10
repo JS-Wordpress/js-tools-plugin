@@ -6,7 +6,7 @@ import {stripTypeScriptTypes} from 'node:module';
 const moduleUrl = source => `data:text/javascript;base64,${Buffer.from(stripTypeScriptTypes(source)).toString('base64')}`;
 const types = moduleUrl(readFileSync(new URL('../../frontend/planning-types.ts', import.meta.url), 'utf8'));
 const source = readFileSync(new URL('../../frontend/semester-planner.ts', import.meta.url), 'utf8').replace("'./planning-types'", JSON.stringify(types));
-const {parseTsv, formatTsv, selectionBounds, pasteCells, setCell, cellValue, changedRows, batchPayload, plannerRow, rowErrors} = await import(moduleUrl(source));
+const {parseTsv, formatTsv, selectionBounds, pasteCells, setCell, cellValue, changedRows, batchPayload, plannerRow, rowErrors, toggleDeletion} = await import(moduleUrl(source));
 const settings = {calendars: [{id: 1}], semesters: [{id: 2, startDate: '2026-01-01', endDate: '2026-06-30'}], timezone: 'Europe/Zurich'};
 const event = {id: 9, revision: 3, uid: 'private', createdAt: 'private', updatedAt: 'private', calendarId: 1, semesterId: 2, title: 'Camp', description: 'Keep\nthis', location: 'Forest', allDay: false, startsAt: '2026-06-29T09:00', endsAt: '2026-06-30T17:00', timezone: 'Europe/Zurich', status: 'published'};
 
@@ -129,4 +129,19 @@ test('validation identifies cells and semester limits rather than normalizing in
 	assert.ok(errors.startTime);
 	assert.ok(errors.timezone);
 	assert.ok(rowErrors({...row, endsAt: '2026-07-01T00:01'}, settings, 2).endDate);
+});
+
+test('removing rows drops unsaved drafts, toggles saved rows and sends deletions instead of upserts', () => {
+	const saved = plannerRow(event, 'a');
+	const other = plannerRow({...event, id: 10, revision: 1}, 'b');
+	const fresh = plannerRow({...event, id: undefined, revision: undefined, title: ''}, 'new-1');
+	const marked = toggleDeletion([saved, fresh, other], 0, 1);
+	assert.deepEqual(marked.map(row => [row.clientId, Boolean(row.deleted)]), [['a', true], ['b', false]]);
+	assert.deepEqual(rowErrors({...marked[0], title: ''}, settings, 2), {});
+	assert.deepEqual(changedRows(marked, [saved, other]).map(row => row.clientId), ['a']);
+	assert.deepEqual(batchPayload(marked, [saved, other], 2), {events: [], deletions: [{id: 9, revision: 3}]});
+	assert.deepEqual(toggleDeletion(marked, 0, 1).map(row => Boolean(row.deleted)), [true, true]);
+	const restored = toggleDeletion(marked, 0, 0);
+	assert.equal(changedRows(restored, [saved, other]).length, 0);
+	assert.throws(() => batchPayload([{...marked[0], revision: 2}], [saved], 2));
 });
