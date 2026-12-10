@@ -7,10 +7,10 @@ namespace JSTools\Planning;
 /** RFC 5545, sections 3.1, 3.3.11 and 3.8. No transport or authentication state. */
 final class ICalendar {
 	/** @param array<string,mixed> $calendar @param list<array<string,mixed>> $events */
-	public function serialize(array $calendar, array $events): string {
+	public function serialize(array $calendar, array $events, bool $includeDrafts = false): string {
 		$lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JS Tools//Agenda//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' . $this->text($calendar['title'])];
 		foreach ($events as $event) {
-			if (!in_array($event['status'], ['published', 'cancelled'], true)) { continue; }
+			if (!in_array($event['status'], ['published', 'cancelled'], true) && !($includeDrafts && $event['status'] === 'draft')) { continue; }
 			$lines[] = 'BEGIN:VEVENT';
 			$lines[] = 'UID:' . $this->text($event['uid']);
 			$lines[] = 'SEQUENCE:' . max(0, (int) $event['revision']);
@@ -24,7 +24,7 @@ final class ICalendar {
 			foreach (['SUMMARY' => 'title', 'DESCRIPTION' => 'description', 'LOCATION' => 'location'] as $property => $key) {
 				$lines[] = $property . ':' . $this->text($event[$key]);
 			}
-			$lines[] = 'STATUS:' . ($event['status'] === 'cancelled' ? 'CANCELLED' : 'CONFIRMED');
+			$lines[] = 'STATUS:' . match ($event['status']) { 'cancelled' => 'CANCELLED', 'draft' => 'TENTATIVE', default => 'CONFIRMED' };
 			$lines[] = 'END:VEVENT';
 		}
 		$lines[] = 'END:VCALENDAR';

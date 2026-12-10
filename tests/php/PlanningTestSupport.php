@@ -26,6 +26,8 @@ final class PlanningDatabase extends \wpdb {
 	public ?string $reconnectOn = null;
 	public ?string $failOn = null;
 	public ?\Closure $afterLock = null;
+	public ?\Closure $afterWrite = null;
+	public ?\Closure $afterCommit = null;
 	public bool $validIndexes = true;
 	private ?array $snapshot = null;
 	private array $nextIds = [];
@@ -119,7 +121,11 @@ final class PlanningDatabase extends \wpdb {
 		}
 		if ($sql === 'START TRANSACTION') { $this->snapshot = $this->data; return 0; }
 		if ($sql === 'ROLLBACK' || ($sql === 'COMMIT' && $this->loseCommit)) { if ($this->snapshot !== null) { $this->data = $this->snapshot; $this->snapshot = null; } return 0; }
-		if ($sql === 'COMMIT') { $this->snapshot = null; return 0; }
+		if ($sql === 'COMMIT') {
+			$this->snapshot = null;
+			if ($this->afterCommit !== null) { $callback = $this->afterCommit; $this->afterCommit = null; $callback(); }
+			return 0;
+		}
 		if (!preg_match('/CONNECTION_ID\(\) = (\d+) AND IS_USED_LOCK\(\'([^\']+)\'\) = (\d+)/', $sql, $guard)) { throw new \LogicException('Unguarded planning mutation.'); }
 		if ((int) $guard[1] !== $this->connectionId || ($this->locks[$guard[2]] ?? 0) !== (int) $guard[3]) { return 0; }
 		if (preg_match('/INSERT INTO (\w+) \(([^)]+)\) SELECT (.*?) WHERE CONNECTION_ID/s', $sql, $m)) {
@@ -127,16 +133,22 @@ final class PlanningDatabase extends \wpdb {
 			preg_match_all('/\'((?:[^\']|\'\')*)\'|[0-9]+/', $m[3], $tokens, PREG_SET_ORDER);
 			$values = array_map(static fn(array $v): int|string => str_starts_with($v[0], "'") ? str_replace("''", "'", $v[1]) : (int) $v[0], $tokens);
 			$this->insert_id = $this->nextIds[$name] = ($this->nextIds[$name] ?? 0) + 1;
-			$this->data[$name][$this->insert_id] = ['id' => $this->insert_id] + array_combine(explode(',', $m[2]), $values); return 1;
+			$this->data[$name][$this->insert_id] = ['id' => $this->insert_id] + array_combine(explode(',', $m[2]), $values);
+			$this->written(); return 1;
 		}
 		if (preg_match('/UPDATE (\w+) SET (.*?) WHERE id = (\d+) AND revision = (\d+)/s', $sql, $m)) {
 			$name = $this->name($m[1]); $id = (int) $m[3];
 			if (!isset($this->data[$name][$id]) || $this->data[$name][$id]['revision'] !== (int) $m[4]) { return 0; }
 			preg_match_all('/(\w+) = (\'(?:[^\']|\'\')*\'|[0-9]+)/s', $m[2], $sets, PREG_SET_ORDER);
 			foreach ($sets as $set) { $this->data[$name][$id][$set[1]] = str_starts_with($set[2], "'") ? str_replace("''", "'", substr($set[2], 1, -1)) : (int) $set[2]; }
+			$this->written();
 			return 1;
 		}
 		throw new \LogicException('Unexpected planning mutation: ' . $sql);
+	}
+
+	private function written(): void {
+		if ($this->afterWrite !== null) { $callback = $this->afterWrite; $this->afterWrite = null; $callback(); }
 	}
 }
 

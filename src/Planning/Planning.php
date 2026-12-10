@@ -163,6 +163,98 @@ final class Planning {
 		});
 	}
 
+	/** Entire assigned collection, independent of the agenda date window. @return array<string,mixed> */
+	public function semesterEvents(int $semesterId): array {
+		$this->manager();
+		return $this->quiet(function () use ($semesterId): array {
+			$semester = $this->current('semesters', $semesterId);
+			$events = $this->semesterRows($semesterId, null, true, 200);
+			$this->manager();
+			return ['semester' => $semester, 'events' => $events, 'limit' => 200];
+		});
+	}
+
+	/** @return list<array<string,mixed>> */
+	private function semesterRows(int $semesterId, ?int $calendarId, bool $includeDrafts, int $limit): array {
+		$table = $this->schema->table('events');
+		$sql = $this->db->prepare("SELECT * FROM {$table} WHERE semester_id = %d", $semesterId);
+		if ($calendarId !== null) { $sql .= $this->db->prepare(' AND calendar_id = %d', $calendarId); }
+		if (!$includeDrafts) { $sql .= " AND status IN ('published','cancelled')"; }
+		$rows = $this->rows($sql . ' ORDER BY starts_at ASC,id ASC LIMIT ' . ($limit + 1));
+		if (count($rows) > $limit) { throw new Failure(503, __('This semester exceeds the planning collection limit.', 'js-tools')); }
+		return array_map(fn(array $row): array => $this->dto('events', $row), $rows);
+	}
+
+	/** @return array<string,mixed> */
+	public function exportSemester(int $semesterId, ?int $calendarId = null, bool $includeDrafts = false): array {
+		$this->manager();
+		return $this->quiet(function () use ($semesterId, $calendarId, $includeDrafts): array {
+			$semester = $this->current('semesters', $semesterId);
+			if ($calendarId !== null) { $this->current('calendars', $calendarId); }
+			$events = $this->semesterRows($semesterId, $calendarId, $includeDrafts, 5000);
+			$content = (new ICalendar())->serialize(['title' => $semester['title']], $events, $includeDrafts);
+			$this->manager();
+			return ['filename' => 'semester-' . $semesterId . '.ics', 'content' => $content];
+		});
+	}
+
+	/** Manager-authorized destination context; the parser itself has no service authority. @return array<string,mixed> */
+	public function previewImport(int $calendarId, int $semesterId, string $content): array {
+		$this->manager();
+		if (strlen($content) > 524288) { throw new Failure(413, __('The calendar file is too large.', 'js-tools')); }
+		return $this->quiet(function () use ($calendarId, $semesterId, $content): array {
+			$this->current('calendars', $calendarId);
+			$semester = $this->current('semesters', $semesterId);
+			$result = Import::preview($content, $calendarId, $semesterId, $this->timezone());
+			$events = [];
+			foreach ($result['events'] as $index => $event) {
+				try { Definition::withinSemester($event, $semester); $events[] = $event; }
+				catch (\InvalidArgumentException $error) { $result['warnings'][] = sprintf(__('Imported event %d: %s', 'js-tools'), $index + 1, $error->getMessage()); ++$result['skipped']; }
+			}
+			$result['events'] = $events;
+			$this->manager();
+			return $result;
+		});
+	}
+
+	/** @param array<string,mixed> $body @return array<string,mixed> */
+	public function saveEventBatch(int $semesterId, array $body): array {
+		$this->manager();
+		Definition::positiveId($semesterId);
+		if (array_keys($body) !== ['events'] || !is_array($body['events']) || !array_is_list($body['events']) || count($body['events']) > 200) { throw new \InvalidArgumentException(__('Provide at most 200 event rows.', 'js-tools')); }
+		$rows = []; $clientIds = []; $ids = [];
+		foreach ($body['events'] as $row) {
+			if (!is_array($row) || !isset($row['clientId']) || !is_string($row['clientId']) || preg_match('/\A[\x20-\x7E]{1,64}\z/', $row['clientId']) !== 1 || isset($clientIds[$row['clientId']])) { throw new \InvalidArgumentException(__('Each row needs a unique ASCII client ID of at most 64 characters.', 'js-tools')); }
+			$clientId = $row['clientId']; $clientIds[$clientId] = true;
+			$id = array_key_exists('id', $row) ? Definition::positiveId($row['id']) : null;
+			if ($id !== null && isset($ids[$id])) { throw new \InvalidArgumentException(__('An event may only appear once in a batch.', 'js-tools')); }
+			if ($id !== null) { $ids[$id] = true; }
+			unset($row['clientId'], $row['id']);
+			$revision = $this->revision($id, $row);
+			$value = Definition::event($row);
+			if ($value['semesterId'] !== $semesterId) { throw new \InvalidArgumentException(__('Every event must belong to the selected semester.', 'js-tools')); }
+			$rows[] = ['clientId' => $clientId, 'id' => $id, 'revision' => $revision, 'value' => $value];
+		}
+		return $this->transaction(function (int $connection, string $lock) use ($semesterId, $rows): array {
+			$this->current('semesters', $semesterId);
+			$validated = [];
+			// Check every relationship and revision before the first mutation.
+			foreach ($rows as $row) {
+				$current = $row['id'] === null ? null : $this->current('events', $row['id']);
+				if ($current !== null && $current['semesterId'] !== $semesterId) { throw new \InvalidArgumentException(__('The existing event belongs to another semester.', 'js-tools')); }
+				if ($current !== null && $current['revision'] !== $row['revision']) { throw Failure::conflict(); }
+				$this->relationships('events', $row['id'], $row['value']);
+				$validated[] = $row + ['current' => $current];
+			}
+			$result = [];
+			foreach ($validated as $row) { $result[] = ['clientId' => $row['clientId'], 'event' => $this->write('events', $row['id'], $row['value'], $row['revision'], $row['current'], $connection, $lock)]; }
+			return ['events' => $result];
+		}, function (array $expected): array {
+			foreach ($expected['events'] as $row) { $this->committed('events', $row['event']); }
+			return $expected;
+		});
+	}
+
 	/** @param array<string,mixed> $body @return array<string,mixed> */
 	public function saveCalendar(?int $id, array $body): array {
 		$this->manager();
@@ -185,59 +277,92 @@ final class Planning {
 	 * @param array<string,mixed> $body @param array<string,mixed> $value @return array<string,mixed>
 	 */
 	private function save(string $kind, ?int $id, array $body, array $value): array {
+		$revision = $this->revision($id, $body);
+		return $this->transaction(function (int $connection, string $lock) use ($kind, $id, $value, $revision): array {
+			$current = $id === null ? null : $this->current($kind, $id);
+			if ($current !== null && $current['revision'] !== $revision) { throw Failure::conflict(); }
+			$this->relationships($kind, $id, $value);
+			if ($id === null && $kind !== 'events') {
+				$count = (int) $this->scalar('SELECT COUNT(*) FROM ' . $this->schema->table($kind));
+				if ($count >= ($kind === 'calendars' ? 100 : 200)) { throw new \InvalidArgumentException(__('The planning collection limit has been reached.', 'js-tools')); }
+			}
+			return $this->write($kind, $id, $value, $revision, $current, $connection, $lock);
+		}, fn(array $expected): array => $this->committed($kind, $expected));
+	}
+
+	/** @param array<string,mixed> $body */
+	private function revision(?int $id, array $body): int {
 		if ($id !== null) { Definition::positiveId($id); }
 		if ($id === null && array_key_exists('revision', $body)) { throw new \InvalidArgumentException(__('New items cannot have a revision.', 'js-tools')); }
 		$revision = $id === null ? 0 : Definition::positiveId($body['revision'] ?? null);
 		if ($revision >= Definition::MAX_ID) { throw new \InvalidArgumentException(__('The revision is exhausted.', 'js-tools')); }
-		return $this->quiet(function () use ($kind, $id, $value, $revision): array {
+		return $revision;
+	}
+
+	/** @param callable(int,string):array<mixed> $operation @param callable(array<mixed>):array<mixed> $readback @return array<mixed> */
+	private function transaction(callable $operation, callable $readback): array {
+		return $this->quiet(function () use ($operation, $readback): array {
 			$lock = 'js_planning_edit_' . substr(hash('sha256', $this->schema->table('calendars')), 0, 40);
 			$connection = (int) $this->scalar('SELECT CONNECTION_ID()');
 			if ($connection < 1 || (string) $this->scalar($this->db->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== '1') { throw Failure::storage(); }
 			try {
 				$this->guard($connection, $lock);
 				$this->execute('START TRANSACTION');
+				$committing = false;
 				try {
 					$this->manager();
-					$current = $id === null ? null : $this->current($kind, $id);
-					if ($current !== null && $current['revision'] !== $revision) { throw Failure::conflict(); }
-					$this->relationships($kind, $id, $value);
-					if ($id === null && $kind !== 'events') {
-						$count = (int) $this->scalar('SELECT COUNT(*) FROM ' . $this->schema->table($kind));
-						if ($count >= ($kind === 'calendars' ? 100 : 200)) { throw new \InvalidArgumentException(__('The planning collection limit has been reached.', 'js-tools')); }
-					}
-					$columns = $this->columns($kind, $value);
-					$columns['revision'] = $revision + 1;
-					if ($kind === 'events') {
-						$columns['uid'] = $current['uid'] ?? wp_generate_uuid4();
-						$columns['created_at'] = $current === null ? gmdate('Y-m-d H:i:s') : str_replace('T', ' ', substr($current['createdAt'], 0, 19));
-						$columns['updated_at'] = gmdate('Y-m-d H:i:s');
-					}
+					$expected = $operation($connection, $lock);
 					$this->manager();
 					$this->guard($connection, $lock);
-					$guard = $this->db->prepare('CONNECTION_ID() = %d AND IS_USED_LOCK(%s) = %d', $connection, $lock, $connection);
-					$table = $this->schema->table($kind);
-					if ($id === null) {
-						$fields = implode(',', array_keys($columns));
-						$values = implode(',', array_map(fn(mixed $v): string => $this->db->prepare(is_int($v) ? '%d' : '%s', $v), array_values($columns)));
-						$affected = $this->execute("INSERT INTO {$table} ({$fields}) SELECT {$values} WHERE {$guard}");
-						$id = (int) $this->db->insert_id;
-					} else {
-						$sets = [];
-						foreach ($columns as $column => $v) { $sets[] = $column . ' = ' . $this->db->prepare(is_int($v) ? '%d' : '%s', $v); }
-						$affected = $this->execute($this->db->prepare("UPDATE {$table} SET " . implode(',', $sets) . " WHERE id = %d AND revision = %d AND {$guard}", $id, $revision));
-					}
-					if ($affected !== 1 || $id < 1) { throw Failure::storage(); }
-					$expected = $this->dto($kind, ['id' => $id] + $columns);
-					$this->guard($connection, $lock);
+					$committing = true;
 					$this->execute('COMMIT');
 					$this->guard($connection, $lock);
-					try { $saved = $this->current($kind, $id); }
-					catch (Failure) { throw Failure::storage(); }
-					if ($saved !== $expected) { throw Failure::storage(); }
+					$saved = $readback($expected);
+					$this->guard($connection, $lock);
+					$this->manager();
 					return $saved;
-				} catch (\Throwable $error) { $this->db->query('ROLLBACK'); throw $error; }
+				} catch (\Throwable $error) {
+					$this->db->query('ROLLBACK');
+					// Once COMMIT was attempted the write may persist; never report a safely retryable denial.
+					throw $committing ? Failure::storage() : $error;
+				}
 			} finally { $this->db->get_var($this->db->prepare('SELECT RELEASE_LOCK(%s)', $lock)); }
 		});
+	}
+
+	/** @param array<string,mixed> $expected @return array<string,mixed> */
+	private function committed(string $kind, array $expected): array {
+		try { $saved = $this->current($kind, $expected['id']); }
+		catch (Failure) { throw Failure::storage(); }
+		if ($saved !== $expected) { throw Failure::storage(); }
+		return $saved;
+	}
+
+	/** @param array<string,mixed> $value @param array<string,mixed>|null $current @return array<string,mixed> */
+	private function write(string $kind, ?int $id, array $value, int $revision, ?array $current, int $connection, string $lock): array {
+		$columns = $this->columns($kind, $value);
+		$columns['revision'] = $revision + 1;
+		if ($kind === 'events') {
+			$columns['uid'] = $current['uid'] ?? wp_generate_uuid4();
+			$columns['created_at'] = $current === null ? gmdate('Y-m-d H:i:s') : str_replace('T', ' ', substr($current['createdAt'], 0, 19));
+			$columns['updated_at'] = gmdate('Y-m-d H:i:s');
+		}
+		$this->manager();
+		$this->guard($connection, $lock);
+		$guard = $this->db->prepare('CONNECTION_ID() = %d AND IS_USED_LOCK(%s) = %d', $connection, $lock, $connection);
+		$table = $this->schema->table($kind);
+		if ($id === null) {
+			$fields = implode(',', array_keys($columns));
+			$values = implode(',', array_map(fn(mixed $v): string => $this->db->prepare(is_int($v) ? '%d' : '%s', $v), array_values($columns)));
+			$affected = $this->execute("INSERT INTO {$table} ({$fields}) SELECT {$values} WHERE {$guard}");
+			$id = (int) $this->db->insert_id;
+		} else {
+			$sets = [];
+			foreach ($columns as $column => $v) { $sets[] = $column . ' = ' . $this->db->prepare(is_int($v) ? '%d' : '%s', $v); }
+			$affected = $this->execute($this->db->prepare("UPDATE {$table} SET " . implode(',', $sets) . " WHERE id = %d AND revision = %d AND {$guard}", $id, $revision));
+		}
+		if ($affected !== 1 || $id < 1) { throw Failure::storage(); }
+		return $this->dto($kind, ['id' => $id] + $columns);
 	}
 
 	private function guard(int $connection, string $lock): void {

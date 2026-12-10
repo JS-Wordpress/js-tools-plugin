@@ -10,11 +10,16 @@
 .js-tools-app .jt-planning-filters .jt-field { margin: 0; min-width: 0; }
 .js-tools-app .jt-planning-filters > .jt-button, .js-tools-app .jt-planning-filters > p { grid-column: 1 / -1; }
 .js-tools-app .jt-planning-settings-list { list-style: none; margin-top: 16px; display: grid; }
-.js-tools-app .jt-planning-settings-list > li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-top: 1px solid var(--jt-border); overflow-wrap: anywhere; }
+.js-tools-app .jt-planning-settings-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid var(--jt-border); overflow-wrap: anywhere; }
 .js-tools-app .jt-planning-settings-list > li > div { min-width: 0; }
 .js-tools-app .jt-planning-calendar { color: var(--jt-ink); background: var(--jt-page); border: 1px solid var(--jt-border); white-space: normal; overflow-wrap: anywhere; flex-wrap: wrap; }
 .js-tools-app .jt-planning-color { display: inline-block; flex-shrink: 0; width: 12px; height: 12px; border-radius: 4px; border: 1px solid #0006; background: var(--jt-brand); }
 .js-tools-app .jt-planning-calendar > span:last-child { color: var(--jt-muted); font-weight: 400; }
+.js-tools-app .jt-planning-calendar-title { min-width: 0; }
+.js-tools-app .jt-planning-visibility { display: inline-flex; align-items: center; gap: 5px; }
+.js-tools-app .jt-planning-settings-list .jt-planning-calendar { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 5px 8px; min-width: 0; padding: 0; border: 0; background: transparent; }
+.js-tools-app .jt-planning-settings-list .jt-planning-calendar-title { font-size: 13px; }
+.js-tools-app .jt-planning-settings-list .jt-planning-visibility { grid-column: 2; font-size: 12px; }
 .js-tools-app .jt-planning .jt-planning-agenda { padding: 0; overflow: hidden; }
 .js-tools-app .jt-planning-day > h2 { padding: 14px 22px; background: var(--jt-page); color: var(--jt-muted); border-bottom: 1px solid var(--jt-border); font-size: 13px; letter-spacing: 0; }
 .js-tools-app .jt-planning-day > ul { list-style: none; }
@@ -38,6 +43,7 @@
 .js-tools-app .jt-planning-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .js-tools-app .jt-planning-choice > input { width: 18px; height: 18px; accent-color: var(--jt-brand); }
 .js-tools-app .jt-planning-save { margin-top: 20px; }
+.js-tools-app .jt-planning-editor .jt-page-heading > .jt-form-actions { flex: 0 1 auto; padding: 0; border: 0; }
 .js-tools-app .jt-planning-recovery { margin-bottom: 20px; }
 .js-tools-app .jt-planning-recovery > .jt-button { margin-block: 16px; }
 .js-tools-app .jt-planning-recovery pre { max-height: 280px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px; border: 1px solid var(--jt-border); border-radius: 8px; background: var(--jt-page); }

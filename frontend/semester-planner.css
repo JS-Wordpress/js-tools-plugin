@@ -1,0 +1,70 @@
+.js-tools-app .jt-semester-planner { display: grid; gap: 20px; min-width: 0; width: 100%; }
+.js-tools-app .jt-semester-planner .jt-page-heading { margin-bottom: 0; align-items: center; }
+.js-tools-app .jt-planner-back { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 13px; }
+.js-tools-app .jt-panel.jt-planner-workspace { padding: 0; overflow: hidden; }
+.js-tools-app .jt-planner-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px; border-bottom: 1px solid var(--jt-border); }
+.js-tools-app .jt-planner-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.js-tools-app .jt-planner-tools > .jt-small { margin-right: 4px; }
+.js-tools-app .jt-planner-scroll { width: 100%; max-width: 100%; overflow: auto; max-height: 70svh; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.js-tools-app .jt-planner-scroll:focus-visible { outline: 3px solid var(--jt-brand); outline-offset: -3px; }
+.js-tools-app .jt-planner-table { width: 100%; min-width: 1100px; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: left; font-size: 13px; margin: 0; }
+.js-tools-app .jt-planner-table thead th { position: sticky; top: 0; z-index: 2; background: var(--jt-page); color: var(--jt-muted); font-weight: 600; padding: 12px 10px; border-bottom: 1px solid var(--jt-border); text-align: left; }
+.js-tools-app .jt-planner-table th:first-child { width: 48px; }
+.js-tools-app .jt-planner-table th:nth-child(2), .js-tools-app .jt-planner-table th:nth-child(5) { width: 140px; }
+.js-tools-app .jt-planner-table th:nth-child(3) { width: 250px; }
+.js-tools-app .jt-planner-table th:nth-child(4), .js-tools-app .jt-planner-table th:nth-child(6) { width: 100px; }
+.js-tools-app .jt-planner-table th:nth-child(7) { width: 190px; }
+.js-tools-app .jt-planner-table th:nth-child(8) { width: 130px; }
+.js-tools-app .jt-planner-table tbody th { background: var(--jt-page); color: var(--jt-muted); font-weight: 400; text-align: center; border-bottom: 1px solid var(--jt-border); }
+.js-tools-app .jt-planner-table td { padding: 3px; border-right: 1px solid var(--jt-border); border-bottom: 1px solid var(--jt-border); vertical-align: top; }
+.js-tools-app .jt-planner-table td:last-child { border-right: 0; }
+.js-tools-app .jt-planner-table .jt-field { margin: 0; }
+.js-tools-app .jt-planner-table .jt-field input { min-height: 44px; width: 100%; border-color: transparent; background: transparent; border-radius: 3px; padding: 9px 7px; font-size: 13px; }
+.js-tools-app .jt-planner-table .jt-field input:focus-visible { outline-offset: -2px; }
+.js-tools-app .jt-planner-table .jt-field input[readonly] { color: var(--jt-muted); }
+.js-tools-app .jt-planner-table .jt-planner-cell--selected { background: var(--jt-cloud); box-shadow: inset 0 0 0 1px var(--jt-brand); }
+.js-tools-app .jt-planner-table .jt-planner-cell--invalid { box-shadow: inset 0 -2px var(--jt-danger); }
+.js-tools-app .jt-planner-cell-error { display: block; padding: 2px 7px 5px; color: var(--jt-danger); font-size: 11px; overflow-wrap: anywhere; }
+.js-tools-app .jt-planner-row--dirty > th { box-shadow: inset 3px 0 var(--jt-brand); }
+.js-tools-app .jt-planner-new { display: block; color: var(--jt-brand); font-size: 16px; line-height: 12px; }
+.js-tools-app .jt-planner-table .jt-planner-empty { padding: 40px 20px; color: var(--jt-muted); text-align: center; }
+.js-tools-app .jt-planner-details { border: 0; margin: 0; padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.js-tools-app .jt-planner-details legend { padding: 8px 0 0; color: var(--jt-muted); }
+.js-tools-app .jt-planner-details .jt-field { min-width: 0; }
+.js-tools-app .jt-planner-details .jt-field input { border-color: var(--jt-input-border); background: var(--jt-surface); }
+.js-tools-app .jt-planner-description { grid-column: 1 / -1; }
+.js-tools-app .jt-planner-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; cursor: pointer; }
+.js-tools-app .jt-planner-choice input { width: 20px; height: 20px; accent-color: var(--jt-brand); flex-shrink: 0; }
+.js-tools-app .jt-planner-import { display: grid; gap: 16px; }
+.js-tools-app .jt-planner-import-fields { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.js-tools-app .jt-planner-import-fields .jt-field { margin: 0; flex: 1 1 220px; min-width: 0; }
+.js-tools-app .jt-planner-import-fields input[type=file] { max-width: 100%; min-height: 44px; }
+.js-tools-app .jt-planner-preview, .js-tools-app .jt-planner-recovery { display: grid; gap: 16px; min-width: 0; }
+.js-tools-app .jt-planner-preview > .jt-button, .js-tools-app .jt-planner-recovery > .jt-button { justify-self: start; }
+.js-tools-app .jt-planner-warnings { padding-left: 20px; max-height: 200px; overflow-y: auto; font-size: 13px; color: var(--jt-warning); overflow-wrap: anywhere; }
+.js-tools-app .jt-planner-review-list { max-height: 360px; overflow: auto; border: 1px solid var(--jt-border); border-radius: 8px; }
+.js-tools-app .jt-planner-review-list > details + details { border-top: 1px solid var(--jt-border); }
+.js-tools-app .jt-planner-review-list summary { padding: 12px; min-height: 44px; cursor: pointer; overflow-wrap: anywhere; }
+.js-tools-app .jt-planner-review-list summary span { display: block; color: var(--jt-muted); font-size: 12px; }
+.js-tools-app .jt-planner-review-list dl { margin: 0; padding: 0 12px 12px; display: grid; grid-template-columns: minmax(80px, auto) minmax(0, 1fr); gap: 4px 16px; font-size: 13px; }
+.js-tools-app .jt-planner-review-list dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.js-tools-app .jt-planner-footer { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 20px; min-width: 0; }
+.js-tools-app .jt-planner-footer > details { flex: 1 1 200px; font-size: 13px; }
+.js-tools-app .jt-semester-planner summary { min-height: 44px; padding-top: 10px; padding-bottom: 10px; cursor: pointer; }
+.js-tools-app .jt-semester-planner summary:focus-visible { outline: 3px solid var(--jt-brand); outline-offset: -3px; }
+.js-tools-app .jt-planner-footer details p { max-width: 65ch; color: var(--jt-muted); }
+.js-tools-app .jt-planner-export { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: end; flex: 1 1 400px; min-width: 0; }
+.js-tools-app .jt-planner-export > .jt-help { flex-basis: 100%; text-align: right; }
+.js-tools-app .jt-planner-menu { position: fixed; z-index: 50; display: grid; min-width: 220px; padding: 6px; background: var(--jt-surface); border: 1px solid var(--jt-border); border-radius: var(--jt-radius); box-shadow: 0 12px 32px #0f172a29; }
+.js-tools-app .jt-planner-menu > button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--jt-ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.js-tools-app .jt-planner-menu > button:hover:not(:disabled), .js-tools-app .jt-planner-menu > button:focus-visible { background: var(--jt-cloud); outline: none; }
+.js-tools-app .jt-planner-menu > button:disabled { color: var(--jt-muted); cursor: default; opacity: .6; }
+@media (max-width: 600px) {
+	.js-tools-app .jt-semester-planner { gap: 16px; }
+	.js-tools-app .jt-planner-toolbar { padding: 10px; }
+	.js-tools-app .jt-planner-tools { width: 100%; }
+	.js-tools-app .jt-planner-tools > .jt-small { width: 100%; }
+	.js-tools-app .jt-planner-import { padding: 18px; }
+	.js-tools-app .jt-planner-export { justify-content: start; }
+	.js-tools-app .jt-planner-export > .jt-help { text-align: left; }
+}

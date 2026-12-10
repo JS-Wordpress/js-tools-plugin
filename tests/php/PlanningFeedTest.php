@@ -69,6 +69,16 @@ final class PlanningFeedTest extends TestCase {
 		self::assertStringNotContainsString('Secret draft', $ical);
 	}
 
+	public function testDraftExportRequiresExplicitOptInAndUsesTentativeStatus(): void {
+		$draft = array_replace($this->event(), ['status' => 'draft', 'title' => 'Unpublished plan']);
+		$serializer = new ICalendar();
+		self::assertStringNotContainsString('Unpublished plan', $serializer->serialize(['title' => 'Calendar'], [$draft]));
+		$export = $serializer->serialize(['title' => 'Calendar'], [$draft], true);
+		self::assertStringContainsString('Unpublished plan', $export);
+		self::assertStringContainsString("STATUS:TENTATIVE\r\n", $export);
+		self::assertStringNotContainsString('STATUS:CONFIRMED', $export);
+	}
+
 	public function testGetDoesNotGenerateAndRotationRevocationPersistOnlyHash(): void {
 		self::assertSame(['active' => false], $this->subscriptions->subscription($this->request())->get_data());
 		self::assertSame(0, $this->db->writes);

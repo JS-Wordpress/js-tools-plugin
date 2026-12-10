@@ -100,8 +100,10 @@ namespace {
 		public array $headers = [];
 		public array $body = [];
 		public array $params = [];
+		public ?array $urlParams = null;
 		public string $method = 'GET';
 		public function get_param(string $key): mixed { return $this->params[$key] ?? null; }
+		public function get_url_params(): array { return $this->urlParams ?? $this->params; }
 		public function get_method(): string { return $this->method; }
 		public function has_param(string $key): bool { return array_key_exists($key, $this->params); }
 		public function get_file_params(): array { throw new \LogicException('File processing was reached unexpectedly.'); }
@@ -114,7 +116,9 @@ namespace {
 	}
 
 	class WP_REST_Response {
+		public array $headers = [];
 		public function __construct(public array $data, public int $status = 200) {}
+		public function header(string $key, string $value): void { $this->headers[$key] = $value; }
 	}
 
 	class WP_Error {

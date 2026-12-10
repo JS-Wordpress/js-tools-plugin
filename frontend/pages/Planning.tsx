@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Link, useBeforeUnload, useBlocker, useLocation, useNavigate } from 'react-router';
-import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Copy, Globe, Info, Link2, LockKeyhole, MapPin, Pencil, Plus, RefreshCw, Save, X } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Copy, Globe, Info, Link2, LockKeyhole, MapPin, Pencil, Plus, RefreshCw, Save, Table2, X } from 'lucide-react';
 import { Api, ApiError, apiUrl, errorMessage, readBootstrap } from '../api';
 import { Loading, Notice, Retry } from '../components';
 import { Dialog } from '../Dialog';
@@ -10,6 +10,7 @@ import type { Session } from '../types';
 import { useLifetime, useResource } from '../useResource';
 import { changePlanningAllDay, editablePlanning, shiftPlanningDate, validPlanningDraft, validPlanningRange } from '../planning-types';
 import type { PlanningCalendar, PlanningDraft, PlanningEvent, PlanningEventsPage, PlanningKind, PlanningRecord, PlanningSettings } from '../planning-types';
+import SemesterPlanner from './SemesterPlanner';
 import '../planning.css';
 
 const editorTitles: Record<PlanningKind, { create: MessageKey; edit: MessageKey }> = {
@@ -31,6 +32,13 @@ function PlanningRoute({ api, session }: { api: Api; session: Session }) {
 	if (settings.error || !settings.data) return <Notice error><p>{settings.error}</p><Retry onClick={() => void settings.reload().catch(() => {})} /></Notice>;
 	const data = settings.data;
 	const canManage = session.capabilities.managePlanning ?? data.canManage;
+	const planner = /^\/planning\/semesters\/([1-9]\d*)\/planner\/?$/.exec(location.pathname);
+	if (planner) {
+		if (!canManage) return <Notice error>{t('planning.denied')}</Notice>;
+		const semesterId = Number(planner[1]);
+		if (!Number.isSafeInteger(semesterId) || !data.semesters.some(item => item.id === semesterId)) return <Notice error>{t('planning.notFound')}</Notice>;
+		return <SemesterPlanner api={api} settings={data} semesterId={semesterId} />;
+	}
 	const match = /^\/planning\/(events|calendars|semesters)\/(new|[1-9]\d*)\/?$/.exec(location.pathname);
 	if (match) {
 		const kind = match[1];
@@ -49,7 +57,7 @@ function PlanningRoute({ api, session }: { api: Api; session: Session }) {
 
 function CalendarBadge({ calendar }: { calendar: PlanningCalendar }) {
 	const { t } = useI18n();
-	return <span className="jt-badge jt-planning-calendar"><span className="jt-planning-color" style={{ backgroundColor: /^#[0-9a-f]{6}$/i.test(calendar.color) ? calendar.color : undefined }} aria-hidden="true" />{calendar.title}{calendar.visibility === 'public' ? <Globe size={13} aria-hidden="true" /> : <LockKeyhole size={13} aria-hidden="true" />}<span>{t(`planning.${calendar.visibility}`)}</span></span>;
+	return <span className="jt-badge jt-planning-calendar"><span className="jt-planning-color" style={{ backgroundColor: /^#[0-9a-f]{6}$/i.test(calendar.color) ? calendar.color : undefined }} aria-hidden="true" /><span className="jt-planning-calendar-title">{calendar.title}</span><span className="jt-planning-visibility">{calendar.visibility === 'public' ? <Globe size={13} aria-hidden="true" /> : <LockKeyhole size={13} aria-hidden="true" />}{t(`planning.${calendar.visibility}`)}</span></span>;
 }
 
 function Agenda({ api, settings, canManage }: { api: Api; settings: PlanningSettings; canManage: boolean }) {
@@ -75,7 +83,7 @@ function Agenda({ api, settings, canManage }: { api: Api; settings: PlanningSett
 			{!settings.calendars.length ? <section className="jt-panel jt-quiet-empty"><CalendarDays size={30} aria-hidden="true" /><h2>{t('planning.noCalendars')}</h2><p>{t(canManage ? 'planning.createFirst' : 'planning.noCalendarsReader')}</p>{canManage && <Link className="jt-button" to="/planning/calendars/new"><Plus size={17} aria-hidden="true" />{t('planning.createCalendar')}</Link>}</section> : <AgendaEvents api={api} settings={settings} canManage={canManage} query={query} page={page} onPage={setPage} />}
 		</section><aside className="jt-planning-aside">
 			<section className="jt-panel"><div className="jt-planning-heading"><h2>{t('planning.calendars')}</h2>{canManage && <Link className="jt-icon-button" to="/planning/calendars/new" aria-label={t('planning.createCalendar')}><Plus size={18} aria-hidden="true" /></Link>}</div><ul className="jt-planning-settings-list">{settings.calendars.map(item => <li key={item.id}><CalendarBadge calendar={item} /><div className="jt-planning-actions">{canManage && <Link className="jt-icon-button" to={`/planning/calendars/${item.id}`} aria-label={`${t('planning.editCalendar')}: ${item.title}`}><Pencil size={16} aria-hidden="true" /></Link>}<button className="jt-icon-button" type="button" aria-label={`${t('planning.subscription')}: ${item.title}`} onClick={() => setSubscription(item)}><Link2 size={16} aria-hidden="true" /></button></div></li>)}</ul></section>
-			<section className="jt-panel"><div className="jt-planning-heading"><h2>{t('planning.semesters')}</h2>{canManage && <Link className="jt-icon-button" to="/planning/semesters/new" aria-label={t('planning.createSemester')}><Plus size={18} aria-hidden="true" /></Link>}</div><ul className="jt-planning-settings-list">{settings.semesters.map(item => <li key={item.id}><div><strong>{item.title}</strong><p className="jt-small jt-muted">{item.startDate} – {item.endDate}</p></div>{canManage && <Link className="jt-icon-button" to={`/planning/semesters/${item.id}`} aria-label={`${t('planning.editSemester')}: ${item.title}`}><Pencil size={16} aria-hidden="true" /></Link>}</li>)}</ul></section>
+			<section className="jt-panel"><div className="jt-planning-heading"><h2>{t('planning.semesters')}</h2>{canManage && <Link className="jt-icon-button" to="/planning/semesters/new" aria-label={t('planning.createSemester')}><Plus size={18} aria-hidden="true" /></Link>}</div><ul className="jt-planning-settings-list">{settings.semesters.map(item => <li key={item.id}><div><strong>{item.title}</strong><p className="jt-small jt-muted">{item.startDate} – {item.endDate}</p></div>{canManage && <div className="jt-planning-actions"><Link className="jt-icon-button" to={`/planning/semesters/${item.id}/planner`} aria-label={`${t('planner.open')}: ${item.title}`} title={t('planner.open')}><Table2 size={16} aria-hidden="true" /></Link><Link className="jt-icon-button" to={`/planning/semesters/${item.id}`} aria-label={`${t('planning.editSemester')}: ${item.title}`}><Pencil size={16} aria-hidden="true" /></Link></div>}</li>)}</ul></section>
 		</aside></div>{subscription && <Subscription key={subscription.id} api={api} calendar={subscription} onClose={() => setSubscription(null)} />}
 	</div>;
 }
@@ -182,7 +190,7 @@ function PlanningEditor({ api, kind, initial, settings }: { api: Api; kind: Plan
 		} catch (failure) { if (!lifetime.current?.signal.aborted) setError(errorMessage(failure, t)); }
 		finally { busy.current = false; if (!lifetime.current?.signal.aborted) setWorking(false); }
 	}
-	return <div className="jt-planning jt-planning-editor"><PlanningGuard active={dirty || working || uncertain} pending={working} uncertain={uncertain} /><header className="jt-page-heading"><h1>{t(knownId ? editorTitles[kind].edit : editorTitles[kind].create)}</h1><Link className="jt-button jt-button--secondary" to="/planning"><ArrowLeft size={17} aria-hidden="true" />{t('planning.back')}</Link></header>
+	return <div className="jt-planning jt-planning-editor"><PlanningGuard active={dirty || working || uncertain} pending={working} uncertain={uncertain} /><header className="jt-page-heading"><h1>{t(knownId ? editorTitles[kind].edit : editorTitles[kind].create)}</h1><div className="jt-form-actions">{kind === 'semesters' && knownId && <Link className="jt-button" to={`/planning/semesters/${knownId}/planner`}><Table2 size={17} aria-hidden="true" />{t('planner.open')}</Link>}<Link className="jt-button jt-button--secondary" to="/planning"><ArrowLeft size={17} aria-hidden="true" />{t('planning.back')}</Link></div></header>
 		{error && <Notice error>{error}</Notice>}{feedback && <Notice><Check size={17} aria-hidden="true" />{feedback}</Notice>}
 		{uncertain && <section className="jt-panel jt-planning-recovery"><h2>{t('planning.recovery')}</h2><p>{t(knownId ? 'planning.uncertain' : 'planning.creationUncertain')}</p><button type="button" className="jt-button jt-button--secondary" disabled={working} onClick={() => void recover()}><RefreshCw size={16} aria-hidden="true" />{t('planning.readServer')}</button>
 			{canonical && <><details><summary>{t('planning.reviewServer')}</summary><pre>{JSON.stringify(editablePlanning(canonical), null, 2)}</pre></details><div className="jt-form-actions"><button className="jt-button jt-button--secondary" disabled={working} onClick={() => { if (window.confirm(t('planning.confirmDiscard'))) accept(canonical); }}>{t('planning.useServer')}</button><button className="jt-button jt-button--secondary" disabled={working} onClick={() => { if (window.confirm(t('planning.confirmRebase'))) { setBaseline(canonical); setCanonical(null); setUncertain(false); setError(''); } }}>{t('planning.keepDraft')}</button></div></>}

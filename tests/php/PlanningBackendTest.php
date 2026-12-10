@@ -182,7 +182,7 @@ final class PlanningBackendTest extends TestCase {
 		$api = new Api($this->planning, $rest);
 		$api->register();
 		$routes = TestState::$restRoutes;
-		self::assertCount(9, $routes);
+		self::assertCount(13, $routes);
 		self::assertSame('GET', $routes['js-tools/v1/planning']['methods']);
 		foreach (['calendars', 'semesters', 'events'] as $collection) {
 			self::assertSame('POST', $routes['js-tools/v1/planning/' . $collection][0]['methods']);
