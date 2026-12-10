@@ -7,6 +7,7 @@
 	<file>src/Contact</file>
 	<file>src/Forms</file>
 	<file>src/Notifications</file>
+	<file>src/Planning</file>
 	<arg name="extensions" value="php"/>
 	<rule ref="Generic.PHP.Syntax"/>
 	<rule ref="Generic.WhiteSpace.DisallowSpaceIndent"/>

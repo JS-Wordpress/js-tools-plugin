@@ -30,14 +30,22 @@ final class Plugin {
 		$formsApi = new \JSTools\Forms\Api($forms, $contactSettings, $api);
 		$pushApi = new \JSTools\Notifications\Api($wpdb, $notificationSchema, $api);
 		$formBlock = new \JSTools\Forms\Block($forms);
+		$planningSchema = new \JSTools\Planning\Schema($wpdb);
+		$planning = new \JSTools\Planning\Planning($wpdb, $planningSchema);
+		$planningApi = new \JSTools\Planning\Api($planning, $api);
+		$calendarSubscriptions = new \JSTools\Planning\Subscriptions($wpdb, $planningSchema, $planning, $api);
+		$agendaBlock = new \JSTools\Planning\Block($planning);
 		$delivery->register();
 		$workspace->register();
 		add_action('rest_api_init', [$api, 'register']);
 		add_action('rest_api_init', [$contactApi, 'register']);
 		add_action('rest_api_init', [$formsApi, 'register']);
 		add_action('rest_api_init', [$pushApi, 'register']);
+		add_action('rest_api_init', [$planningApi, 'register']);
+		add_action('rest_api_init', [$calendarSubscriptions, 'register']);
 		add_action('init', [$block, 'register']);
 		add_action('init', [$formBlock, 'register']);
+		add_action('init', [$agendaBlock, 'register']);
 		add_action('admin_init', static function () use ($schema): void {
 			$schema->ensure();
 		});
@@ -60,6 +68,9 @@ final class Plugin {
 		}
 		if (!(new \JSTools\Contact\Schema($wpdb))->ensure()) {
 			wp_die(esc_html__('Contact storage could not be installed. Check database permissions and reactivate the plugin.', 'js-tools'));
+		}
+		if (!(new \JSTools\Planning\Schema($wpdb))->ensure()) {
+			wp_die(esc_html__('Planning storage could not be installed. Check database permissions and reactivate the plugin.', 'js-tools'));
 		}
 	}
 }

@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "js-tools/agenda",
+	"version": "1.0.0",
+	"title": "Agenda",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Public events from JS Tools calendars.",
+	"textdomain": "js-tools",
+	"attributes": {
+		"calendarId": {"type": "integer", "default": 0},
+		"semesterId": {"type": "integer", "default": 0},
+		"limit": {"type": "integer", "default": 20}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"color": {"text": true, "background": true, "link": true},
+		"spacing": {"margin": true, "padding": true, "blockGap": true},
+		"typography": {"fontSize": true, "lineHeight": true}
+	},
+	"editorScript": "js-tools-agenda-editor",
+	"style": "js-tools-agenda"
+}

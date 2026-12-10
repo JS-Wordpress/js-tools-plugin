@@ -2,7 +2,7 @@ msgid ""
 msgstr "Project-Id-Version: JS Tools 0.1.0-dev\nLanguage: de_CH\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
-#: js-tools.php:3
+#: js-tools.php
 #: src/Workspace.php:35
 #: src/Workspace.php:70
 #: src/Workspace.php:110
@@ -13,12 +13,12 @@ msgid "JS Tools"
 msgstr "JS Tools"
 
 #. Description of the plugin
-#: js-tools.php:4
+#: js-tools.php
 msgid "Account-linked team profiles and a protected team workspace."
 msgstr "Mit Benutzerkonten verknüpfte Teamprofile und ein geschützter Arbeitsbereich."
 
 #. Author of the plugin
-#: js-tools.php:8
+#: js-tools.php
 msgid "JS WordPress"
 msgstr "JS WordPress"
 
@@ -75,7 +75,8 @@ msgstr "Die Kontaktanfrage ist zu gross."
 
 #: src/Contact/Api.php:77
 #: src/Forms/Api.php:63
-#: src/RestApi.php:229
+#: src/Planning/Api.php:50
+#: src/RestApi.php:230
 msgid "A JSON object is required."
 msgstr "Ein JSON-Objekt ist erforderlich."
 
@@ -281,6 +282,7 @@ msgid "Your answers are stored and shared through the notifications configured f
 msgstr "Deine Antworten werden gespeichert und über die für dieses Formular eingerichteten Benachrichtigungen geteilt. Bitte sende keine sensiblen Informationen."
 
 #: src/Forms/Definition.php:13
+#: src/Planning/Definition.php:12
 msgid "A safe positive integer is required."
 msgstr "Eine sicher darstellbare positive ganze Zahl ist erforderlich."
 
@@ -466,56 +468,205 @@ msgstr "Ungültige Browser-Push-Schlüssel."
 msgid "Invalid browser push public key."
 msgstr "Ungültiger öffentlicher Browser-Push-Schlüssel."
 
-#: src/Plugin.php:46
+#: src/Planning/Api.php:40
+#: src/Planning/Api.php:42
+msgid "Invalid planning ID."
+msgstr "Ungültige Planungskennung."
+
+#: src/Planning/Api.php:48
+msgid "The planning request is too large."
+msgstr "Die Planungsanfrage ist zu gross."
+
+#: src/Planning/Block.php:54
+msgid "Cancelled"
+msgstr "Abgesagt"
+
+#: src/Planning/Block.php:62
+msgid "No upcoming events."
+msgstr "Keine kommenden Termine."
+
+#: src/Planning/Block.php:64
+msgid "Calendar subscriptions"
+msgstr "Kalenderabonnements"
+
+#: src/Planning/Block.php:66
+#, php-format
+msgid "Subscribe to %s"
+msgstr "%s abonnieren"
+
+#: src/Planning/Block.php:72
+msgid "The agenda is currently unavailable."
+msgstr "Die Agenda ist derzeit nicht verfügbar."
+
+#: src/Planning/Block.php:91
+msgid "All day"
+msgstr "Ganztägig"
+
+#: src/Planning/Definition.php:18
+msgid "Provide exactly the editable planning fields."
+msgstr "Übermittle genau die bearbeitbaren Planungsfelder."
+
+#: src/Planning/Definition.php:22
+msgid "Use bounded plain text."
+msgstr "Verwende reinen Text innerhalb der Zeichenbegrenzung."
+
+#: src/Planning/Definition.php:27
+msgid "Use a valid date from 2000 through 2100."
+msgstr "Verwende ein gültiges Datum zwischen 2000 und 2100."
+
+#: src/Planning/Definition.php:32
+msgid "Choose an IANA timezone."
+msgstr "Wähle eine IANA-Zeitzone."
+
+#: src/Planning/Definition.php:37
+msgid "Use a local date and time."
+msgstr "Verwende ein lokales Datum mit Uhrzeit."
+
+#: src/Planning/Definition.php:49
+msgid "This local time does not exist or is ambiguous because of daylight saving time."
+msgstr "Diese Uhrzeit ist wegen der Zeitumstellung nicht vorhanden oder nicht eindeutig."
+
+#: src/Planning/Definition.php:56
+msgid "Choose a calendar color and explicit visibility."
+msgstr "Wähle eine Kalenderfarbe und lege die Sichtbarkeit fest."
+
+#: src/Planning/Definition.php:64
+msgid "Semester ends must not precede their start."
+msgstr "Das Semesterende darf nicht vor dem Beginn liegen."
+
+#: src/Planning/Definition.php:74
+msgid "Choose an event status and all-day flag."
+msgstr "Wähle einen Terminstatus und die Ganztagsangabe."
+
+#: src/Planning/Definition.php:77
+msgid "Event ends must be later than their start."
+msgstr "Das Terminende muss nach dem Beginn liegen."
+
+#: src/Planning/Definition.php:91
+msgid "The event must fit inside its semester."
+msgstr "Der Termin muss innerhalb seines Semesters liegen."
+
+#: src/Planning/Definition.php:100
+msgid "Query at most 366 inclusive days."
+msgstr "Wähle einen Zeitraum von höchstens 366 Tagen."
+
+#: src/Planning/Definition.php:105
+#: src/Planning/Definition.php:107
+msgid "Invalid planning pagination or filter."
+msgstr "Ungültige Planungsseitenzahl oder Filterangabe."
+
+#: src/Planning/Planning.php:22
+msgid "Planning access denied."
+msgstr "Kein Zugriff auf die Planung."
+
+#: src/Planning/Planning.php:27
+msgid "Planning changes are not allowed."
+msgstr "Änderungen an der Planung sind nicht erlaubt."
+
+#: src/Planning/Planning.php:75
+msgid "Planning item not found."
+msgstr "Planungseintrag nicht gefunden."
+
+#: src/Planning/Planning.php:81
+msgid "Configure an IANA site timezone for planning."
+msgstr "Lege für die Planung eine IANA-Zeitzone in den Website-Einstellungen fest."
+
+#: src/Planning/Planning.php:116
+#: src/Planning/Subscriptions.php:69
+#: src/Planning/Subscriptions.php:156
+msgid "Calendar not found."
+msgstr "Kalender nicht gefunden."
+
+#: src/Planning/Planning.php:145
+msgid "Event not found."
+msgstr "Termin nicht gefunden."
+
+#: src/Planning/Planning.php:159
+msgid "This calendar exceeds the feed limit."
+msgstr "Dieser Kalender überschreitet die Grenze für Kalenderabonnements."
+
+#: src/Planning/Planning.php:187
+msgid "New items cannot have a revision."
+msgstr "Neue Einträge dürfen keine Revision enthalten."
+
+#: src/Planning/Planning.php:189
+msgid "The revision is exhausted."
+msgstr "Die maximale Revision wurde erreicht."
+
+#: src/Planning/Planning.php:204
+msgid "The planning collection limit has been reached."
+msgstr "Die maximale Anzahl an Planungseinträgen wurde erreicht."
+
+#: src/Planning/Planning.php:256
+msgid "Existing events must remain inside the semester."
+msgstr "Bestehende Termine müssen innerhalb des Semesters bleiben."
+
+#: src/Planning/Subscriptions.php:82
+#: src/Planning/Subscriptions.php:94
+#: src/Planning/Subscriptions.php:114
+#: src/RestApi.php:54
+msgid "You do not have permission to access this resource."
+msgstr "Du hast keine Berechtigung, auf diese Daten zuzugreifen."
+
+#: src/Planning/Subscriptions.php:88
+msgid "Method not allowed."
+msgstr "Methode nicht erlaubt."
+
+#: src/Planning/Subscriptions.php:120
+#: src/Planning/Subscriptions.php:122
+msgid "Calendar subscription is unavailable. Please try again."
+msgstr "Das Kalenderabonnement ist nicht verfügbar. Bitte versuche es erneut."
+
+#: src/Plugin.php:54
 msgid "JS Tools team storage is unavailable. Database schema verification or its upgrade lock failed; team reads and writes are disabled. Check database permissions and retry."
 msgstr "Der Teamspeicher von JS Tools ist nicht verfügbar. Die Prüfung des Datenbankschemas oder dessen Aktualisierungssperre ist fehlgeschlagen. Teamdaten können nicht gelesen oder gespeichert werden. Prüfe die Datenbankberechtigungen und versuche es erneut."
 
-#: src/Plugin.php:55
+#: src/Plugin.php:63
 msgid "Activate JS Tools separately for each site, not network-wide."
 msgstr "Aktiviere JS Tools für jede Website einzeln, nicht für das gesamte Netzwerk."
 
-#: src/Plugin.php:59
+#: src/Plugin.php:67
 msgid "JS Tools schema installation failed. No schema version was advanced. Check database permissions and reactivate the plugin."
 msgstr "Die Installation des JS-Tools-Datenbankschemas ist fehlgeschlagen. Die Schemaversion wurde nicht erhöht. Prüfe die Datenbankberechtigungen und aktiviere das Plugin erneut."
 
-#: src/Plugin.php:62
+#: src/Plugin.php:70
 msgid "Contact storage could not be installed. Check database permissions and reactivate the plugin."
 msgstr "Der Nachrichtenspeicher konnte nicht installiert werden. Prüfe die Datenbankberechtigungen und aktiviere das Plugin erneut."
+
+#: src/Plugin.php:73
+msgid "Planning storage could not be installed. Check database permissions and reactivate the plugin."
+msgstr "Der Planungsspeicher konnte nicht eingerichtet werden. Prüfe die Datenbankberechtigungen und aktiviere das Plugin erneut."
 
 #: src/RestApi.php:50
 msgid "Sign in again to use JS Tools."
 msgstr "Melde dich erneut an, um JS Tools zu verwenden."
 
-#: src/RestApi.php:54
-msgid "You do not have permission to access this resource."
-msgstr "Du hast keine Berechtigung, auf diese Daten zuzugreifen."
-
-#: src/RestApi.php:102
-#: src/RestApi.php:120
+#: src/RestApi.php:103
+#: src/RestApi.php:121
 msgid "No profile exists for this team member."
 msgstr "Für dieses Teammitglied ist kein Profil vorhanden."
 
-#: src/RestApi.php:107
-#: src/RestApi.php:141
-#: src/RestApi.php:172
-#: src/RestApi.php:204
+#: src/RestApi.php:108
+#: src/RestApi.php:142
+#: src/RestApi.php:173
+#: src/RestApi.php:205
 msgid "This account is no longer a team member."
 msgstr "Dieses Benutzerkonto ist kein Teammitglied mehr."
 
-#: src/RestApi.php:117
+#: src/RestApi.php:118
 msgid "You may only change other team members with the required team permission."
 msgstr "Du darfst nur mit der erforderlichen Teamberechtigung andere Teammitglieder bearbeiten."
 
-#: src/RestApi.php:134
+#: src/RestApi.php:135
 msgid "displayName and bio must be strings."
 msgstr "displayName und bio müssen Zeichenketten sein."
 
-#: src/RestApi.php:168
-#: src/RestApi.php:237
+#: src/RestApi.php:169
+#: src/RestApi.php:238
 msgid "A positive integer revision is required."
 msgstr "Eine positive ganze Zahl als Revisionsnummer ist erforderlich."
 
-#: src/RestApi.php:215
+#: src/RestApi.php:216
 msgid "page must be positive and perPage must be between 1 and 100."
 msgstr "page muss positiv sein und perPage muss zwischen 1 und 100 liegen."
 
@@ -645,6 +796,42 @@ msgstr "Zugriff auf den Arbeitsbereich verweigert."
 msgid "There is a new notification in your private inbox."
 msgstr "In deinem privaten Posteingang liegt eine neue Benachrichtigung vor."
 
+#: assets/agenda/editor.js:8
+msgid "Agenda"
+msgstr "Agenda"
+
+#: assets/agenda/editor.js:26
+msgid "All public calendars"
+msgstr "Alle öffentlichen Kalender"
+
+#: assets/agenda/editor.js:28
+msgid "Selected calendar is unavailable"
+msgstr "Der ausgewählte Kalender ist nicht verfügbar"
+
+#: assets/agenda/editor.js:32
+msgid "Agenda settings"
+msgstr "Agenda-Einstellungen"
+
+#: assets/agenda/editor.js:33
+msgid "Public calendars could not be loaded."
+msgstr "Öffentliche Kalender konnten nicht geladen werden."
+
+#: assets/agenda/editor.js:34
+msgid "Calendar"
+msgstr "Kalender"
+
+#: assets/agenda/editor.js:38
+msgid "Semester ID (0 for all)"
+msgstr "Semester-ID (0 für alle)"
+
+#: assets/agenda/editor.js:43
+msgid "Maximum events"
+msgstr "Maximale Anzahl Termine"
+
+#: assets/agenda/editor.js:46
+msgid "Only public calendars and published or cancelled events appear here."
+msgstr "Hier erscheinen nur öffentliche Kalender und veröffentlichte oder abgesagte Termine."
+
 #: assets/contact-form/editor.js:5
 msgid "JS Tools form"
 msgstr "JS-Tools-Formular"
@@ -680,6 +867,16 @@ msgstr "Team"
 #: assets/team-block.js:8
 msgid "Approved public team profiles. Manage profiles and approvals in JS Tools."
 msgstr "Freigegebene öffentliche Teamprofile. Verwalte Profile und Freigaben in JS Tools."
+
+#: assets/agenda/block.json
+msgctxt "block title"
+msgid "Agenda"
+msgstr "Agenda"
+
+#: assets/agenda/block.json
+msgctxt "block description"
+msgid "Public events from JS Tools calendars."
+msgstr "Öffentliche Termine aus JS-Tools-Kalendern."
 
 #: assets/block.json
 msgctxt "block title"

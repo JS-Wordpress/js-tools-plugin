@@ -1,4 +1,4 @@
-import { ArrowRight, Bell, FileInput, UserRound, Users } from 'lucide-react';
+import { ArrowRight, Bell, CalendarDays, FileInput, UserRound, Users } from 'lucide-react';
 import { Link } from 'react-router';
 import { Api } from '../api';
 import { Avatar, Loading, Notice, PageHeading, Retry, StatusBadge } from '../components';
@@ -38,6 +38,7 @@ export default function Overview({ api, session }: { api: Api; session: Session 
 	return <>
 		<PageHeading title={t('overview.greeting', { name: session.user.displayName })} />
 		<section aria-labelledby="shortcuts-title"><h2 id="shortcuts-title" className="jt-eyebrow">{t('overview.shortcuts')}</h2><div className="jt-shortcuts">
+			<Link className="jt-shortcut" to="/planning"><span className="jt-feature-icon"><CalendarDays size={23} aria-hidden="true" /></span><div><strong>{t('planning.title')}</strong><span>{t('overview.planningHint')}</span></div><ArrowRight size={18} aria-hidden="true" /></Link>
 			<Link className="jt-shortcut" to="/team"><span className="jt-feature-icon"><Users size={23} aria-hidden="true" /></span><div><strong>{t('app.team')}</strong><span>{t('overview.teamHint')}</span></div><ArrowRight size={18} aria-hidden="true" /></Link>
 			{session.capabilities.manageSettings && <Link className="jt-shortcut" to="/forms"><span className="jt-feature-icon jt-feature-icon--violet"><FileInput size={23} aria-hidden="true" /></span><div><strong>{t('forms.title')}</strong><span>{t('overview.formsHint')}</span></div><ArrowRight size={18} aria-hidden="true" /></Link>}
 		</div></section>

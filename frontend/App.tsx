@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, ChevronDown, ExternalLink, FileInput, House, LogOut, Settings2, UserRound, Users } from 'lucide-react';
+import { Bell, CalendarDays, ChevronDown, ExternalLink, FileInput, House, LogOut, Settings2, UserRound, Users } from 'lucide-react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router';
 import { Api, safeHref } from './api';
 import { Avatar, Loading, Notice, Retry } from './components';
@@ -8,6 +8,7 @@ import Team from './pages/Team';
 import Profile, { ManagedProfile } from './pages/Profile';
 import Inbox from './pages/Inbox';
 import Forms from './pages/Forms';
+import Planning from './pages/Planning';
 import { PushSettings } from './pages/PushSettings';
 import type { Bootstrap, Session } from './types';
 import type { InboxPage } from './contact-types';
@@ -16,6 +17,7 @@ import { useI18n } from './i18n';
 
 const navigation = [
 	{ to: '/', label: 'app.overview', icon: House },
+	{ to: '/planning', label: 'planning.title', icon: CalendarDays },
 	{ to: '/team', label: 'app.team', icon: Users },
 	{ to: '/forms', label: 'forms.title', icon: FileInput },
 ] as const;
@@ -86,7 +88,7 @@ export default function App({ api, bootstrap }: { api: Api; bootstrap: Bootstrap
 	const previousPath = useRef(location.pathname);
 	const main = useRef<HTMLElement | null>(null);
 	useEffect(() => {
-		const label = /^\/team\/[1-9]\d*$/.test(location.pathname) ? 'team.editProfile' : location.pathname.startsWith('/inbox') ? 'app.notifications' : location.pathname === '/profile' ? 'app.profile' : location.pathname.startsWith('/settings/') ? 'app.notificationSettings' : location.pathname.startsWith('/forms/') ? 'forms.title' : navigation.find((item) => item.to === location.pathname)?.label ?? 'app.overview';
+		const label = /^\/team\/[1-9]\d*$/.test(location.pathname) ? 'team.editProfile' : location.pathname.startsWith('/inbox') ? 'app.notifications' : location.pathname === '/profile' ? 'app.profile' : location.pathname.startsWith('/settings/') ? 'app.notificationSettings' : location.pathname.startsWith('/planning') ? 'planning.title' : location.pathname.startsWith('/forms/') ? 'forms.title' : navigation.find((item) => item.to === location.pathname)?.label ?? 'app.overview';
 		document.title = `${t(label)} · ${t('app.name')}`;
 		if (previousPath.current !== location.pathname) {
 			main.current?.focus();
@@ -117,6 +119,7 @@ export default function App({ api, bootstrap }: { api: Api; bootstrap: Bootstrap
 				{user && !session.loading && <Routes>
 					<Route path="/" element={<Overview api={api} session={user} />} />
 					<Route path="/team" element={<Team api={api} session={user} />} />
+					<Route path="/planning/*" element={<Planning api={api} session={user} />} />
 					<Route path="/profile" element={user.user.teamMember ? <Profile api={api} /> : <Navigate to="/" replace />} />
 					<Route path="/team/:userId" element={<ManagedProfile api={api} session={user} />} />
 					<Route path="/inbox" element={<Inbox api={api} session={user} onStatusVerified={onStatusVerified} />} />

@@ -9,6 +9,17 @@ require_once __DIR__ . '/WordPressDoubles.php';
 
 /** Canonical role policy tests, not a real WordPress capability integration. */
 final class RolePolicyTest extends TestCase {
+	public function testPlanningManagementUsesCanonicalAdministratorHeadAndGroupLeaderRoles(): void {
+		foreach (['administrator', 'js_tools_hauptleiter', 'js_tools_gruppenleiter', 'js_tools_leiter', 'js_tools_minileiter', 'js_tools_schnupperleiter', 'subscriber'] as $role) {
+			$user = new WP_User(12, [$role]);
+			$user->caps['js_tools_manage_planning'] = true;
+			$expected = in_array($role, ['administrator', 'js_tools_hauptleiter', 'js_tools_gruppenleiter'], true);
+			self::assertSame($expected, RolePolicy::allows($user, 'js_tools_manage_planning'), $role);
+			$caps = (new RolePolicy())->capabilities(['js_tools_manage_planning' => true], [], [], $user);
+			self::assertSame($expected, $caps['js_tools_manage_planning'], $role);
+		}
+	}
+
 	public function testOnlyAdministratorsAndHeadLeadersMayUploadPictures(): void {
 		foreach (['administrator', 'js_tools_hauptleiter', 'js_tools_gruppenleiter', 'js_tools_leiter', 'js_tools_minileiter', 'js_tools_schnupperleiter'] as $role) {
 			self::assertSame(in_array($role, ['administrator', 'js_tools_hauptleiter'], true), RolePolicy::allows(new WP_User(12, [$role]), 'js_tools_upload_team_pictures'));
