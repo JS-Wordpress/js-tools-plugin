@@ -27,7 +27,7 @@ final class Block {
 		// Page caches must not retain events after publication/visibility is revoked.
 		if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
 		if (!headers_sent()) { nocache_headers(); }
-		$wrapper = '<section ' . get_block_wrapper_attributes(['class' => 'js-tools-agenda']) . '>';
+		$wrapper = '<section ' . get_block_wrapper_attributes(['class' => 'js-tools-agenda'] + self::cardStyle($attributes['cardColor'] ?? '')) . '>';
 		try {
 			$calendarId = $this->attribute($attributes, 'calendarId', 0, 0, PHP_INT_MAX);
 			$semesterId = $this->attribute($attributes, 'semesterId', 0, 0, PHP_INT_MAX);
@@ -68,6 +68,11 @@ final class Block {
 		} catch (\Throwable) {
 			return $wrapper . '<p>' . esc_html__('The agenda is currently unavailable.', 'js-tools') . '</p></section>';
 		}
+	}
+
+	/** Only plain hex colours reach the style attribute; anything else falls back to the theme-derived tint. @return array{style?:string} */
+	private static function cardStyle(mixed $color): array {
+		return is_string($color) && preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD', $color) === 1 ? ['style' => '--js-tools-agenda-card:' . strtolower($color)] : [];
 	}
 
 	/** @param array<string,mixed> $attributes */

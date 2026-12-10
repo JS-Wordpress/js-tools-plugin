@@ -8,7 +8,7 @@
 		title: __('Agenda', 'js-tools'),
 		category: 'widgets',
 		icon: 'calendar-alt',
-		attributes: {calendarId: {type: 'integer', default: 0}, semesterId: {type: 'integer', default: 0}, limit: {type: 'integer', default: 20}},
+		attributes: {calendarId: {type: 'integer', default: 0}, semesterId: {type: 'integer', default: 0}, limit: {type: 'integer', default: 20}, cardColor: {type: 'string', default: ''}},
 		supports: {html: false, align: ['wide', 'full'], color: {text: true, background: true, link: true}, spacing: {margin: true, padding: true, blockGap: true}, typography: {fontSize: true, lineHeight: true}},
 		edit: function (props) {
 			var state = wp.element.useState({calendars: [], loading: true, error: false});
@@ -44,7 +44,12 @@
 							if (Number.isInteger(value) && value >= 1 && value <= 100) { props.setAttributes({limit: value}); }
 						}}),
 						el('p', null, __('Only public calendars and published or cancelled events appear here.', 'js-tools'))
-					)
+					),
+					el(wp.blockEditor.PanelColorSettings, {title: __('Card color', 'js-tools'), initialOpen: false, disableCustomGradients: true, colorSettings: [{
+						label: __('Card background', 'js-tools'),
+						value: props.attributes.cardColor || undefined,
+						onChange: function (value) { props.setAttributes({cardColor: typeof value === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? value : ''}); }
+					}]})
 				),
 				el(ServerSideRender, {block: 'js-tools/agenda', attributes: props.attributes})
 			);

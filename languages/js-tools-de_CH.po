@@ -75,8 +75,8 @@ msgstr "Die Kontaktanfrage ist zu gross."
 
 #: src/Contact/Api.php:77
 #: src/Forms/Api.php:63
-#: src/Gallery/Api.php:84
-#: src/Planning/Api.php:73
+#: src/Gallery/Api.php:85
+#: src/Planning/Api.php:77
 #: src/RestApi.php:231
 msgid "A JSON object is required."
 msgstr "Ein JSON-Objekt ist erforderlich."
@@ -283,7 +283,7 @@ msgid "Your answers are stored and shared through the notifications configured f
 msgstr "Deine Antworten werden gespeichert und über die für dieses Formular eingerichteten Benachrichtigungen geteilt. Bitte sende keine sensiblen Informationen."
 
 #: src/Forms/Definition.php:13
-#: src/Gallery/Galleries.php:413
+#: src/Gallery/Galleries.php:458
 #: src/Planning/Definition.php:12
 msgid "A safe positive integer is required."
 msgstr "Eine sicher darstellbare positive ganze Zahl ist erforderlich."
@@ -412,7 +412,7 @@ msgid "The number is outside the supported range."
 msgstr "Die Zahl liegt ausserhalb des unterstützten Bereichs."
 
 #: src/Gallery/Access.php:83
-#: src/Gallery/Block.php:50
+#: src/Gallery/Block.php:55
 msgid "This gallery is not available."
 msgstr "Diese Galerie ist nicht verfügbar."
 
@@ -428,123 +428,123 @@ msgstr "Galerien sind vorübergehend nicht verfügbar. Bitte versuch es später 
 msgid "Too many password attempts. Please try again later."
 msgstr "Zu viele Passwortversuche. Bitte versuch es später erneut."
 
-#: src/Gallery/Api.php:51
+#: src/Gallery/Api.php:52
 msgid "Upload one photo in the multipart field \"file\"."
 msgstr "Lade ein Foto im Feld «file» hoch."
 
-#: src/Gallery/Api.php:55
+#: src/Gallery/Api.php:56
 msgid "Upload fields must be plain text."
 msgstr "Upload-Felder müssen reiner Text sein."
 
-#: src/Gallery/Api.php:64
+#: src/Gallery/Api.php:65
 msgid "Use 1 to request a fresh check."
 msgstr "Verwende 1, um eine neue Prüfung anzufordern."
 
-#: src/Gallery/Api.php:74
-#: src/Gallery/Api.php:76
+#: src/Gallery/Api.php:75
+#: src/Gallery/Api.php:77
 msgid "Invalid gallery number."
 msgstr "Ungültige Galerienummer."
 
-#: src/Gallery/Api.php:82
+#: src/Gallery/Api.php:83
 msgid "The gallery request is too large."
 msgstr "Die Galerieanfrage ist zu gross."
 
-#: src/Gallery/Block.php:55
+#: src/Gallery/Block.php:60
 msgid "Galleries are currently unavailable."
 msgstr "Galerien sind momentan nicht verfügbar."
 
-#: src/Gallery/Block.php:61
+#: src/Gallery/Block.php:67
 msgid "No galleries are available yet."
 msgstr "Es sind noch keine Galerien verfügbar."
 
-#: src/Gallery/Block.php:82
+#: src/Gallery/Block.php:103
 msgid "Photo viewer"
 msgstr "Fotoansicht"
 
-#: src/Gallery/Block.php:83
+#: src/Gallery/Block.php:104
 msgid "Close"
 msgstr "Schliessen"
 
-#: src/Gallery/Block.php:84
+#: src/Gallery/Block.php:105
 msgid "Previous photo"
 msgstr "Vorheriges Foto"
 
-#: src/Gallery/Block.php:85
+#: src/Gallery/Block.php:106
 msgid "Next photo"
 msgstr "Nächstes Foto"
 
-#: src/Gallery/Block.php:86
+#: src/Gallery/Block.php:107
 msgid "Download"
 msgstr "Herunterladen"
 
 #. translators: 1: photo position, 2: total number of photos.
-#: src/Gallery/Block.php:88
+#: src/Gallery/Block.php:109
 #, php-format
 msgid "%1$s of %2$s"
 msgstr "%1$s von %2$s"
 
-#: src/Gallery/Block.php:89
+#: src/Gallery/Block.php:110
 msgid "This photo could not be loaded."
 msgstr "Dieses Foto konnte nicht geladen werden."
 
-#: src/Gallery/Block.php:93
-msgid "This gallery has no photos yet."
-msgstr "Diese Galerie hat noch keine Fotos."
-
-#. translators: 1: photo position, 2: total number of photos.
-#: src/Gallery/Block.php:98
-#, php-format
-msgid "Photo %1$s of %2$s"
-msgstr "Foto %1$s von %2$s"
-
-#: src/Gallery/Block.php:104
+#: src/Gallery/Block.php:115
 msgid "Gallery pages"
 msgstr "Galerieseiten"
 
-#: src/Gallery/Block.php:105
-msgid "Previous page"
-msgstr "Vorherige Seite"
-
 #. translators: 1: current page, 2: number of pages.
-#: src/Gallery/Block.php:107
+#: src/Gallery/Block.php:117
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "Seite %1$s von %2$s"
 
-#: src/Gallery/Block.php:108
+#: src/Gallery/Block.php:118
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+#: src/Gallery/Block.php:119
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: src/Gallery/Block.php:117
+#: src/Gallery/Block.php:123
+msgid "This gallery has no photos yet."
+msgstr "Diese Galerie hat noch keine Fotos."
+
+#. translators: 1: photo position, 2: total number of photos.
+#: src/Gallery/Block.php:128
+#, php-format
+msgid "Photo %1$s of %2$s"
+msgstr "Foto %1$s von %2$s"
+
+#: src/Gallery/Block.php:138
 msgid "The password is incorrect. Please try again."
 msgstr "Das Passwort ist falsch. Bitte versuch es erneut."
 
-#: src/Gallery/Block.php:118
+#: src/Gallery/Block.php:139
 msgid "Too many attempts. Please wait a few minutes and try again."
 msgstr "Zu viele Versuche. Bitte warte einige Minuten und versuch es dann erneut."
 
-#: src/Gallery/Block.php:119
+#: src/Gallery/Block.php:140
 msgid "The gallery could not be unlocked right now. Please try again later."
 msgstr "Die Galerie konnte gerade nicht entsperrt werden. Bitte versuch es später erneut."
 
-#: src/Gallery/Block.php:131
+#: src/Gallery/Block.php:152
 msgid "This gallery is protected. Enter the password to view the photos."
 msgstr "Diese Galerie ist geschützt. Gib das Passwort ein, um die Fotos zu sehen."
 
-#: src/Gallery/Block.php:133
+#: src/Gallery/Block.php:154
 msgid "Password"
 msgstr "Passwort"
 
-#: src/Gallery/Block.php:136
+#: src/Gallery/Block.php:157
 msgid "View photos"
 msgstr "Fotos ansehen"
 
-#: src/Gallery/Block.php:141
+#: src/Gallery/Block.php:162
 msgid "All galleries"
 msgstr "Alle Galerien"
 
 #. translators: %s: number of photos.
-#: src/Gallery/Block.php:169
+#: src/Gallery/Block.php:190
 #, php-format
 msgid "%s photo"
 msgid_plural "%s photos"
@@ -567,87 +567,87 @@ msgstr "Übermittle genau das Titelbild und die Revision."
 msgid "The photo was not found in this gallery."
 msgstr "Das Foto wurde in dieser Galerie nicht gefunden."
 
-#: src/Gallery/Galleries.php:115
+#: src/Gallery/Galleries.php:143
 msgid "The gallery was deleted, but its files could not be removed yet. The daily cleanup will remove them."
 msgstr "Die Galerie wurde gelöscht, aber ihre Dateien konnten noch nicht entfernt werden. Die tägliche Bereinigung entfernt sie."
 
-#: src/Gallery/Galleries.php:136
+#: src/Gallery/Galleries.php:164
 msgid "The photo checksum is invalid."
 msgstr "Die Prüfsumme des Fotos ist ungültig."
 
-#: src/Gallery/Galleries.php:137
+#: src/Gallery/Galleries.php:165
 msgid "The capture time is invalid."
 msgstr "Die Aufnahmezeit ist ungültig."
 
-#: src/Gallery/Galleries.php:138
+#: src/Gallery/Galleries.php:166
 msgid "Private photo storage is not available. Ask an administrator to check the gallery storage."
 msgstr "Der private Fotospeicher ist nicht verfügbar. Bitte eine Administratorin oder einen Administrator, den Galeriespeicher zu prüfen."
 
-#: src/Gallery/Galleries.php:140
+#: src/Gallery/Galleries.php:168
 msgid "Choose a JPEG, PNG or WebP photo within the upload size limit."
 msgstr "Wähle ein JPEG-, PNG- oder WebP-Foto innerhalb der Upload-Grenze."
 
-#: src/Gallery/Galleries.php:153
-#: src/Gallery/Galleries.php:450
+#: src/Gallery/Galleries.php:181
+#: src/Gallery/Galleries.php:495
 msgid "This photo could not be processed. Try again or choose a smaller image."
 msgstr "Dieses Foto konnte nicht verarbeitet werden. Versuch es erneut oder wähle ein kleineres Bild."
 
-#: src/Gallery/Galleries.php:199
+#: src/Gallery/Galleries.php:227
 msgid "Select between 1 and 200 photos."
 msgstr "Wähle zwischen 1 und 200 Fotos aus."
 
-#: src/Gallery/Galleries.php:202
+#: src/Gallery/Galleries.php:230
 msgid "Each photo may only be selected once."
 msgstr "Jedes Foto darf nur einmal ausgewählt werden."
 
-#: src/Gallery/Galleries.php:208
+#: src/Gallery/Galleries.php:236
 msgid "One or more photos were not found in this gallery."
 msgstr "Ein oder mehrere Fotos wurden in dieser Galerie nicht gefunden."
 
-#: src/Gallery/Galleries.php:220
+#: src/Gallery/Galleries.php:257
 msgid "The photos were deleted, but some files could not be removed."
 msgstr "Die Fotos wurden gelöscht, aber einige Dateien konnten nicht entfernt werden."
 
-#: src/Gallery/Galleries.php:264
+#: src/Gallery/Galleries.php:302
 msgid "Gallery management is not allowed."
 msgstr "Du darfst keine Galerien verwalten."
 
-#: src/Gallery/Galleries.php:308
+#: src/Gallery/Galleries.php:346
 msgid "Gallery not found."
 msgstr "Galerie nicht gefunden."
 
-#: src/Gallery/Galleries.php:419
-#: src/Planning/Planning.php:298
+#: src/Gallery/Galleries.php:464
+#: src/Planning/Planning.php:349
 msgid "The revision is exhausted."
 msgstr "Die maximale Revision wurde erreicht."
 
-#: src/Gallery/Galleries.php:424
+#: src/Gallery/Galleries.php:469
 msgid "Invalid photo page."
 msgstr "Ungültige Fotoseite."
 
-#: src/Gallery/Galleries.php:433
+#: src/Gallery/Galleries.php:478
 msgid "Provide exactly the editable gallery fields."
 msgstr "Übermittle genau die bearbeitbaren Galeriefelder."
 
-#: src/Gallery/Galleries.php:435
-#: src/Gallery/Galleries.php:437
+#: src/Gallery/Galleries.php:480
+#: src/Gallery/Galleries.php:482
 msgid "Use a plain-text title of 1 to 120 characters."
 msgstr "Verwende einen Titel aus reinem Text mit 1 bis 120 Zeichen."
 
-#: src/Gallery/Galleries.php:439
+#: src/Gallery/Galleries.php:484
 #: src/Planning/Definition.php:27
 msgid "Use a valid date from 2000 through 2100."
 msgstr "Verwende ein gültiges Datum zwischen 2000 und 2100."
 
-#: src/Gallery/Galleries.php:440
+#: src/Gallery/Galleries.php:485
 msgid "Choose draft or published."
 msgstr "Wähle Entwurf oder Veröffentlicht."
 
-#: src/Gallery/Galleries.php:455
+#: src/Gallery/Galleries.php:500
 msgid "This gallery changed. Reload before saving."
 msgstr "Diese Galerie wurde geändert. Lade sie vor dem Speichern neu."
 
-#: src/Gallery/Galleries.php:459
+#: src/Gallery/Galleries.php:504
 msgid "Set a gallery password before publishing."
 msgstr "Setze vor dem Veröffentlichen ein Galeriepasswort."
 
@@ -736,45 +736,45 @@ msgstr "Ungültige Browser-Push-Schlüssel."
 msgid "Invalid browser push public key."
 msgstr "Ungültiger öffentlicher Browser-Push-Schlüssel."
 
-#: src/Planning/Api.php:46
+#: src/Planning/Api.php:50
 msgid "Use includeDrafts=1 to explicitly export drafts."
 msgstr "Verwende includeDrafts=1, um Entwürfe ausdrücklich zu exportieren."
 
-#: src/Planning/Api.php:53
+#: src/Planning/Api.php:57
 msgid "Provide a calendar, semester and calendar file content."
 msgstr "Gib einen Kalender, ein Semester und den Inhalt der Kalenderdatei an."
 
-#: src/Planning/Api.php:63
-#: src/Planning/Api.php:65
+#: src/Planning/Api.php:67
+#: src/Planning/Api.php:69
 msgid "Invalid planning ID."
 msgstr "Ungültige Planungskennung."
 
-#: src/Planning/Api.php:71
+#: src/Planning/Api.php:75
 msgid "The planning request is too large."
 msgstr "Die Planungsanfrage ist zu gross."
 
-#: src/Planning/Block.php:54
-msgid "Cancelled"
-msgstr "Abgesagt"
-
-#: src/Planning/Block.php:62
+#: src/Planning/Block.php:58
 msgid "No upcoming events."
 msgstr "Keine kommenden Termine."
 
-#: src/Planning/Block.php:65
+#: src/Planning/Block.php:61
 msgid "Calendar subscriptions"
 msgstr "Kalenderabonnements"
 
-#: src/Planning/Block.php:67
+#: src/Planning/Block.php:63
 #, php-format
 msgid "Subscribe to %s"
 msgstr "%s abonnieren"
 
-#: src/Planning/Block.php:73
+#: src/Planning/Block.php:69
 msgid "The agenda is currently unavailable."
 msgstr "Die Agenda ist derzeit nicht verfügbar."
 
-#: src/Planning/Block.php:92
+#: src/Planning/Block.php:101
+msgid "Cancelled"
+msgstr "Abgesagt"
+
+#: src/Planning/Block.php:140
 msgid "All day"
 msgstr "Ganztägig"
 
@@ -1019,70 +1019,72 @@ msgstr "Planungseintrag nicht gefunden."
 msgid "Configure an IANA site timezone for planning."
 msgstr "Lege für die Planung eine IANA-Zeitzone in den Website-Einstellungen fest."
 
-#: src/Planning/Planning.php:118
+#: src/Planning/Planning.php:120
 #: src/Planning/Subscriptions.php:69
 #: src/Planning/Subscriptions.php:156
 msgid "Calendar not found."
 msgstr "Kalender nicht gefunden."
 
-#: src/Planning/Planning.php:147
+#: src/Planning/Planning.php:149
 msgid "Event not found."
 msgstr "Termin nicht gefunden."
 
-#: src/Planning/Planning.php:161
+#: src/Planning/Planning.php:163
 msgid "This calendar exceeds the feed limit."
 msgstr "Dieser Kalender überschreitet die Grenze für Kalenderabonnements."
 
-#: src/Planning/Planning.php:184
+#: src/Planning/Planning.php:186
 msgid "This semester exceeds the planning collection limit."
 msgstr "Dieses Semester überschreitet die maximale Anzahl Termine."
 
-#: src/Planning/Planning.php:204
+#: src/Planning/Planning.php:206
 msgid "The calendar file is too large."
 msgstr "Die Kalenderdatei ist zu gross."
 
-#: src/Planning/Planning.php:212
+#: src/Planning/Planning.php:214
 #, php-format
 msgid "Imported event %d: %s"
 msgstr "Importierter Termin %d: %s"
 
-#: src/Planning/Planning.php:224
+#: src/Planning/Planning.php:227
 msgid "Provide at most 200 event rows."
 msgstr "Übermittle höchstens 200 Terminzeilen."
 
-#: src/Planning/Planning.php
+#: src/Planning/Planning.php:229
 msgid "Provide at most 200 deletions."
 msgstr "Übermittle höchstens 200 Löschungen."
 
-#: src/Planning/Planning.php
+#: src/Planning/Planning.php:232
 msgid "Each deletion needs an ID and revision."
 msgstr "Jede Löschung benötigt eine ID und eine Revision."
 
-#: src/Planning/Planning.php:227
-msgid "Each row needs a unique ASCII client ID of at most 64 characters."
-msgstr "Jede Zeile braucht eine eindeutige ASCII-Kennung mit höchstens 64 Zeichen."
-
-#: src/Planning/Planning.php:230
+#: src/Planning/Planning.php:234
+#: src/Planning/Planning.php:242
 msgid "An event may only appear once in a batch."
 msgstr "Ein Termin darf nur einmal pro Speichervorgang vorkommen."
 
-#: src/Planning/Planning.php:235
+#: src/Planning/Planning.php:239
+msgid "Each row needs a unique ASCII client ID of at most 64 characters."
+msgstr "Jede Zeile braucht eine eindeutige ASCII-Kennung mit höchstens 64 Zeichen."
+
+#: src/Planning/Planning.php:247
 msgid "Every event must belong to the selected semester."
 msgstr "Jeder Termin muss zum ausgewählten Semester gehören."
 
-#: src/Planning/Planning.php:244
+#: src/Planning/Planning.php:256
+#: src/Planning/Planning.php:261
 msgid "The existing event belongs to another semester."
 msgstr "Der bestehende Termin gehört zu einem anderen Semester."
 
-#: src/Planning/Planning.php:287
+#: src/Planning/Planning.php:338
 msgid "The planning collection limit has been reached."
 msgstr "Die maximale Anzahl an Planungseinträgen wurde erreicht."
 
-#: src/Planning/Planning.php:296
+#: src/Planning/Planning.php:347
 msgid "New items cannot have a revision."
 msgstr "Neue Einträge dürfen keine Revision enthalten."
 
-#: src/Planning/Planning.php:383
+#: src/Planning/Planning.php:448
 msgid "Existing events must remain inside the semester."
 msgstr "Bestehende Termine müssen innerhalb des Semesters bleiben."
 
@@ -1320,6 +1322,14 @@ msgstr "Maximale Anzahl Termine"
 #: assets/agenda/editor.js:46
 msgid "Only public calendars and published or cancelled events appear here."
 msgstr "Hier erscheinen nur öffentliche Kalender und veröffentlichte oder abgesagte Termine."
+
+#: assets/agenda/editor.js:48
+msgid "Card color"
+msgstr "Kartenfarbe"
+
+#: assets/agenda/editor.js:49
+msgid "Card background"
+msgstr "Kartenhintergrund"
 
 #: assets/contact-form/editor.js:5
 msgid "JS Tools form"

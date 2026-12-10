@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T21:18:03+00:00\n"
+"POT-Creation-Date: 2026-12-10T21:53:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: js-tools\n"
@@ -88,8 +88,8 @@ msgstr ""
 
 #: src/Contact/Api.php:77
 #: src/Forms/Api.php:63
-#: src/Gallery/Api.php:84
-#: src/Planning/Api.php:73
+#: src/Gallery/Api.php:85
+#: src/Planning/Api.php:77
 #: src/RestApi.php:231
 msgid "A JSON object is required."
 msgstr ""
@@ -296,7 +296,7 @@ msgid "Your answers are stored and shared through the notifications configured f
 msgstr ""
 
 #: src/Forms/Definition.php:13
-#: src/Gallery/Galleries.php:413
+#: src/Gallery/Galleries.php:458
 #: src/Planning/Definition.php:12
 msgid "A safe positive integer is required."
 msgstr ""
@@ -425,7 +425,7 @@ msgid "The number is outside the supported range."
 msgstr ""
 
 #: src/Gallery/Access.php:83
-#: src/Gallery/Block.php:50
+#: src/Gallery/Block.php:55
 msgid "This gallery is not available."
 msgstr ""
 
@@ -441,123 +441,123 @@ msgstr ""
 msgid "Too many password attempts. Please try again later."
 msgstr ""
 
-#: src/Gallery/Api.php:51
+#: src/Gallery/Api.php:52
 msgid "Upload one photo in the multipart field \"file\"."
 msgstr ""
 
-#: src/Gallery/Api.php:55
+#: src/Gallery/Api.php:56
 msgid "Upload fields must be plain text."
 msgstr ""
 
-#: src/Gallery/Api.php:64
+#: src/Gallery/Api.php:65
 msgid "Use 1 to request a fresh check."
 msgstr ""
 
-#: src/Gallery/Api.php:74
-#: src/Gallery/Api.php:76
+#: src/Gallery/Api.php:75
+#: src/Gallery/Api.php:77
 msgid "Invalid gallery number."
 msgstr ""
 
-#: src/Gallery/Api.php:82
+#: src/Gallery/Api.php:83
 msgid "The gallery request is too large."
 msgstr ""
 
-#: src/Gallery/Block.php:55
+#: src/Gallery/Block.php:60
 msgid "Galleries are currently unavailable."
 msgstr ""
 
-#: src/Gallery/Block.php:61
+#: src/Gallery/Block.php:67
 msgid "No galleries are available yet."
 msgstr ""
 
-#: src/Gallery/Block.php:82
+#: src/Gallery/Block.php:103
 msgid "Photo viewer"
 msgstr ""
 
-#: src/Gallery/Block.php:83
+#: src/Gallery/Block.php:104
 msgid "Close"
 msgstr ""
 
-#: src/Gallery/Block.php:84
+#: src/Gallery/Block.php:105
 msgid "Previous photo"
 msgstr ""
 
-#: src/Gallery/Block.php:85
+#: src/Gallery/Block.php:106
 msgid "Next photo"
 msgstr ""
 
-#: src/Gallery/Block.php:86
+#: src/Gallery/Block.php:107
 msgid "Download"
 msgstr ""
 
 #. translators: 1: photo position, 2: total number of photos.
-#: src/Gallery/Block.php:88
+#: src/Gallery/Block.php:109
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: src/Gallery/Block.php:89
+#: src/Gallery/Block.php:110
 msgid "This photo could not be loaded."
 msgstr ""
 
-#: src/Gallery/Block.php:93
-msgid "This gallery has no photos yet."
-msgstr ""
-
-#. translators: 1: photo position, 2: total number of photos.
-#: src/Gallery/Block.php:98
-#, php-format
-msgid "Photo %1$s of %2$s"
-msgstr ""
-
-#: src/Gallery/Block.php:104
+#: src/Gallery/Block.php:115
 msgid "Gallery pages"
 msgstr ""
 
-#: src/Gallery/Block.php:105
-msgid "Previous page"
-msgstr ""
-
 #. translators: 1: current page, 2: number of pages.
-#: src/Gallery/Block.php:107
+#: src/Gallery/Block.php:117
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: src/Gallery/Block.php:108
-msgid "Next page"
-msgstr ""
-
-#: src/Gallery/Block.php:117
-msgid "The password is incorrect. Please try again."
-msgstr ""
-
 #: src/Gallery/Block.php:118
-msgid "Too many attempts. Please wait a few minutes and try again."
+msgid "Previous page"
 msgstr ""
 
 #: src/Gallery/Block.php:119
+msgid "Next page"
+msgstr ""
+
+#: src/Gallery/Block.php:123
+msgid "This gallery has no photos yet."
+msgstr ""
+
+#. translators: 1: photo position, 2: total number of photos.
+#: src/Gallery/Block.php:128
+#, php-format
+msgid "Photo %1$s of %2$s"
+msgstr ""
+
+#: src/Gallery/Block.php:138
+msgid "The password is incorrect. Please try again."
+msgstr ""
+
+#: src/Gallery/Block.php:139
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr ""
+
+#: src/Gallery/Block.php:140
 msgid "The gallery could not be unlocked right now. Please try again later."
 msgstr ""
 
-#: src/Gallery/Block.php:131
+#: src/Gallery/Block.php:152
 msgid "This gallery is protected. Enter the password to view the photos."
 msgstr ""
 
-#: src/Gallery/Block.php:133
+#: src/Gallery/Block.php:154
 msgid "Password"
 msgstr ""
 
-#: src/Gallery/Block.php:136
+#: src/Gallery/Block.php:157
 msgid "View photos"
 msgstr ""
 
-#: src/Gallery/Block.php:141
+#: src/Gallery/Block.php:162
 msgid "All galleries"
 msgstr ""
 
 #. translators: %s: number of photos.
-#: src/Gallery/Block.php:169
+#: src/Gallery/Block.php:190
 #, php-format
 msgid "%s photo"
 msgid_plural "%s photos"
@@ -580,87 +580,87 @@ msgstr ""
 msgid "The photo was not found in this gallery."
 msgstr ""
 
-#: src/Gallery/Galleries.php:115
+#: src/Gallery/Galleries.php:143
 msgid "The gallery was deleted, but its files could not be removed yet. The daily cleanup will remove them."
 msgstr ""
 
-#: src/Gallery/Galleries.php:136
+#: src/Gallery/Galleries.php:164
 msgid "The photo checksum is invalid."
 msgstr ""
 
-#: src/Gallery/Galleries.php:137
+#: src/Gallery/Galleries.php:165
 msgid "The capture time is invalid."
 msgstr ""
 
-#: src/Gallery/Galleries.php:138
+#: src/Gallery/Galleries.php:166
 msgid "Private photo storage is not available. Ask an administrator to check the gallery storage."
 msgstr ""
 
-#: src/Gallery/Galleries.php:140
+#: src/Gallery/Galleries.php:168
 msgid "Choose a JPEG, PNG or WebP photo within the upload size limit."
 msgstr ""
 
-#: src/Gallery/Galleries.php:153
-#: src/Gallery/Galleries.php:450
+#: src/Gallery/Galleries.php:181
+#: src/Gallery/Galleries.php:495
 msgid "This photo could not be processed. Try again or choose a smaller image."
 msgstr ""
 
-#: src/Gallery/Galleries.php:199
+#: src/Gallery/Galleries.php:227
 msgid "Select between 1 and 200 photos."
 msgstr ""
 
-#: src/Gallery/Galleries.php:202
+#: src/Gallery/Galleries.php:230
 msgid "Each photo may only be selected once."
 msgstr ""
 
-#: src/Gallery/Galleries.php:208
+#: src/Gallery/Galleries.php:236
 msgid "One or more photos were not found in this gallery."
 msgstr ""
 
-#: src/Gallery/Galleries.php:220
+#: src/Gallery/Galleries.php:257
 msgid "The photos were deleted, but some files could not be removed."
 msgstr ""
 
-#: src/Gallery/Galleries.php:264
+#: src/Gallery/Galleries.php:302
 msgid "Gallery management is not allowed."
 msgstr ""
 
-#: src/Gallery/Galleries.php:308
+#: src/Gallery/Galleries.php:346
 msgid "Gallery not found."
 msgstr ""
 
-#: src/Gallery/Galleries.php:419
-#: src/Planning/Planning.php:298
+#: src/Gallery/Galleries.php:464
+#: src/Planning/Planning.php:349
 msgid "The revision is exhausted."
 msgstr ""
 
-#: src/Gallery/Galleries.php:424
+#: src/Gallery/Galleries.php:469
 msgid "Invalid photo page."
 msgstr ""
 
-#: src/Gallery/Galleries.php:433
+#: src/Gallery/Galleries.php:478
 msgid "Provide exactly the editable gallery fields."
 msgstr ""
 
-#: src/Gallery/Galleries.php:435
-#: src/Gallery/Galleries.php:437
+#: src/Gallery/Galleries.php:480
+#: src/Gallery/Galleries.php:482
 msgid "Use a plain-text title of 1 to 120 characters."
 msgstr ""
 
-#: src/Gallery/Galleries.php:439
+#: src/Gallery/Galleries.php:484
 #: src/Planning/Definition.php:27
 msgid "Use a valid date from 2000 through 2100."
 msgstr ""
 
-#: src/Gallery/Galleries.php:440
+#: src/Gallery/Galleries.php:485
 msgid "Choose draft or published."
 msgstr ""
 
-#: src/Gallery/Galleries.php:455
+#: src/Gallery/Galleries.php:500
 msgid "This gallery changed. Reload before saving."
 msgstr ""
 
-#: src/Gallery/Galleries.php:459
+#: src/Gallery/Galleries.php:504
 msgid "Set a gallery password before publishing."
 msgstr ""
 
@@ -749,45 +749,45 @@ msgstr ""
 msgid "Invalid browser push public key."
 msgstr ""
 
-#: src/Planning/Api.php:46
+#: src/Planning/Api.php:50
 msgid "Use includeDrafts=1 to explicitly export drafts."
 msgstr ""
 
-#: src/Planning/Api.php:53
+#: src/Planning/Api.php:57
 msgid "Provide a calendar, semester and calendar file content."
 msgstr ""
 
-#: src/Planning/Api.php:63
-#: src/Planning/Api.php:65
+#: src/Planning/Api.php:67
+#: src/Planning/Api.php:69
 msgid "Invalid planning ID."
 msgstr ""
 
-#: src/Planning/Api.php:71
+#: src/Planning/Api.php:75
 msgid "The planning request is too large."
 msgstr ""
 
-#: src/Planning/Block.php:54
-msgid "Cancelled"
-msgstr ""
-
-#: src/Planning/Block.php:62
+#: src/Planning/Block.php:58
 msgid "No upcoming events."
 msgstr ""
 
-#: src/Planning/Block.php:65
+#: src/Planning/Block.php:61
 msgid "Calendar subscriptions"
 msgstr ""
 
-#: src/Planning/Block.php:67
+#: src/Planning/Block.php:63
 #, php-format
 msgid "Subscribe to %s"
 msgstr ""
 
-#: src/Planning/Block.php:73
+#: src/Planning/Block.php:69
 msgid "The agenda is currently unavailable."
 msgstr ""
 
-#: src/Planning/Block.php:92
+#: src/Planning/Block.php:101
+msgid "Cancelled"
+msgstr ""
+
+#: src/Planning/Block.php:140
 msgid "All day"
 msgstr ""
 
@@ -1032,70 +1032,72 @@ msgstr ""
 msgid "Configure an IANA site timezone for planning."
 msgstr ""
 
-#: src/Planning/Planning.php:118
+#: src/Planning/Planning.php:120
 #: src/Planning/Subscriptions.php:69
 #: src/Planning/Subscriptions.php:156
 msgid "Calendar not found."
 msgstr ""
 
-#: src/Planning/Planning.php:147
+#: src/Planning/Planning.php:149
 msgid "Event not found."
 msgstr ""
 
-#: src/Planning/Planning.php:161
+#: src/Planning/Planning.php:163
 msgid "This calendar exceeds the feed limit."
 msgstr ""
 
-#: src/Planning/Planning.php:184
+#: src/Planning/Planning.php:186
 msgid "This semester exceeds the planning collection limit."
 msgstr ""
 
-#: src/Planning/Planning.php:204
+#: src/Planning/Planning.php:206
 msgid "The calendar file is too large."
 msgstr ""
 
-#: src/Planning/Planning.php:212
+#: src/Planning/Planning.php:214
 #, php-format
 msgid "Imported event %d: %s"
 msgstr ""
 
-#: src/Planning/Planning.php:224
+#: src/Planning/Planning.php:227
 msgid "Provide at most 200 event rows."
 msgstr ""
 
-#: src/Planning/Planning.php
+#: src/Planning/Planning.php:229
 msgid "Provide at most 200 deletions."
 msgstr ""
 
-#: src/Planning/Planning.php
+#: src/Planning/Planning.php:232
 msgid "Each deletion needs an ID and revision."
 msgstr ""
 
-#: src/Planning/Planning.php:227
-msgid "Each row needs a unique ASCII client ID of at most 64 characters."
-msgstr ""
-
-#: src/Planning/Planning.php:230
+#: src/Planning/Planning.php:234
+#: src/Planning/Planning.php:242
 msgid "An event may only appear once in a batch."
 msgstr ""
 
-#: src/Planning/Planning.php:235
+#: src/Planning/Planning.php:239
+msgid "Each row needs a unique ASCII client ID of at most 64 characters."
+msgstr ""
+
+#: src/Planning/Planning.php:247
 msgid "Every event must belong to the selected semester."
 msgstr ""
 
-#: src/Planning/Planning.php:244
+#: src/Planning/Planning.php:256
+#: src/Planning/Planning.php:261
 msgid "The existing event belongs to another semester."
 msgstr ""
 
-#: src/Planning/Planning.php:287
+#: src/Planning/Planning.php:338
 msgid "The planning collection limit has been reached."
 msgstr ""
 
-#: src/Planning/Planning.php:296
+#: src/Planning/Planning.php:347
 msgid "New items cannot have a revision."
 msgstr ""
 
-#: src/Planning/Planning.php:383
+#: src/Planning/Planning.php:448
 msgid "Existing events must remain inside the semester."
 msgstr ""
 
@@ -1332,6 +1334,14 @@ msgstr ""
 
 #: assets/agenda/editor.js:46
 msgid "Only public calendars and published or cancelled events appear here."
+msgstr ""
+
+#: assets/agenda/editor.js:48
+msgid "Card color"
+msgstr ""
+
+#: assets/agenda/editor.js:49
+msgid "Card background"
 msgstr ""
 
 #: assets/contact-form/editor.js:5

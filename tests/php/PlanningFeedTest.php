@@ -194,6 +194,17 @@ final class PlanningFeedTest extends TestCase {
 		}
 	}
 
+	public function testCardColorIsAHexCustomPropertyAndInvalidValuesAreIgnored(): void {
+		$block = new Block($this->planning);
+		self::assertStringContainsString('style="padding:2rem;--js-tools-agenda-card:#1e40af"', $block->render(['cardColor' => '#1E40AF']));
+		self::assertStringContainsString('--js-tools-agenda-card:#fed', $block->render(['cardColor' => '#fed']));
+		foreach (['red;background:url(x)', 'var(--x)', '#12345', 42, ''] as $value) {
+			$html = $block->render(['cardColor' => $value]);
+			self::assertStringContainsString('style="padding:2rem"', $html);
+			self::assertStringContainsString('Public event', $html, 'An invalid colour never hides the agenda.');
+		}
+	}
+
 	public function testBlockSubscriptionsAppearBeforeEventsAndEmptyState(): void {
 		$block = new Block($this->planning);
 		foreach ([false, true] as $empty) {

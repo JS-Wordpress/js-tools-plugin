@@ -43,7 +43,7 @@ function esc_attr__(string $value, string $domain): string { return esc_html($va
 function esc_html(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function esc_attr(string $value): string { return esc_html($value); }
 function esc_url(string $value): string { return esc_html($value); }
-function get_block_wrapper_attributes(array $attributes): string { return 'class="' . esc_attr($attributes['class']) . '" style="padding:2rem"'; }
+function get_block_wrapper_attributes(array $attributes): string { return 'class="' . esc_attr($attributes['class']) . '" style="padding:2rem' . (isset($attributes['style']) ? ';' . esc_attr($attributes['style']) : '') . '"'; }
 function nocache_headers(): void {}
 function get_option(string $key): string { return $key === 'date_format' ? 'Y-m-d' : 'H:i'; }
 function wp_date(string $format, int $timestamp, DateTimeZone $zone): string { return (new DateTimeImmutable('@' . $timestamp))->setTimezone($zone)->format($format); }

@@ -59,7 +59,7 @@
 	padding: 1rem;
 	border: 1px solid var(--js-tools-agenda-line);
 	border-radius: 14px;
-	background: var(--js-tools-agenda-tint);
+	background: var(--js-tools-agenda-card, var(--js-tools-agenda-tint));
 }
 .js-tools-agenda .js-tools-agenda__date {
 	display: flex;
