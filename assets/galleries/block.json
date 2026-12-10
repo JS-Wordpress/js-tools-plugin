@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "js-tools/galleries",
+	"version": "1.0.0",
+	"title": "Photo galleries",
+	"category": "widgets",
+	"icon": "format-gallery",
+	"description": "Password-protected photo galleries from JS Tools. Photos appear only on the published page after unlocking.",
+	"textdomain": "js-tools",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"color": {"text": true, "background": true, "link": true},
+		"spacing": {"margin": true, "padding": true, "blockGap": true},
+		"typography": {"fontSize": true, "lineHeight": true}
+	},
+	"editorScript": "js-tools-galleries-editor",
+	"viewScript": "js-tools-galleries-view",
+	"style": "js-tools-galleries"
+}

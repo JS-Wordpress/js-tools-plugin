@@ -32,4 +32,5 @@ if (!is_readable($autoload)) {
 require_once $autoload;
 
 register_activation_hook(__FILE__, [Plugin::class, 'activate']);
+register_deactivation_hook(__FILE__, [Plugin::class, 'deactivate']);
 add_action('plugins_loaded', [Plugin::class, 'boot']);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, CalendarDays, ChevronDown, ExternalLink, FileInput, House, LogOut, Settings2, UserRound, Users } from 'lucide-react';
+import { Bell, CalendarDays, ChevronDown, ExternalLink, FileInput, House, Images, LogOut, Settings2, UserRound, Users } from 'lucide-react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router';
 import { Api, safeHref } from './api';
 import { Avatar, Loading, Notice, Retry } from './components';
@@ -9,6 +9,7 @@ import Profile, { ManagedProfile } from './pages/Profile';
 import Inbox from './pages/Inbox';
 import Forms from './pages/Forms';
 import Planning from './pages/Planning';
+import Galleries from './pages/Galleries';
 import { PushSettings } from './pages/PushSettings';
 import type { Bootstrap, Session } from './types';
 import type { InboxPage } from './contact-types';
@@ -19,6 +20,7 @@ const navigation = [
 	{ to: '/', label: 'app.overview', icon: House },
 	{ to: '/planning', label: 'planning.title', icon: CalendarDays },
 	{ to: '/team', label: 'app.team', icon: Users },
+	{ to: '/galleries', label: 'gallery.navigation', icon: Images },
 	{ to: '/forms', label: 'forms.title', icon: FileInput },
 ] as const;
 
@@ -88,7 +90,7 @@ export default function App({ api, bootstrap }: { api: Api; bootstrap: Bootstrap
 	const previousPath = useRef(location.pathname);
 	const main = useRef<HTMLElement | null>(null);
 	useEffect(() => {
-		const label = /^\/team\/[1-9]\d*$/.test(location.pathname) ? 'team.editProfile' : location.pathname.startsWith('/inbox') ? 'app.notifications' : location.pathname === '/profile' ? 'app.profile' : location.pathname.startsWith('/settings/') ? 'app.notificationSettings' : location.pathname.startsWith('/planning') ? 'planning.title' : location.pathname.startsWith('/forms/') ? 'forms.title' : navigation.find((item) => item.to === location.pathname)?.label ?? 'app.overview';
+		const label = /^\/team\/[1-9]\d*$/.test(location.pathname) ? 'team.editProfile' : location.pathname.startsWith('/inbox') ? 'app.notifications' : location.pathname === '/profile' ? 'app.profile' : location.pathname.startsWith('/settings/') ? 'app.notificationSettings' : location.pathname.startsWith('/planning') ? 'planning.title' : location.pathname.startsWith('/galleries') ? 'gallery.navigation' : location.pathname.startsWith('/forms/') ? 'forms.title' : navigation.find((item) => item.to === location.pathname)?.label ?? 'app.overview';
 		document.title = `${t(label)} · ${t('app.name')}`;
 		if (previousPath.current !== location.pathname) {
 			main.current?.focus();
@@ -98,7 +100,7 @@ export default function App({ api, bootstrap }: { api: Api; bootstrap: Bootstrap
 	const user = session.data;
 	const website = user ? safeHref(user.site.homeUrl) : undefined;
 	const logout = user?.logoutUrl ? safeHref(user.logoutUrl) : undefined;
-	const items = navigation.filter(item => item.to !== '/forms' || user?.capabilities.manageSettings);
+	const items = navigation.filter(item => (item.to !== '/forms' || user?.capabilities.manageSettings) && (item.to !== '/galleries' || user?.capabilities.manageGalleries));
 	const activeLabel = location.pathname.startsWith('/inbox') ? 'app.notifications' : location.pathname === '/profile' ? 'app.profile' : location.pathname.startsWith('/settings/') ? 'app.notificationSettings' : navigation.find(item => item.to !== '/' && location.pathname.startsWith(item.to))?.label ?? 'app.overview';
 	return <div className={`jt-shell jt-shell--${bootstrap.surface}`}>
 		<a className="jt-skip-link" href="#jt-main" onClick={(event) => { event.preventDefault(); main.current?.focus(); main.current?.scrollIntoView({ block: 'start' }); }}>{t('app.skip')}</a>
@@ -120,6 +122,7 @@ export default function App({ api, bootstrap }: { api: Api; bootstrap: Bootstrap
 					<Route path="/" element={<Overview api={api} session={user} />} />
 					<Route path="/team" element={<Team api={api} session={user} />} />
 					<Route path="/planning/*" element={<Planning api={api} session={user} />} />
+					<Route path="/galleries/*" element={<Galleries api={api} session={user} />} />
 					<Route path="/profile" element={user.user.teamMember ? <Profile api={api} /> : <Navigate to="/" replace />} />
 					<Route path="/team/:userId" element={<ManagedProfile api={api} session={user} />} />
 					<Route path="/inbox" element={<Inbox api={api} session={user} onStatusVerified={onStatusVerified} />} />

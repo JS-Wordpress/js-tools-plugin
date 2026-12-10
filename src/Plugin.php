@@ -35,6 +35,13 @@ final class Plugin {
 		$planningApi = new \JSTools\Planning\Api($planning, $api);
 		$calendarSubscriptions = new \JSTools\Planning\Subscriptions($wpdb, $planningSchema, $planning, $api);
 		$agendaBlock = new \JSTools\Planning\Block($planning);
+		$gallerySchema = new \JSTools\Gallery\Schema($wpdb);
+		$galleryStorage = new \JSTools\Gallery\Storage();
+		$galleryAccess = new \JSTools\Gallery\Access($wpdb, $gallerySchema);
+		$galleries = new \JSTools\Gallery\Galleries($wpdb, $gallerySchema, $galleryStorage, new \JSTools\Gallery\Images(), $galleryAccess);
+		$galleryApi = new \JSTools\Gallery\Api($galleries, $api);
+		$galleryBlock = new \JSTools\Gallery\Block($galleries, $galleryAccess);
+		(new \JSTools\Gallery\Delivery($wpdb, $gallerySchema, $galleryStorage, $galleryAccess))->register();
 		$delivery->register();
 		$workspace->register();
 		add_action('rest_api_init', [$api, 'register']);
@@ -43,9 +50,11 @@ final class Plugin {
 		add_action('rest_api_init', [$pushApi, 'register']);
 		add_action('rest_api_init', [$planningApi, 'register']);
 		add_action('rest_api_init', [$calendarSubscriptions, 'register']);
+		add_action('rest_api_init', [$galleryApi, 'register']);
 		add_action('init', [$block, 'register']);
 		add_action('init', [$formBlock, 'register']);
 		add_action('init', [$agendaBlock, 'register']);
+		add_action('init', [$galleryBlock, 'register']);
 		add_action('admin_init', static function () use ($schema): void {
 			$schema->ensure();
 		});
@@ -72,5 +81,12 @@ final class Plugin {
 		if (!(new \JSTools\Planning\Schema($wpdb))->ensure()) {
 			wp_die(esc_html__('Planning storage could not be installed. Check database permissions and reactivate the plugin.', 'js-tools'));
 		}
+		if (!(new \JSTools\Gallery\Schema($wpdb))->ensure()) {
+			wp_die(esc_html__('Gallery storage could not be installed. Check database permissions and reactivate the plugin.', 'js-tools'));
+		}
+	}
+
+	public static function deactivate(): void {
+		wp_clear_scheduled_hook(\JSTools\Gallery\Delivery::CRON);
 	}
 }

@@ -11,7 +11,7 @@ final class Failure extends \RuntimeException {
 	}
 
 	public static function storage(): self {
-		return new self(503, __('Contact storage is unavailable. Please try again later.', 'js-tools'));
+		return new self(503, __('Storage is unavailable. Please try again later.', 'js-tools'));
 	}
 
 	public static function conflict(): self {

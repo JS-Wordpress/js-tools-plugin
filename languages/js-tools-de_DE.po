@@ -75,8 +75,9 @@ msgstr "Die Kontaktanfrage ist zu groß."
 
 #: src/Contact/Api.php:77
 #: src/Forms/Api.php:63
+#: src/Gallery/Api.php:84
 #: src/Planning/Api.php:73
-#: src/RestApi.php:230
+#: src/RestApi.php:231
 msgid "A JSON object is required."
 msgstr "Ein JSON-Objekt ist erforderlich."
 
@@ -171,8 +172,8 @@ msgid "JavaScript is required to send this form. Please enable it and reload the
 msgstr "Zum Senden dieses Formulars ist JavaScript erforderlich. Bitte aktiviere es und lade die Seite neu."
 
 #: src/Contact/Failure.php:14
-msgid "Contact storage is unavailable. Please try again later."
-msgstr "Der Nachrichtenspeicher ist nicht verfügbar. Bitte versuche es später erneut."
+msgid "Storage is unavailable. Please try again later."
+msgstr "Der Speicher ist nicht verfügbar. Bitte versuch es später erneut."
 
 #: src/Contact/Failure.php:18
 msgid "This contact record changed. Reload before saving."
@@ -282,6 +283,7 @@ msgid "Your answers are stored and shared through the notifications configured f
 msgstr "Deine Antworten werden gespeichert und über die für dieses Formular eingerichteten Benachrichtigungen geteilt. Bitte sende keine sensiblen Informationen."
 
 #: src/Forms/Definition.php:13
+#: src/Gallery/Galleries.php:413
 #: src/Planning/Definition.php:12
 msgid "A safe positive integer is required."
 msgstr "Eine sicher darstellbare positive ganze Zahl ist erforderlich."
@@ -409,6 +411,264 @@ msgstr "Gib eine Dezimalzahl innerhalb der erlaubten Grenzen ein."
 msgid "The number is outside the supported range."
 msgstr "Die Zahl liegt ausserhalb des unterstützten Bereichs."
 
+#: src/Gallery/Access.php:83
+#: src/Gallery/Block.php:50
+msgid "This gallery is not available."
+msgstr "Diese Galerie ist nicht verfügbar."
+
+#: src/Gallery/Access.php:87
+msgid "The password is not correct."
+msgstr "Das Passwort ist nicht korrekt."
+
+#: src/Gallery/Access.php:101
+msgid "Galleries are temporarily unavailable. Please try again later."
+msgstr "Galerien sind vorübergehend nicht verfügbar. Bitte versuch es später erneut."
+
+#: src/Gallery/Access.php:165
+msgid "Too many password attempts. Please try again later."
+msgstr "Zu viele Passwortversuche. Bitte versuch es später erneut."
+
+#: src/Gallery/Api.php:51
+msgid "Upload one photo in the multipart field \"file\"."
+msgstr "Lade ein Foto im Feld «file» hoch."
+
+#: src/Gallery/Api.php:55
+msgid "Upload fields must be plain text."
+msgstr "Upload-Felder müssen reiner Text sein."
+
+#: src/Gallery/Api.php:64
+msgid "Use 1 to request a fresh check."
+msgstr "Verwende 1, um eine neue Prüfung anzufordern."
+
+#: src/Gallery/Api.php:74
+#: src/Gallery/Api.php:76
+msgid "Invalid gallery number."
+msgstr "Ungültige Galerienummer."
+
+#: src/Gallery/Api.php:82
+msgid "The gallery request is too large."
+msgstr "Die Galerieanfrage ist zu gross."
+
+#: src/Gallery/Block.php:55
+msgid "Galleries are currently unavailable."
+msgstr "Galerien sind momentan nicht verfügbar."
+
+#: src/Gallery/Block.php:61
+msgid "No galleries are available yet."
+msgstr "Es sind noch keine Galerien verfügbar."
+
+#: src/Gallery/Block.php:82
+msgid "Photo viewer"
+msgstr "Fotoansicht"
+
+#: src/Gallery/Block.php:83
+msgid "Close"
+msgstr "Schliessen"
+
+#: src/Gallery/Block.php:84
+msgid "Previous photo"
+msgstr "Vorheriges Foto"
+
+#: src/Gallery/Block.php:85
+msgid "Next photo"
+msgstr "Nächstes Foto"
+
+#: src/Gallery/Block.php:86
+msgid "Download"
+msgstr "Herunterladen"
+
+#. translators: 1: photo position, 2: total number of photos.
+#: src/Gallery/Block.php:88
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s von %2$s"
+
+#: src/Gallery/Block.php:89
+msgid "This photo could not be loaded."
+msgstr "Dieses Foto konnte nicht geladen werden."
+
+#: src/Gallery/Block.php:93
+msgid "This gallery has no photos yet."
+msgstr "Diese Galerie hat noch keine Fotos."
+
+#. translators: 1: photo position, 2: total number of photos.
+#: src/Gallery/Block.php:98
+#, php-format
+msgid "Photo %1$s of %2$s"
+msgstr "Foto %1$s von %2$s"
+
+#: src/Gallery/Block.php:104
+msgid "Gallery pages"
+msgstr "Galerieseiten"
+
+#: src/Gallery/Block.php:105
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+#. translators: 1: current page, 2: number of pages.
+#: src/Gallery/Block.php:107
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr "Seite %1$s von %2$s"
+
+#: src/Gallery/Block.php:108
+msgid "Next page"
+msgstr "Nächste Seite"
+
+#: src/Gallery/Block.php:117
+msgid "The password is incorrect. Please try again."
+msgstr "Das Passwort ist falsch. Bitte versuch es erneut."
+
+#: src/Gallery/Block.php:118
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr "Zu viele Versuche. Bitte warte einige Minuten und versuch es dann erneut."
+
+#: src/Gallery/Block.php:119
+msgid "The gallery could not be unlocked right now. Please try again later."
+msgstr "Die Galerie konnte gerade nicht entsperrt werden. Bitte versuch es später erneut."
+
+#: src/Gallery/Block.php:131
+msgid "This gallery is protected. Enter the password to view the photos."
+msgstr "Diese Galerie ist geschützt. Gib das Passwort ein, um die Fotos zu sehen."
+
+#: src/Gallery/Block.php:133
+msgid "Password"
+msgstr "Passwort"
+
+#: src/Gallery/Block.php:136
+msgid "View photos"
+msgstr "Fotos ansehen"
+
+#: src/Gallery/Block.php:141
+msgid "All galleries"
+msgstr "Alle Galerien"
+
+#. translators: %s: number of photos.
+#: src/Gallery/Block.php:169
+#, php-format
+msgid "%s photo"
+msgid_plural "%s photos"
+msgstr[0] "%s Foto"
+msgstr[1] "%s Fotos"
+
+#: src/Gallery/Galleries.php:77
+msgid "Provide exactly the new password and revision."
+msgstr "Übermittle genau das neue Passwort und die Revision."
+
+#: src/Gallery/Galleries.php:80
+msgid "Use a gallery password with 8 to 200 characters."
+msgstr "Verwende ein Galeriepasswort mit 8 bis 200 Zeichen."
+
+#: src/Gallery/Galleries.php:115
+msgid "The gallery was deleted, but its files could not be removed yet. The daily cleanup will remove them."
+msgstr "Die Galerie wurde gelöscht, aber ihre Dateien konnten noch nicht entfernt werden. Die tägliche Bereinigung entfernt sie."
+
+#: src/Gallery/Galleries.php:136
+msgid "The photo checksum is invalid."
+msgstr "Die Prüfsumme des Fotos ist ungültig."
+
+#: src/Gallery/Galleries.php:137
+msgid "The capture time is invalid."
+msgstr "Die Aufnahmezeit ist ungültig."
+
+#: src/Gallery/Galleries.php:138
+msgid "Private photo storage is not available. Ask an administrator to check the gallery storage."
+msgstr "Der private Fotospeicher ist nicht verfügbar. Bitte eine Administratorin oder einen Administrator, den Galeriespeicher zu prüfen."
+
+#: src/Gallery/Galleries.php:140
+msgid "Choose a JPEG, PNG or WebP photo within the upload size limit."
+msgstr "Wähle ein JPEG-, PNG- oder WebP-Foto innerhalb der Upload-Grenze."
+
+#: src/Gallery/Galleries.php:153
+#: src/Gallery/Galleries.php:450
+msgid "This photo could not be processed. Try again or choose a smaller image."
+msgstr "Dieses Foto konnte nicht verarbeitet werden. Versuch es erneut oder wähle ein kleineres Bild."
+
+#: src/Gallery/Galleries.php:199
+msgid "Select between 1 and 200 photos."
+msgstr "Wähle zwischen 1 und 200 Fotos aus."
+
+#: src/Gallery/Galleries.php:202
+msgid "Each photo may only be selected once."
+msgstr "Jedes Foto darf nur einmal ausgewählt werden."
+
+#: src/Gallery/Galleries.php:208
+msgid "One or more photos were not found in this gallery."
+msgstr "Ein oder mehrere Fotos wurden in dieser Galerie nicht gefunden."
+
+#: src/Gallery/Galleries.php:220
+msgid "The photos were deleted, but some files could not be removed."
+msgstr "Die Fotos wurden gelöscht, aber einige Dateien konnten nicht entfernt werden."
+
+#: src/Gallery/Galleries.php:264
+msgid "Gallery management is not allowed."
+msgstr "Du darfst keine Galerien verwalten."
+
+#: src/Gallery/Galleries.php:308
+msgid "Gallery not found."
+msgstr "Galerie nicht gefunden."
+
+#: src/Gallery/Galleries.php:419
+#: src/Planning/Planning.php:298
+msgid "The revision is exhausted."
+msgstr "Die maximale Revision wurde erreicht."
+
+#: src/Gallery/Galleries.php:424
+msgid "Invalid photo page."
+msgstr "Ungültige Fotoseite."
+
+#: src/Gallery/Galleries.php:433
+msgid "Provide exactly the editable gallery fields."
+msgstr "Übermittle genau die bearbeitbaren Galeriefelder."
+
+#: src/Gallery/Galleries.php:435
+#: src/Gallery/Galleries.php:437
+msgid "Use a plain-text title of 1 to 120 characters."
+msgstr "Verwende einen Titel aus reinem Text mit 1 bis 120 Zeichen."
+
+#: src/Gallery/Galleries.php:439
+#: src/Planning/Definition.php:27
+msgid "Use a valid date from 2000 through 2100."
+msgstr "Verwende ein gültiges Datum zwischen 2000 und 2100."
+
+#: src/Gallery/Galleries.php:440
+msgid "Choose draft or published."
+msgstr "Wähle Entwurf oder Veröffentlicht."
+
+#: src/Gallery/Galleries.php:455
+msgid "This gallery changed. Reload before saving."
+msgstr "Diese Galerie wurde geändert. Lade sie vor dem Speichern neu."
+
+#: src/Gallery/Galleries.php:459
+msgid "Set a gallery password before publishing."
+msgstr "Setze vor dem Veröffentlichen ein Galeriepasswort."
+
+#. translators: %d: maximum upload size in megabytes
+#: src/Gallery/Images.php:31
+#, php-format
+msgid "Use a JPEG, PNG or WebP photo of at most %d MB."
+msgstr "Verwende ein JPEG-, PNG- oder WebP-Foto mit höchstens %d MB."
+
+#: src/Gallery/Images.php:35
+msgid "Use a JPEG, PNG or WebP photo of at most 40 megapixels."
+msgstr "Verwende ein JPEG-, PNG- oder WebP-Foto mit höchstens 40 Megapixeln."
+
+#: src/Gallery/Images.php:46
+#: src/Gallery/Images.php:86
+#: src/Gallery/Images.php:90
+#: src/Gallery/Images.php:95
+#: src/Gallery/Images.php:99
+#: src/Gallery/Images.php:105
+#: src/Gallery/Images.php:111
+#: src/Gallery/Images.php:126
+#: src/Gallery/Images.php:129
+msgid "The photo could not be processed."
+msgstr "Das Foto konnte nicht verarbeitet werden."
+
+#: src/Gallery/Images.php:84
+msgid "This photo could not be read. Choose another file."
+msgstr "Dieses Foto konnte nicht gelesen werden. Wähle eine andere Datei."
+
 #: src/Notifications/Api.php:18
 #: src/Notifications/Api.php:147
 msgid "Current team membership is required."
@@ -517,10 +777,6 @@ msgstr "Übermittle genau die bearbeitbaren Planungsfelder."
 #: src/Planning/Definition.php:22
 msgid "Use bounded plain text."
 msgstr "Verwende reinen Text innerhalb der Zeichenbegrenzung."
-
-#: src/Planning/Definition.php:27
-msgid "Use a valid date from 2000 through 2100."
-msgstr "Verwende ein gültiges Datum zwischen 2000 und 2100."
 
 #: src/Planning/Definition.php:32
 msgid "Choose an IANA timezone."
@@ -810,10 +1066,6 @@ msgstr "Die maximale Anzahl an Planungseinträgen wurde erreicht."
 msgid "New items cannot have a revision."
 msgstr "Neue Einträge dürfen keine Revision enthalten."
 
-#: src/Planning/Planning.php:298
-msgid "The revision is exhausted."
-msgstr "Die maximale Revision wurde erreicht."
-
 #: src/Planning/Planning.php:383
 msgid "Existing events must remain inside the semester."
 msgstr "Bestehende Termine müssen innerhalb des Semesters bleiben."
@@ -834,56 +1086,60 @@ msgstr "Methode nicht erlaubt."
 msgid "Calendar subscription is unavailable. Please try again."
 msgstr "Das Kalenderabonnement ist nicht verfügbar. Bitte versuche es erneut."
 
-#: src/Plugin.php:54
+#: src/Plugin.php:63
 msgid "JS Tools team storage is unavailable. Database schema verification or its upgrade lock failed; team reads and writes are disabled. Check database permissions and retry."
 msgstr "Der Teamspeicher von JS Tools ist nicht verfügbar. Die Prüfung des Datenbankschemas oder dessen Aktualisierungssperre ist fehlgeschlagen. Teamdaten können nicht gelesen oder gespeichert werden. Prüfe die Datenbankberechtigungen und versuche es erneut."
 
-#: src/Plugin.php:63
+#: src/Plugin.php:72
 msgid "Activate JS Tools separately for each site, not network-wide."
 msgstr "Aktiviere JS Tools für jede Website einzeln, nicht für das gesamte Netzwerk."
 
-#: src/Plugin.php:67
+#: src/Plugin.php:76
 msgid "JS Tools schema installation failed. No schema version was advanced. Check database permissions and reactivate the plugin."
 msgstr "Die Installation des JS-Tools-Datenbankschemas ist fehlgeschlagen. Die Schemaversion wurde nicht erhöht. Prüfe die Datenbankberechtigungen und aktiviere das Plugin erneut."
 
-#: src/Plugin.php:70
+#: src/Plugin.php:79
 msgid "Contact storage could not be installed. Check database permissions and reactivate the plugin."
 msgstr "Der Nachrichtenspeicher konnte nicht installiert werden. Prüfe die Datenbankberechtigungen und aktiviere das Plugin erneut."
 
-#: src/Plugin.php:73
+#: src/Plugin.php:82
 msgid "Planning storage could not be installed. Check database permissions and reactivate the plugin."
 msgstr "Der Planungsspeicher konnte nicht eingerichtet werden. Prüfe die Datenbankberechtigungen und aktiviere das Plugin erneut."
+
+#: src/Plugin.php:85
+msgid "Gallery storage could not be installed. Check database permissions and reactivate the plugin."
+msgstr "Der Galeriespeicher konnte nicht eingerichtet werden. Prüfe die Datenbankrechte und aktiviere das Plugin erneut."
 
 #: src/RestApi.php:50
 msgid "Sign in again to use JS Tools."
 msgstr "Melde dich erneut an, um JS Tools zu verwenden."
 
-#: src/RestApi.php:103
-#: src/RestApi.php:121
+#: src/RestApi.php:104
+#: src/RestApi.php:122
 msgid "No profile exists for this team member."
 msgstr "Für dieses Teammitglied ist kein Profil vorhanden."
 
-#: src/RestApi.php:108
-#: src/RestApi.php:142
-#: src/RestApi.php:173
-#: src/RestApi.php:205
+#: src/RestApi.php:109
+#: src/RestApi.php:143
+#: src/RestApi.php:174
+#: src/RestApi.php:206
 msgid "This account is no longer a team member."
 msgstr "Dieses Benutzerkonto ist kein Teammitglied mehr."
 
-#: src/RestApi.php:118
+#: src/RestApi.php:119
 msgid "You may only change other team members with the required team permission."
 msgstr "Du darfst nur mit der erforderlichen Teamberechtigung andere Teammitglieder bearbeiten."
 
-#: src/RestApi.php:135
+#: src/RestApi.php:136
 msgid "displayName and bio must be strings."
 msgstr "displayName und bio müssen Zeichenketten sein."
 
-#: src/RestApi.php:169
-#: src/RestApi.php:238
+#: src/RestApi.php:170
+#: src/RestApi.php:239
 msgid "A positive integer revision is required."
 msgstr "Eine positive ganze Zahl als Revisionsnummer ist erforderlich."
 
-#: src/RestApi.php:216
+#: src/RestApi.php:217
 msgid "page must be positive and perPage must be between 1 and 100."
 msgstr "page muss positiv sein und perPage muss zwischen 1 und 100 liegen."
 
@@ -1077,6 +1333,18 @@ msgstr "Verwende die in JS Tools angezeigte Kennung, um ein Formular ausserhalb 
 msgid "Edit fields and notification outputs in JS Tools → Forms. This is a preview; submissions can only be sent on the public website."
 msgstr "Felder und Benachrichtigungsausgaben unter JS Tools → Formulare bearbeiten. Dies ist eine Vorschau; Übermittlungen sind nur auf der öffentlichen Website möglich."
 
+#: assets/galleries/editor.js:8
+msgid "Photo galleries"
+msgstr "Fotogalerien"
+
+#: assets/galleries/editor.js:16
+msgid "Gallery settings"
+msgstr "Galerie-Einstellungen"
+
+#: assets/galleries/editor.js:17
+msgid "Lists published galleries. Visitors unlock a gallery with its password on the published page; the editor preview never shows photos."
+msgstr "Listet veröffentlichte Galerien auf. Besucher entsperren eine Galerie auf der veröffentlichten Seite mit ihrem Passwort; die Vorschau im Editor zeigt nie Fotos."
+
 #: assets/team-block.js:5
 msgid "Team"
 msgstr "Team"
@@ -1114,3 +1382,13 @@ msgstr "JS-Tools-Formular"
 msgctxt "block description"
 msgid "Display a versioned form with configured notification outputs."
 msgstr "Ein versioniertes Formular mit festgelegten Benachrichtigungsausgaben anzeigen."
+
+#: assets/galleries/block.json
+msgctxt "block title"
+msgid "Photo galleries"
+msgstr "Fotogalerien"
+
+#: assets/galleries/block.json
+msgctxt "block description"
+msgid "Password-protected photo galleries from JS Tools. Photos appear only on the published page after unlocking."
+msgstr "Passwortgeschützte Fotogalerien aus JS Tools. Fotos erscheinen erst nach dem Entsperren auf der veröffentlichten Seite."

@@ -8,7 +8,7 @@ namespace JSTools\Team;
 final class RolePolicy {
 	public const ROLES = ['js_tools_hauptleiter', 'js_tools_gruppenleiter', 'js_tools_leiter', 'js_tools_minileiter', 'js_tools_schnupperleiter'];
 	private const SITE_CAPS = ['create_users', 'edit_users', 'promote_users', 'manage_options'];
-	private const APP_CAPS = ['js_tools_access_workspace', 'js_tools_edit_team', 'js_tools_approve_team', 'js_tools_manage_workspace', 'js_tools_manage_team', 'js_tools_manage_settings', 'js_tools_upload_team_pictures', 'js_tools_manage_planning'];
+	private const APP_CAPS = ['js_tools_access_workspace', 'js_tools_edit_team', 'js_tools_approve_team', 'js_tools_manage_workspace', 'js_tools_manage_team', 'js_tools_manage_settings', 'js_tools_upload_team_pictures', 'js_tools_manage_planning', 'js_tools_manage_galleries'];
 
 	/** @return array<string,string> */
 	public static function labels(): array {
@@ -47,7 +47,7 @@ final class RolePolicy {
 		$role = self::teamRole($user);
 		return match ($capability) {
 			'js_tools_access_workspace' => $admin || $role !== null,
-			'js_tools_edit_team', 'js_tools_manage_planning' => $admin || in_array($role, ['js_tools_hauptleiter', 'js_tools_gruppenleiter'], true),
+			'js_tools_edit_team', 'js_tools_manage_planning', 'js_tools_manage_galleries' => $admin || in_array($role, ['js_tools_hauptleiter', 'js_tools_gruppenleiter'], true),
 			'js_tools_approve_team', 'js_tools_manage_team', 'js_tools_manage_workspace', 'js_tools_upload_team_pictures' => $admin || $role === 'js_tools_hauptleiter',
 			'js_tools_manage_settings' => $admin,
 			default => false,

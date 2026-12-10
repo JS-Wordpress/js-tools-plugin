@@ -16,6 +16,7 @@ parameters:
 		- src/Forms
 		- src/Notifications
 		- src/Planning
+		- src/Gallery
 		- js-tools.php
 	scanFiles:
 		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php

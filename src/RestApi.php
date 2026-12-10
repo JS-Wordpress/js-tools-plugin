@@ -82,6 +82,7 @@ final class RestApi {
 				'manageUsers' => RolePolicy::isAdministrator($user) && user_can($user, 'create_users'),
 				'manageTeam' => $approve, 'manageSettings' => RolePolicy::isAdministrator($user),
 				'managePlanning' => RolePolicy::allows($user, 'js_tools_manage_planning'),
+				'manageGalleries' => RolePolicy::allows($user, 'js_tools_manage_galleries'),
 			],
 			'roles' => $roles,
 			'site' => ['name' => get_bloginfo('name'), 'homeUrl' => home_url('/'), 'adminUrl' => admin_url(), 'colors' => CardColors::choices()],

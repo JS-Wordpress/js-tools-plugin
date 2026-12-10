@@ -8,7 +8,7 @@ export interface Bootstrap {
 
 export interface Session {
 	user: { id: number; displayName: string; teamMember: boolean; teamRole: TeamRole | null };
-	capabilities: { editTeam: boolean; approveTeam: boolean; uploadPictures: boolean; manageWorkspace: boolean; manageUsers: boolean; manageSettings: boolean; manageTeam?: boolean; managePlanning?: boolean };
+	capabilities: { editTeam: boolean; approveTeam: boolean; uploadPictures: boolean; manageWorkspace: boolean; manageUsers: boolean; manageSettings: boolean; manageTeam?: boolean; managePlanning?: boolean; manageGalleries?: boolean };
 	site: { name: string; homeUrl: string; adminUrl: string; colors: PaletteColor[] };
 	workspace: { url: string };
 	logoutUrl?: string;
