@@ -1,12 +1,12 @@
 /* Module layout only; shared controls keep the workspace's existing jt styles. */
 .js-tools-app .jt-inbox-list { padding: 0; overflow: hidden; }
-.js-tools-app .jt-inbox-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 22px 26px; }
-.js-tools-app .jt-inbox-toolbar > .jt-field { margin: 0; min-width: 180px; }
+.js-tools-app .jt-inbox-toolbar { padding: 12px 18px; }
 .js-tools-app .jt-inbox-padding { padding: 0 26px; }
 .js-tools-app .jt-inbox-rows { list-style: none; }
-.js-tools-app .jt-inbox-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 26px; border-top: 1px solid var(--jt-border); color: var(--jt-ink); }
+.js-tools-app .jt-inbox-row { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 20px 26px; border-top: 1px solid var(--jt-border); color: var(--jt-ink); }
 .js-tools-app .jt-inbox-row:hover { background: var(--jt-page); color: var(--jt-ink); }
-.js-tools-app .jt-inbox-row--unread { border-left: 3px solid var(--jt-brand); padding-left: 23px; background: var(--jt-cloud); }
+.js-tools-app .jt-inbox-row--unread strong { font-weight: 700; }
+.js-tools-app .jt-inbox-row:not(.jt-inbox-row--unread) strong { font-weight: 550; }
 .js-tools-app .jt-inbox-summary { min-width: 0; }
 .js-tools-app .jt-inbox-summary > strong { display: block; overflow-wrap: anywhere; }
 .js-tools-app .jt-inbox-preview { display: block; max-width: 65ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--jt-muted); font-size: 14px; margin-top: 4px; }
@@ -36,12 +36,10 @@
 .js-tools-app .jt-contact-validation { margin-top: 18px; color: var(--jt-danger); }
 .js-tools-app .jt-contact-actions { padding-bottom: 4px; }
 @media (max-width: 600px) {
-	.js-tools-app .jt-inbox-row { align-items: flex-start; flex-direction: column; gap: 10px; padding: 16px 18px; }
-	.js-tools-app .jt-inbox-row--unread { padding-left: 15px; }
+	.js-tools-app .jt-inbox-row { grid-template-columns: 7px minmax(0, 1fr); gap: 10px 12px; padding: 18px; }
 	.js-tools-app .jt-inbox-summary { width: 100%; }
-	.js-tools-app .jt-inbox-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; width: 100%; text-align: left; }
-	.js-tools-app .jt-inbox-toolbar { padding: 18px; }
-	.js-tools-app .jt-inbox-toolbar > .jt-field { width: 100%; }
+	.js-tools-app .jt-inbox-meta { grid-column: 2; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; width: 100%; text-align: left; }
+	.js-tools-app .jt-inbox-toolbar { padding: 10px; }
 	.js-tools-app .jt-contact-person { align-items: flex-start; flex-wrap: wrap; }
 	.js-tools-app .jt-contact-selected { padding: 14px; }
 }

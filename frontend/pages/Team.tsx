@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, ClipboardCheck, ExternalLink, Info, Pencil, UsersRound } from 'lucide-react';
 import { Link } from 'react-router';
 import { Api, ApiError, errorMessage, usersAdminUrl } from '../api';
 import { Avatar, Loading, Notice, PageHeading, Retry, StatusBadge, TeamRoleBadge } from '../components';
@@ -79,23 +79,21 @@ export default function Team({ api, session }: { api: Api; session: Session }) {
 		if (data && !team.loading && data.page > pageCount) setPage(pageCount);
 	}, [data, pageCount, team.loading]);
 	return <>
-		<PageHeading title={t('app.team')} description={t('team.description')} action={session.capabilities.manageUsers && users
-			? <a className="jt-button jt-button--secondary" href={users}>{t('common.manageUsers')} <ExternalLink size={16} aria-hidden="true" /></a> : undefined} />
+		<PageHeading title={t('app.team')} action={session.capabilities.manageUsers && users ? <a className="jt-button jt-button--secondary" href={users}>{t('common.manageUsers')} <ExternalLink size={16} aria-hidden="true" /></a> : undefined} />
 		{feedback && <Notice>{feedback}</Notice>}
 		{(error || team.error) && <Notice error><p>{error || team.error}</p>
 			{needsVerification && <p>{t('team.verify')}</p>}
 			<Retry onClick={() => void refresh()} disabled={team.loading || approving !== null} />
 		</Notice>}
 		<section className="jt-panel jt-team-panel" aria-labelledby="team-list-title" aria-busy={team.loading}>
-			<div className="jt-team-header"><h2 id="team-list-title">{t('team.title')}</h2>{data && !team.loading && <span className="jt-muted">{t(data.total === 1 ? 'team.profileOne' : 'team.profileMany', { count: number(data.total) })}</span>}</div>
+			<div className="jt-team-header"><h2 id="team-list-title" className="jt-person"><UsersRound size={20} aria-hidden="true" />{t('team.title')}</h2>{data && !team.loading && <span className="jt-badge jt-badge--role">{t(data.total === 1 ? 'team.profileOne' : 'team.profileMany', { count: number(data.total) })}</span>}</div>
 			{team.loading ? <Loading /> : data && data.members.length === 0 ? <div className="jt-empty"><h3>{t('team.emptyTitle')}</h3><p>{t('team.emptyDescription')}</p></div> : data && <table className="jt-team-table" role="table">
-				<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{t('team.person')}</th><th scope="col" role="columnheader">{t('team.status')}</th>{(session.capabilities.editTeam || session.capabilities.approveTeam) && <th scope="col" role="columnheader"><span className="jt-sr-only">{t('team.action')}</span></th>}</tr></thead>
+				<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{t('team.person')}</th>{(session.capabilities.editTeam || session.capabilities.approveTeam) && <th scope="col" role="columnheader"><span className="jt-sr-only">{t('team.action')}</span></th>}</tr></thead>
 				<tbody role="rowgroup">{data.members.map((member) => <tr key={member.userId} role="row">
-					<td role="cell"><div className="jt-person"><Avatar name={member.displayName} src={member.pictureUrl} /><div><strong>{member.displayName}</strong><TeamRoleBadge role={member.teamRole} /></div></div></td>
-					<td role="cell"><StatusBadge status={member.status} /></td>
-					{(session.capabilities.editTeam || session.capabilities.approveTeam) && <td role="cell" className="jt-row-action">{session.capabilities.editTeam && member.userId !== session.user.id && <Link className="jt-button jt-button--secondary" to={`/team/${member.userId}`} aria-label={t('team.editLabel', { name: member.displayName })}>{t('team.edit')}</Link>}{session.capabilities.approveTeam && member.userId !== session.user.id && member.status === 'pending' && <button type="button" className="jt-button jt-button--secondary" disabled={approving !== null || needsVerification} onClick={() => startReview(member)} aria-label={t('team.reviewLabel', { name: member.displayName })}>
-						{t('team.review')}
-					</button>}</td>}
+					<td role="cell"><div className="jt-person"><Avatar name={member.displayName} src={member.pictureUrl} /><div><strong>{member.displayName}</strong><TeamRoleBadge role={member.teamRole} /> <StatusBadge status={member.status} /></div></div></td>
+					{(session.capabilities.editTeam || session.capabilities.approveTeam) && <td role="cell" className="jt-row-action"><div className="jt-action-row">{session.capabilities.editTeam && member.userId !== session.user.id && <Link className="jt-icon-button" to={`/team/${member.userId}`} aria-label={t('team.editLabel', { name: member.displayName })} title={t('team.editLabel', { name: member.displayName })}><Pencil size={18} aria-hidden="true" /></Link>}{session.capabilities.approveTeam && member.userId !== session.user.id && member.status === 'pending' && <button type="button" className="jt-icon-button" disabled={approving !== null || needsVerification} onClick={() => startReview(member)} aria-label={t('team.reviewLabel', { name: member.displayName })} title={t('team.reviewLabel', { name: member.displayName })}>
+						<ClipboardCheck size={18} aria-hidden="true" /><span className="jt-sr-only">{t('team.review')}</span>
+					</button>}</div></td>}
 				</tr>)}</tbody>
 			</table>}
 			{data && <nav className="jt-pagination" aria-label={t('team.pagination')}>
@@ -120,9 +118,9 @@ export default function Team({ api, session }: { api: Api; session: Session }) {
 			</dl>
 			<div className="jt-form-actions">
 				<button type="button" className="jt-button jt-button--secondary" autoFocus disabled={approving !== null} onClick={() => setReview(null)}>{t('common.cancel')}</button>
-				<button type="button" className="jt-button" disabled={approving !== null || needsVerification || Boolean(review.pictureUrl && (portraitReady !== portraitKey || portraitError === portraitKey))} onClick={() => void approve(review)}>{approving !== null ? t('team.approving') : t('team.approve')}</button>
+				<button type="button" className="jt-button" disabled={approving !== null || needsVerification || Boolean(review.pictureUrl && (portraitReady !== portraitKey || portraitError === portraitKey))} onClick={() => void approve(review)}><Check size={17} aria-hidden="true" />{approving !== null ? t('team.approving') : t('team.approve')}</button>
 			</div>
 		</Dialog>}
-		{(session.capabilities.editTeam || session.capabilities.approveTeam) && <p className="jt-footnote">{t('team.note')}</p>}
+		{(session.capabilities.editTeam || session.capabilities.approveTeam) && <details className="jt-disclosure"><summary><Info size={15} aria-hidden="true" /> {t('team.reviewTitle')}</summary><p>{t('team.note')}</p></details>}
 	</>;
 }

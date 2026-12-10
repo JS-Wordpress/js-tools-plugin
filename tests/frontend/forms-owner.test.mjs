@@ -9,7 +9,7 @@ import {stripTypeScriptTypes} from 'node:module';
 function handler(file, name, context) {
 	const source = readFileSync(new URL(`../../frontend/pages/${file}`, import.meta.url), 'utf8');
 	const start = source.indexOf(`	async function ${name}(`);
-	const boundary = name === 'enable' ? '	async function disable(' : name === 'disable' ? '	return <section' : '	return <>';
+	const boundary = name === 'enable' ? '	async function disable(' : '	return <>';
 	const end = source.indexOf(boundary, start);
 	assert.ok(start >= 0 && end > start, `production handler ${name} exists`);
 	const code = stripTypeScriptTypes(source.slice(start, end));

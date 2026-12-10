@@ -4,29 +4,70 @@
 .js-tools-app .jt-forms-stack,
 .js-tools-app .jt-forms-directory,
 .js-tools-app .jt-forms-recipients { list-style: none; margin: 0; padding: 0; }
-.js-tools-app .jt-forms-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 20px 26px; border-bottom: 1px solid var(--jt-border); }
-.js-tools-app .jt-forms-row > div { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.js-tools-app .jt-forms-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 44px; gap: 14px; align-items: center; padding: 14px 22px; border-bottom: 1px solid var(--jt-border); }
+.js-tools-app .jt-forms-row:last-child { border-bottom: 0; }
+.js-tools-app .jt-forms-row:hover { background: var(--jt-page); }
+.js-tools-app .jt-forms-row-content { min-width: 0; overflow-wrap: anywhere; }
+.js-tools-app .jt-forms-row-content > p { margin-top: 4px; }
+.js-tools-app .jt-forms-row-icon { display: grid; place-items: center; width: 36px; height: 40px; border-radius: 8px; color: var(--jt-brand); background: var(--jt-cloud); }
 .js-tools-app .jt-forms-row .jt-text-link { margin: 0; }
-.js-tools-app .jt-forms-editor { display: grid; gap: 24px; }
-.js-tools-app .jt-forms-editor > .jt-fieldset { display: grid; gap: 22px; }
-.js-tools-app .jt-forms-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 22px; }
-.js-tools-app .jt-forms-section { min-width: 0; }
-.js-tools-app .jt-forms-section > h2,
-.js-tools-app .jt-forms-section > p,
-.js-tools-app .jt-forms-item > p { margin-bottom: 18px; }
-.js-tools-app .jt-forms-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; overflow-wrap: anywhere; }
-.js-tools-app .jt-forms-stack { display: grid; gap: 18px; margin-bottom: 20px; }
-.js-tools-app .jt-forms-item { min-width: 0; border: 1px solid var(--jt-border); border-radius: var(--jt-radius); padding: 18px; }
+.js-tools-app .jt-forms-list > .jt-loading { padding-inline: 22px; }
+.js-tools-app .jt-forms-editor { display: grid; gap: 20px; }
+.js-tools-app .jt-forms-editor > .jt-fieldset { display: grid; gap: 20px; }
+.js-tools-app .jt-forms-columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 20px; }
+.js-tools-app .jt-forms-section { min-width: 0; padding: 22px; }
+.js-tools-app .jt-forms-section > p { margin-bottom: 16px; }
+.js-tools-app .jt-forms-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; overflow-wrap: anywhere; }
+.js-tools-app .jt-forms-heading h2 { display: flex; align-items: center; gap: 9px; }
+.js-tools-app .jt-forms-heading h2 > svg { flex-shrink: 0; color: var(--jt-brand); }
+.js-tools-app .jt-forms-count { display: inline-flex; align-items: center; flex-shrink: 0; padding: 3px 8px; border-radius: 6px; background: var(--jt-page); color: var(--jt-muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.js-tools-app .jt-forms-stack { display: grid; gap: 12px; margin-bottom: 16px; }
+.js-tools-app .jt-forms-item { min-width: 0; border: 1px solid var(--jt-border); border-radius: 10px; padding: 16px; background: var(--jt-surface); }
+.js-tools-app .jt-forms-item-heading { margin: -16px -16px 16px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--jt-border); background: var(--jt-page); border-radius: 10px 10px 0 0; }
+.js-tools-app .jt-forms-item-heading > div:first-child { min-width: 0; }
+.js-tools-app .jt-forms-item-heading h3 { font-size: 14px; }
+.js-tools-app .jt-forms-item-heading code { font-size: 11px; }
+.js-tools-app .jt-forms-item-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.js-tools-app .jt-forms-item-actions .jt-icon-button { background: transparent; border-color: transparent; }
+.js-tools-app .jt-forms-item-actions .jt-icon-button:hover:not(:disabled) { background: var(--jt-surface); border-color: var(--jt-border); }
+.js-tools-app .jt-forms-remove { color: var(--jt-danger); }
+.js-tools-app .jt-forms-field-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; }
+.js-tools-app .jt-forms-item .jt-field { margin-bottom: 12px; }
+.js-tools-app .jt-forms-item .jt-field label { font-size: 12px; margin-bottom: 6px; }
+.js-tools-app .jt-forms-add { width: 100%; border-style: dashed; }
+.js-tools-app .jt-forms-settings { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: center; }
+.js-tools-app .jt-forms-settings > .jt-forms-heading,
+.js-tools-app .jt-forms-settings > p,
+.js-tools-app .jt-forms-settings > details { grid-column: 1 / -1; }
+.js-tools-app .jt-forms-settings > .jt-field { margin-bottom: 0; }
+.js-tools-app .jt-forms-help { margin-top: 16px; font-size: 13px; color: var(--jt-muted); }
+.js-tools-app .jt-forms-help summary { width: fit-content; min-height: 44px; padding-block: 10px; cursor: pointer; font-weight: 600; }
+.js-tools-app .jt-forms-help summary svg { display: inline-block; vertical-align: middle; margin: 0 6px 2px; }
+.js-tools-app .jt-forms-help summary:focus-visible { outline: 3px solid var(--jt-brand); outline-offset: 3px; border-radius: 4px; }
+.js-tools-app .jt-forms-help p { max-width: 80ch; margin: 8px 0 12px; }
 .js-tools-app .jt-forms-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
 .js-tools-app .jt-forms-choice input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--jt-brand); }
 .js-tools-app .jt-forms-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.js-tools-app .jt-forms-channels { margin: 18px 0; }
-.js-tools-app .jt-forms-channels legend { font-size: 14px; font-weight: 600; }
-.js-tools-app .jt-forms-recipients { margin: 10px 0 20px; }
-.js-tools-app .jt-forms-recipients li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--jt-border); }
+.js-tools-app .jt-forms-channels { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 20px; }
+.js-tools-app .jt-forms-channels legend { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.js-tools-app .jt-forms-channels .jt-forms-choice { gap: 8px; padding: 4px 10px; border: 1px solid var(--jt-input-border); border-radius: 8px; }
+.js-tools-app .jt-forms-channels .jt-forms-choice:has(:checked) { border-color: var(--jt-brand); background: var(--jt-cloud); }
+.js-tools-app .jt-forms-recipient-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 8px; }
+.js-tools-app .jt-forms-recipient-heading .jt-forms-count { margin-left: auto; }
+.js-tools-app .jt-forms-recipients { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.js-tools-app .jt-forms-recipients li { display: flex; align-items: center; gap: 4px; max-width: 100%; padding-left: 10px; background: var(--jt-cloud); border-radius: 8px; font-size: 12px; }
+.js-tools-app .jt-forms-recipients .jt-icon-button { background: transparent; border-color: transparent; flex-shrink: 0; }
 .js-tools-app .jt-forms-recipients li > span { min-width: 0; overflow-wrap: anywhere; }
-.js-tools-app .jt-forms-search { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin: 20px 0; }
-.js-tools-app .jt-forms-search > .jt-field { flex: 1 1 180px; margin-bottom: 0; }
+.js-tools-app .jt-forms-search { display: flex; gap: 8px; align-items: end; margin: 18px 0 12px; }
+.js-tools-app .jt-forms-search > .jt-field { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.js-tools-app .jt-forms-search > .jt-icon-button { flex-shrink: 0; min-height: 46px; }
+.js-tools-app .jt-forms-directory { max-height: 300px; overflow-y: auto; border: 1px solid var(--jt-border); border-radius: 8px; }
+.js-tools-app .jt-forms-directory li + li { border-top: 1px solid var(--jt-border); }
+.js-tools-app .jt-forms-directory .jt-forms-choice { padding: 8px 12px; }
+.js-tools-app .jt-forms-directory .jt-forms-choice:has(:checked) { background: var(--jt-cloud); }
+.js-tools-app .jt-forms-recipient-pagination > span { margin-right: auto; }
+.js-tools-app .jt-forms-savebar { padding: 18px 22px; border: 1px solid var(--jt-border); border-radius: var(--jt-radius); background: var(--jt-surface); }
+.js-tools-app .jt-forms-savebar > p { flex-basis: 100%; color: var(--jt-danger); }
 .js-tools-app .jt-forms-recovery { margin-bottom: 24px; }
 .js-tools-app .jt-forms-recovery > p,
 .js-tools-app .jt-forms-recovery > details { margin: 12px 0; }
@@ -38,9 +79,20 @@
 	.js-tools-app .jt-forms-columns { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 500px) {
-	.js-tools-app .jt-forms-row { padding: 18px; }
-	.js-tools-app .jt-forms-item { padding: 12px; }
+	.js-tools-app .jt-forms-row { grid-template-columns: minmax(0, 1fr) auto 44px; gap: 8px; padding: 12px 14px; }
+	.js-tools-app .jt-forms-row-icon { display: none; }
+	.js-tools-app .jt-forms-row .jt-badge { max-width: 100%; white-space: normal; }
+	.js-tools-app .jt-forms-section { padding: 16px; }
+	.js-tools-app .jt-forms-settings,
+	.js-tools-app .jt-forms-field-grid { grid-template-columns: minmax(0, 1fr); }
+	.js-tools-app .jt-forms-settings > .jt-forms-choice { margin-top: 10px; }
+	.js-tools-app .jt-forms-item { padding: 14px; }
+	.js-tools-app .jt-forms-item-heading { margin: -14px -14px 14px; padding: 8px 10px 8px 14px; gap: 6px; }
+	.js-tools-app .jt-forms-item-actions { gap: 0; }
+	.js-tools-app .jt-forms-item-heading > div:first-child { flex: 1 1 70px; }
+	.js-tools-app .jt-forms-page-heading { align-items: flex-start; }
 	.js-tools-app .jt-forms-inline { align-items: stretch; }
 	.js-tools-app .jt-forms-inline > .jt-button { flex: 1 1 auto; }
-	.js-tools-app .jt-forms-inline > span { width: 100%; }
+	.js-tools-app .jt-forms-recipient-pagination { align-items: center; }
+	.js-tools-app .jt-forms-savebar { padding: 16px; }
 }

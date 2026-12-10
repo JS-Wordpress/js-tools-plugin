@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { BellOff, BellRing, RefreshCw, Smartphone } from 'lucide-react';
 import { Api, ApiError, errorMessage } from '../api';
-import { Loading, Notice, Retry } from '../components';
+import { Loading, Notice, PageHeading } from '../components';
 import type { PushMetadata, PushSubscriptionMetadata } from '../form-types';
 import { useI18n } from '../i18n';
 import type { Translate } from '../i18n';
@@ -164,16 +165,16 @@ export function PushSettings({ api, basePath }: { api: Api; basePath: string }) 
 			if (!lifetime.current?.signal.aborted) setWorking(false);
 		}
 	}
-	return <section className="jt-panel jt-push-settings" aria-labelledby="push-heading" aria-busy={loading || working}>
-		<h2 id="push-heading">{t('push.title')}</h2><p>{t('push.help')}</p>
+	return <><PageHeading title={t('app.notificationSettings')} /><section className="jt-panel jt-push-settings" aria-labelledby="push-heading" aria-busy={loading || working}>
+		<div className="jt-card-heading"><span className="jt-feature-icon"><Smartphone size={22} aria-hidden="true" /></span><h2 id="push-heading">{t('push.title')}</h2></div>
 		{!supported ? <p className="jt-muted">{t('push.unsupported')}</p> : <>
 			{loading && <Loading />}
 			{error && <Notice error><p>{error}</p>{uncertain && <p>{t('push.uncertain')}</p>}</Notice>}
 			{feedback && <Notice>{feedback}</Notice>}
 			{loaded && !loading && !error && <p className="jt-small" role="status">{t(owner && permission === 'granted' ? 'push.active' : owner ? 'push.blocked' : local ? 'push.unregistered' : 'push.inactive')}</p>}
 			{permission === 'denied' && <p className="jt-small jt-muted">{t('push.permissionDenied')}</p>}
-			<div className="jt-forms-inline"><button className="jt-button" type="button" disabled={working || loading || uncertain || !loaded || !!owner || permission === 'denied'} onClick={() => void enable()}>{t('push.enable')}</button><button className="jt-button jt-button--secondary" type="button" disabled={working || loading || uncertain || !local || !owner} onClick={() => void disable()}>{t('push.disable')}</button><Retry disabled={working || loading} onClick={() => void refresh()} /></div>
-			{metadata && <p className="jt-small jt-muted">{t('push.deliveryHelp')}</p>}
+			<div className="jt-action-row"><button className="jt-button" type="button" disabled={working || loading || uncertain || !loaded || !!owner || permission === 'denied'} onClick={() => void enable()}><BellRing size={18} aria-hidden="true" />{t('push.enable')}</button><button className="jt-button jt-button--secondary" type="button" disabled={working || loading || uncertain || !local || !owner} onClick={() => void disable()}><BellOff size={18} aria-hidden="true" />{t('push.disable')}</button><button type="button" className="jt-icon-button" disabled={working || loading} onClick={() => void refresh()} aria-label={t('common.retry')} title={t('common.retry')}><RefreshCw size={18} aria-hidden="true" /></button></div>
 		</>}
-	</section>;
+		<details className="jt-disclosure"><summary>{t('common.help')}</summary><p>{t('push.help')}</p>{metadata && <p>{t('push.deliveryHelp')}</p>}</details>
+	</section></>;
 }

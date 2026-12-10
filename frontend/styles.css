@@ -1,6 +1,6 @@
 /* Intentionally scoped: this stylesheet must not reset WordPress admin or the theme. */
 .js-tools-app {
-	--jt-page: #f5f7fc;
+	--jt-page: #f6f8fb;
 	--jt-surface: #fff;
 	--jt-ink: #1c2331;
 	--jt-muted: #5f697a;
@@ -41,43 +41,40 @@
 .js-tools-app button:disabled { cursor: not-allowed; opacity: .6; }
 .js-tools-app :where(a, button, input, textarea, select):focus-visible { outline: 3px solid var(--jt-brand); outline-offset: 3px; box-shadow: none; }
 .js-tools-app :where(svg) { flex-shrink: 0; vertical-align: middle; }
-.js-tools-app .jt-shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100svh; }
+.js-tools-app .jt-shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100svh; }
 .js-tools-app .jt-shell--admin { min-height: calc(100svh - 100px); }
-.js-tools-app .jt-sidebar { display: flex; flex-direction: column; position: sticky; top: 0; align-self: start; min-height: 100svh; padding: 30px 18px 20px; border-right: 1px solid var(--jt-border); background: var(--jt-surface); }
+.js-tools-app .jt-sidebar { display: flex; flex-direction: column; position: sticky; top: 0; align-self: start; height: 100svh; overflow-y: auto; padding: 24px 14px 16px; border-right: 1px solid var(--jt-border); background: var(--jt-surface); }
 .js-tools-app .jt-shell--admin .jt-sidebar { top: 32px; min-height: calc(100svh - 100px); }
-.js-tools-app .jt-brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 34px; }
+.js-tools-app .jt-brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 34px; color: var(--jt-ink); min-width: 0; }
 .js-tools-app .jt-brand-mark { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; background: var(--jt-brand); color: #fff; border-radius: 10px; font-weight: 750; font-size: 16px; letter-spacing: -.04em; }
 .js-tools-app .jt-brand strong { display: block; font-size: 18px; letter-spacing: -.03em; line-height: 1.25; }
-.js-tools-app .jt-brand div > span { display: block; font-size: 12px; color: var(--jt-muted); margin-top: 2px; }
+.js-tools-app .jt-brand > div { min-width: 0; }
+.js-tools-app .jt-brand div > span { display: block; font-size: 12px; color: var(--jt-muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .js-tools-app .jt-navigation { display: flex; flex-direction: column; gap: 6px; }
 .js-tools-app .jt-nav-link { display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 10px 13px; border-radius: 8px; color: var(--jt-muted); font-size: 14px; font-weight: 550; overflow-wrap: anywhere; }
 .js-tools-app .jt-nav-link:hover { background: var(--jt-page); color: var(--jt-ink); }
 .js-tools-app .jt-nav-link.is-active { color: var(--jt-brand); background: var(--jt-cloud); font-weight: 650; }
-.js-tools-app .jt-sidebar-footer { margin-top: auto; padding-top: 80px; }
-.js-tools-app .jt-account { display: flex; align-items: center; gap: 10px; padding: 18px 8px; margin-top: 14px; border-top: 1px solid var(--jt-border); min-width: 0; }
-.js-tools-app .jt-account > div { min-width: 0; }
-.js-tools-app .jt-account strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
-.js-tools-app .jt-account div > span { display: block; font-size: 12px; color: var(--jt-muted); overflow-wrap: anywhere; }
-.js-tools-app .jt-account .jt-avatar { width: 34px; height: 34px; font-size: 12px; }
+.js-tools-app .jt-sidebar-footer { margin-top: auto; padding-top: 40px; }
 .js-tools-app .jt-workspace { min-width: 0; display: flex; flex-direction: column; }
-.js-tools-app .jt-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 16px clamp(24px, 4vw, 56px); border-bottom: 1px solid var(--jt-border); color: var(--jt-muted); font-size: 13px; overflow-wrap: anywhere; }
-.js-tools-app .jt-topbar > span:first-child { color: var(--jt-ink); font-weight: 550; }
-.js-tools-app .jt-mobile-logout { display: none; }
-.js-tools-app .jt-context-label { text-align: right; }
-.js-tools-app .jt-main { flex: 1; width: 100%; max-width: 1264px; margin: 0 auto; padding: 40px clamp(24px, 4vw, 56px) 64px; outline: none; min-width: 0; }
+.js-tools-app .jt-topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 10px clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--jt-border); background: var(--jt-surface); color: var(--jt-muted); font-size: 13px; }
+.js-tools-app .jt-shell--admin .jt-topbar { top: 32px; }
+.js-tools-app .jt-topbar-location { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.js-tools-app .jt-topbar-location > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.js-tools-app .jt-topbar-location strong { color: var(--jt-ink); font-weight: 600; flex-shrink: 0; }
+.js-tools-app .jt-topbar-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.js-tools-app .jt-main { flex: 1; width: 100%; max-width: 1220px; margin: 0 auto; padding: 34px clamp(24px, 3vw, 40px) 56px; outline: none; min-width: 0; }
 .js-tools-app .jt-main > .jt-notice { margin-bottom: 24px; }
-.js-tools-app .jt-workspace-footer { display: flex; justify-content: space-between; gap: 16px; margin: auto clamp(24px, 4vw, 56px) 0; padding: 20px 0; border-top: 1px solid var(--jt-border); color: var(--jt-muted); font-size: 12px; }
+
 .js-tools-app .jt-page-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; margin-bottom: 30px; }
 .js-tools-app .jt-page-heading > div { min-width: 0; flex: 1 1 260px; }
 .js-tools-app .jt-page-heading h1 { overflow-wrap: anywhere; }
 .js-tools-app .jt-page-heading p { color: var(--jt-muted); margin-top: 9px; }
 .js-tools-app .jt-panel { background: var(--jt-surface); border: 1px solid var(--jt-border); border-radius: var(--jt-radius); padding: 28px; min-width: 0; }
 .js-tools-app .jt-panel > p { color: var(--jt-muted); margin-top: 12px; }
-.js-tools-app .jt-profile-overview { border-top: 3px solid var(--jt-brand); padding: 30px; }
+.js-tools-app .jt-profile-overview { align-self: start; }
 .js-tools-app .jt-eyebrow { display: block; font-size: 12px; font-weight: 650; color: var(--jt-muted); margin-bottom: 7px; }
 .js-tools-app .jt-section-heading { margin-bottom: 20px; }
-.js-tools-app .jt-profile-overview h2 { font-size: 23px; }
-.js-tools-app .jt-profile-overview .jt-button { margin-top: 24px; }
+
 .js-tools-app .jt-reading-width { max-width: 65ch; }
 .js-tools-app .jt-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
 .js-tools-app .jt-panel-icon { color: var(--jt-brand); margin-bottom: 18px; }
@@ -114,7 +111,7 @@
 .js-tools-app .jt-team-panel > .jt-loading { padding: 28px; }
 .js-tools-app .jt-team-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 14px; margin: 0; border: 0; }
 .js-tools-app .jt-team-table th { background: #f9fafe; color: var(--jt-muted); text-align: left; font-size: 12px; font-weight: 600; padding: 12px 26px; border-top: 1px solid var(--jt-border); border-bottom: 1px solid var(--jt-border); }
-.js-tools-app .jt-team-table th:first-child { width: 45%; }
+.js-tools-app .jt-team-table th:first-child { width: 72%; }
 .js-tools-app .jt-team-table td { padding: 21px 26px; border: 0; border-bottom: 1px solid var(--jt-border); vertical-align: middle; overflow-wrap: anywhere; }
 .js-tools-app .jt-team-table tbody tr:last-child td { border-bottom: 0; }
 .js-tools-app .jt-person { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -122,6 +119,7 @@
 .js-tools-app .jt-person strong { display: block; font-weight: 600; }
 .js-tools-app .jt-person .jt-muted { display: block; margin-top: 3px; font-size: 13px; }
 .js-tools-app .jt-team-table .jt-row-action { text-align: right; }
+.js-tools-app .jt-row-action .jt-action-row { justify-content: flex-end; margin-top: 0; }
 .js-tools-app .jt-row-action .jt-button { font-size: 13px; padding-inline: 12px; }
 .js-tools-app .jt-pagination { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 26px; border-top: 1px solid var(--jt-border); font-size: 13px; }
 .js-tools-app .jt-pagination > div { display: flex; gap: 8px; }
@@ -135,6 +133,7 @@
 .js-tools-app .jt-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .js-tools-app .jt-avatar img[hidden] { display: none; }
 .js-tools-app .jt-picture-controls { margin-top: 24px; text-align: left; }
+.js-tools-app .jt-profile-form-panel .jt-picture-controls { border-top: 1px solid var(--jt-border); padding-top: 24px; margin-bottom: 24px; }
 .js-tools-app .jt-picture-controls h3 { margin-bottom: 16px; }
 .js-tools-app .jt-style-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0 0 20px; padding: 0; border: 0; }
 .js-tools-app .jt-style-options legend { margin-bottom: 8px; font-size: 14px; font-weight: 600; }
@@ -185,8 +184,64 @@
 .js-tools-app .jt-skip-link:focus { transform: translateY(0); }
 .js-tools-app .jt-startup-error { max-width: 680px; padding: 32px; }
 .js-tools-app .jt-startup-error p { margin: 16px 0; }
+.js-tools-app .jt-notification-button { position: relative; border-color: transparent; background: transparent; }
+.js-tools-app .jt-notification-button.is-active { color: var(--jt-brand); background: var(--jt-cloud); }
+.js-tools-app .jt-notification-count { position: absolute; right: -3px; top: -2px; display: grid; place-items: center; min-width: 18px; min-height: 18px; padding: 0 4px; border: 2px solid var(--jt-surface); border-radius: 20px; color: white; background: var(--jt-brand); font-size: 10px; font-weight: 700; }
+.js-tools-app .jt-account-menu { position: relative; }
+.js-tools-app .jt-account-menu summary { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 3px; border-radius: 8px; cursor: pointer; list-style: none; }
+.js-tools-app .jt-account-menu summary::-webkit-details-marker { display: none; }
+.js-tools-app summary:focus-visible { outline: 3px solid var(--jt-brand); outline-offset: 3px; }
+.js-tools-app .jt-account-menu .jt-avatar { width: 34px; height: 34px; font-size: 12px; }
+.js-tools-app .jt-account-popover { position: absolute; top: calc(100% + 12px); right: 0; width: min(280px, calc(100vw - 36px)); max-height: calc(100svh - 160px - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; padding: 8px; border: 1px solid var(--jt-border); border-radius: 12px; background: var(--jt-surface); box-shadow: 0 14px 40px rgb(28 35 49 / 12%); }
+.js-tools-app .jt-account-identity { display: grid; gap: 3px; padding: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--jt-border); overflow-wrap: anywhere; }
+.js-tools-app .jt-account-identity strong { color: var(--jt-ink); }
+.js-tools-app .jt-account-identity span { font-size: 12px; }
+.js-tools-app .jt-shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 14px; }
+.js-tools-app .jt-shortcut { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 22px; border: 1px solid var(--jt-border); border-radius: var(--jt-radius); background: var(--jt-surface); color: var(--jt-ink); transition: border-color 120ms, background 120ms; }
+.js-tools-app .jt-shortcut:hover { border-color: var(--jt-brand); background: #fcfdff; color: var(--jt-ink); }
+.js-tools-app .jt-shortcut > div { flex: 1; min-width: 0; }
+.js-tools-app .jt-shortcut strong { display: block; font-size: 16px; font-weight: 650; }
+.js-tools-app .jt-shortcut div > span { display: block; color: var(--jt-muted); font-size: 13px; margin-top: 3px; }
+.js-tools-app .jt-feature-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; color: var(--jt-brand); background: var(--jt-cloud); border-radius: 11px; }
+.js-tools-app .jt-feature-icon--violet { color: #6751a8; background: #f0ecfb; }
+.js-tools-app .jt-dashboard-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); align-items: start; gap: 20px; margin-top: 28px; }
+.js-tools-app .jt-card-heading { display: flex; align-items: center; gap: 12px; min-width: 0; margin-bottom: 24px; }
+.js-tools-app .jt-card-heading h2 { flex: 1; font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+.js-tools-app .jt-card-heading .jt-feature-icon { width: 38px; height: 38px; border-radius: 10px; }
+.js-tools-app .jt-card-heading .jt-text-link { margin: 0; flex-shrink: 0; font-size: 12px; }
+.js-tools-app .jt-card-heading .jt-icon-button { border-color: transparent; }
+.js-tools-app .jt-profile-summary { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 10px 12px; }
+.js-tools-app .jt-profile-summary > div { min-width: 0; overflow-wrap: anywhere; }
+.js-tools-app .jt-profile-summary strong, .js-tools-app .jt-profile-summary div > span { display: block; }
+.js-tools-app .jt-profile-summary > .jt-badge { grid-column: 2; justify-self: start; }
+.js-tools-app .jt-recent-list { list-style: none; }
+.js-tools-app .jt-recent-list li + li { border-top: 1px solid var(--jt-border); }
+.js-tools-app .jt-recent-row { display: flex; align-items: center; gap: 12px; padding: 17px 0; color: var(--jt-ink); }
+.js-tools-app .jt-recent-row > div { min-width: 0; flex: 1; }
+.js-tools-app .jt-recent-row strong { display: block; font-size: 14px; font-weight: 550; }
+.js-tools-app .jt-recent-row.is-unread strong { font-weight: 700; }
+.js-tools-app .jt-recent-row div > span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; color: var(--jt-muted); margin-top: 3px; overflow-wrap: anywhere; }
+.js-tools-app .jt-recent-row time { color: var(--jt-muted); font-size: 11px; flex-shrink: 0; }
+.js-tools-app .jt-message-indicator { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--jt-border); }
+.js-tools-app .is-unread .jt-message-indicator, .js-tools-app .jt-inbox-row--unread .jt-message-indicator { background: var(--jt-brand); }
+.js-tools-app .jt-quiet-empty { display: grid; justify-items: center; gap: 12px; color: var(--jt-muted); padding: 36px 12px; text-align: center; }
+.js-tools-app .jt-quiet-empty h3 { font-size: 14px; color: var(--jt-muted); }
+.js-tools-app .jt-action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+.js-tools-app .jt-disclosure { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--jt-border); color: var(--jt-muted); font-size: 13px; }
+.js-tools-app .jt-disclosure summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 550; }
+.js-tools-app .jt-disclosure p { margin-block: 8px; max-width: 70ch; }
+.js-tools-app .jt-filter-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.js-tools-app .jt-filter-tabs button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: transparent; color: var(--jt-muted); font-size: 13px; font-weight: 550; }
+.js-tools-app .jt-filter-tabs button:hover { background: var(--jt-page); }
+.js-tools-app .jt-filter-tabs button.is-active { color: var(--jt-brand); background: var(--jt-cloud); }
+@media (max-width: 1000px) {
+	.js-tools-app .jt-dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 782px) {
+	.js-tools-app .jt-shell--admin .jt-topbar { top: 46px; }
+}
 @media (max-width: 1100px) {
-	.js-tools-app .jt-shell { grid-template-columns: 208px minmax(0, 1fr); }
+	.js-tools-app .jt-shell { grid-template-columns: 192px minmax(0, 1fr); }
 	.js-tools-app .jt-main { padding-inline: 28px; }
 	.js-tools-app .jt-profile-layout { grid-template-columns: minmax(0, 1fr); }
 	.js-tools-app .jt-profile-card { text-align: left; }
@@ -196,19 +251,20 @@
 }
 @media (max-width: 760px) {
 	.js-tools-app .jt-shell { display: flex; flex-direction: column; }
-	.js-tools-app .jt-sidebar, .js-tools-app .jt-shell--admin .jt-sidebar { position: static; width: 100%; min-height: 0; padding: 20px 20px 12px; border-right: 0; border-bottom: 1px solid var(--jt-border); }
-	.js-tools-app .jt-brand { padding: 0 0 20px; }
-	.js-tools-app .jt-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-	.js-tools-app .jt-navigation .jt-nav-link { flex: 1 1 0; justify-content: center; padding: 10px 7px; gap: 7px; font-size: 13px; }
+	.js-tools-app .jt-sidebar, .js-tools-app .jt-shell--admin .jt-sidebar { position: fixed; z-index: 30; top: auto; bottom: 0; left: 0; width: 100%; height: auto; min-height: 0; padding: 6px 12px max(6px, env(safe-area-inset-bottom)); border-right: 0; border-top: 1px solid var(--jt-border); }
+	.js-tools-app .jt-sidebar .jt-brand { display: none; }
+	.js-tools-app .jt-navigation { display: flex; flex-direction: row; gap: 8px; }
+	.js-tools-app .jt-navigation .jt-nav-link { flex: 1 1 0; flex-direction: column; justify-content: center; padding: 8px 6px; gap: 3px; font-size: 11px; min-height: 56px; }
 	.js-tools-app .jt-sidebar-footer { display: none; }
-	.js-tools-app .jt-topbar { padding: 14px 24px; min-height: 56px; font-size: 12px; }
-	.js-tools-app .jt-context-label { display: none; }
-	.js-tools-app .jt-mobile-logout { display: inline-flex; align-items: center; flex-shrink: 0; gap: 7px; min-height: 44px; }
-	.js-tools-app .jt-main { padding: 28px 24px 44px; }
+	.js-tools-app .jt-topbar { padding: 8px 18px; min-height: 64px; font-size: 12px; gap: 10px; }
+	.js-tools-app .jt-topbar-location { gap: 6px; }
+	.js-tools-app .jt-topbar-location > :not(:first-child) { display: none; }
+	.js-tools-app .jt-topbar-location > :first-child { font-weight: 650; color: var(--jt-ink); }
+	.js-tools-app .jt-topbar-actions { gap: 8px; }
+	.js-tools-app .jt-main { padding: 26px 18px calc(100px + env(safe-area-inset-bottom)); }
 	.js-tools-app .jt-page-heading { margin-bottom: 24px; }
 	.js-tools-app .jt-overview-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
-	.js-tools-app .jt-workspace-footer { margin-inline: 24px; }
-	.js-tools-app .jt-panel, .js-tools-app .jt-profile-overview { padding: 24px; }
+	.js-tools-app .jt-panel { padding: 20px; }
 	.js-tools-app .jt-team-panel { padding: 0; }
 	.js-tools-app .jt-team-table, .js-tools-app .jt-team-table tbody { display: block; }
 	.js-tools-app .jt-team-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

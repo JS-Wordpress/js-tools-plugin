@@ -33,9 +33,9 @@ export function Loading({ children }: { children?: ReactNode }) {
 	return <p className="jt-loading" role="status">{children ?? t('common.loading')}</p>;
 }
 
-export function PageHeading({ title, description, action }: { title: string; description: string; action?: ReactNode }) {
+export function PageHeading({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
 	return <header className="jt-page-heading">
-		<div><h1>{title}</h1><p>{description}</p></div>
+		<div><h1>{title}</h1>{description && <p>{description}</p>}</div>
 		{action}
 	</header>;
 }

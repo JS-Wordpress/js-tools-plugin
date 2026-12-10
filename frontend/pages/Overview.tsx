@@ -1,7 +1,8 @@
-import { ArrowRight, ExternalLink, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, Bell, FileInput, UserRound, Users } from 'lucide-react';
 import { Link } from 'react-router';
-import { Api, safeHref, usersAdminUrl } from '../api';
-import { Loading, Notice, PageHeading, Retry, StatusBadge } from '../components';
+import { Api } from '../api';
+import { Avatar, Loading, Notice, PageHeading, Retry, StatusBadge } from '../components';
+import type { InboxPage } from '../contact-types';
 import type { Profile, Session } from '../types';
 import { useResource } from '../useResource';
 import { useI18n } from '../i18n';
@@ -10,44 +11,38 @@ function OwnProfileSummary({ api }: { api: Api }) {
 	const { t } = useI18n();
 	const profile = useResource<Profile>(api, 'me/profile');
 	return <section className="jt-panel jt-profile-overview" aria-labelledby="profile-summary-title">
-			<div className="jt-section-heading"><span className="jt-eyebrow">{t('overview.profile')}</span><h2 id="profile-summary-title">{t('overview.profileTitle')}</h2></div>
+			<div className="jt-card-heading"><span className="jt-feature-icon"><UserRound size={21} aria-hidden="true" /></span><h2 id="profile-summary-title">{t('app.profile')}</h2><Link to="/profile" className="jt-icon-button" aria-label={t('overview.edit')} title={t('overview.edit')}><ArrowRight size={19} aria-hidden="true" /></Link></div>
 			{profile.loading && <Loading />}
 			{profile.error && <Notice error><p>{profile.error}</p><Retry onClick={() => void profile.reload().catch(() => {})} disabled={profile.loading} /></Notice>}
 			{profile.data && !profile.loading && <>
-				<StatusBadge status={profile.data.status} />
-				<p className="jt-reading-width">{profile.data.status === 'approved'
-					? t('overview.approved')
-					: t('overview.pending')}</p>
+				<div className="jt-profile-summary"><Avatar name={profile.data.displayName} src={profile.data.pictureUrl} /><div><strong>{profile.data.displayName}</strong><span className="jt-muted jt-small">{t('overview.profileHint')}</span></div><StatusBadge status={profile.data.status} /></div>
 			</>}
-			<Link to="/profile" className="jt-button">{t('overview.edit')} <ArrowRight size={17} aria-hidden="true" /></Link>
 		</section>;
+}
+
+const recentQuery = { perPage: '4', status: 'all' };
+
+function RecentNotifications({ api }: { api: Api }) {
+	const { t, language } = useI18n();
+	const inbox = useResource<InboxPage>(api, 'inbox', 1, recentQuery);
+	return <section className="jt-panel jt-recent-notifications" aria-labelledby="recent-title">
+		<div className="jt-card-heading"><span className="jt-feature-icon"><Bell size={21} aria-hidden="true" /></span><h2 id="recent-title">{t('overview.recent')}</h2><Link className="jt-text-link" to="/inbox">{t('overview.allNotifications')}<ArrowRight size={16} aria-hidden="true" /></Link></div>
+		{inbox.loading ? <Loading /> : inbox.error ? <Notice error><p>{inbox.error}</p><Retry onClick={() => void inbox.reload().catch(() => {})} /></Notice> : inbox.data && <>
+			{inbox.data.messages.length ? <ul className="jt-recent-list">{inbox.data.messages.map(message => <li key={message.id}><Link to={`/inbox/${message.id}`} className={`jt-recent-row${message.status === 'unread' ? ' is-unread' : ''}`}><span className="jt-message-indicator" aria-label={t(`inbox.${message.status}`)} /><div><strong>{message.name}</strong><span>{message.preview}</span></div><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleDateString(language, { day: 'numeric', month: 'short' })}</time><ArrowRight size={17} aria-hidden="true" /></Link></li>)}</ul> : <div className="jt-quiet-empty"><Bell size={26} aria-hidden="true" /><p>{t('inbox.empty')}</p></div>}
+		</>}
+	</section>;
 }
 
 export default function Overview({ api, session }: { api: Api; session: Session }) {
 	const { t } = useI18n();
-	const website = safeHref(session.site.homeUrl);
-	const users = usersAdminUrl(session.site.adminUrl);
 	return <>
-		<PageHeading title={t('overview.greeting', { name: session.user.displayName })} description={t('overview.description')} />
-		{session.user.teamMember && <OwnProfileSummary api={api} />}
-		<div className="jt-overview-grid">
-			<section className="jt-panel" aria-labelledby="team-summary-title">
-				<Users className="jt-panel-icon" size={23} aria-hidden="true" />
-				<h2 id="team-summary-title">{t('overview.teamTitle')}</h2>
-				<p>{t('overview.teamDescription')}</p>
-				<Link to="/team" className="jt-text-link">{t('overview.viewTeam')} <ArrowRight size={16} aria-hidden="true" /></Link>
-			</section>
-			<section className="jt-panel" aria-labelledby="access-summary-title">
-				<ShieldCheck className="jt-panel-icon" size={23} aria-hidden="true" />
-				<h2 id="access-summary-title">{t('overview.permissions')}</h2>
-				<ul className="jt-permissions">
-					<li>{session.capabilities.editTeam ? t('overview.editPermission') : t('overview.readOnlyPermission')}</li>
-					<li>{session.capabilities.approveTeam ? t('overview.approvePermission') : t('overview.viewPermission')}</li>
-					<li>{session.capabilities.manageUsers ? t('overview.usersPermission') : t('overview.noUsersPermission')}</li>
-				</ul>
-				{session.capabilities.manageUsers && users && <a href={users} className="jt-text-link">{t('common.manageUsers')} <ExternalLink size={15} aria-hidden="true" /></a>}
-			</section>
+		<PageHeading title={t('overview.greeting', { name: session.user.displayName })} />
+		<section aria-labelledby="shortcuts-title"><h2 id="shortcuts-title" className="jt-eyebrow">{t('overview.shortcuts')}</h2><div className="jt-shortcuts">
+			<Link className="jt-shortcut" to="/team"><span className="jt-feature-icon"><Users size={23} aria-hidden="true" /></span><div><strong>{t('app.team')}</strong><span>{t('overview.teamHint')}</span></div><ArrowRight size={18} aria-hidden="true" /></Link>
+			{session.capabilities.manageSettings && <Link className="jt-shortcut" to="/forms"><span className="jt-feature-icon jt-feature-icon--violet"><FileInput size={23} aria-hidden="true" /></span><div><strong>{t('forms.title')}</strong><span>{t('overview.formsHint')}</span></div><ArrowRight size={18} aria-hidden="true" /></Link>}
+		</div></section>
+		<div className="jt-dashboard-grid">
+			{session.user.teamMember && <><OwnProfileSummary api={api} /><RecentNotifications api={api} /></>}
 		</div>
-		{website && <a className="jt-text-link jt-website-link" href={website}>{t('overview.publicWebsite')} <ExternalLink size={16} aria-hidden="true" /></a>}
 	</>;
 }
