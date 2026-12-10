@@ -20,9 +20,24 @@ final class Plugin {
 		$workspace = new Workspace(new Assets());
 		$api = new RestApi($profiles, $workspace);
 		$block = new TeamBlock($profiles);
+		$contactSchema = new \JSTools\Contact\Schema($wpdb);
+		$contactSettings = new \JSTools\Contact\Settings($wpdb);
+		$inbox = new \JSTools\Contact\Inbox($wpdb, $contactSchema);
+		$contactApi = new \JSTools\Contact\Api($inbox, $contactSettings, $api);
+		$notificationSchema = new \JSTools\Notifications\Schema($wpdb);
+		$delivery = new \JSTools\Notifications\Delivery($wpdb, $notificationSchema);
+		$forms = new \JSTools\Forms\Forms($wpdb, new \JSTools\Forms\Schema($wpdb), $contactSchema, $inbox, $delivery);
+		$formsApi = new \JSTools\Forms\Api($forms, $contactSettings, $api);
+		$pushApi = new \JSTools\Notifications\Api($wpdb, $notificationSchema, $api);
+		$formBlock = new \JSTools\Forms\Block($forms);
+		$delivery->register();
 		$workspace->register();
 		add_action('rest_api_init', [$api, 'register']);
+		add_action('rest_api_init', [$contactApi, 'register']);
+		add_action('rest_api_init', [$formsApi, 'register']);
+		add_action('rest_api_init', [$pushApi, 'register']);
 		add_action('init', [$block, 'register']);
+		add_action('init', [$formBlock, 'register']);
 		add_action('admin_init', static function () use ($schema): void {
 			$schema->ensure();
 		});
@@ -42,6 +57,9 @@ final class Plugin {
 		(new \JSTools\Team\RolePolicy())->upgrade();
 		if (!(new Schema($wpdb))->ensure()) {
 			wp_die(esc_html__('JS Tools schema installation failed. No schema version was advanced. Check database permissions and reactivate the plugin.', 'js-tools'));
+		}
+		if (!(new \JSTools\Contact\Schema($wpdb))->ensure()) {
+			wp_die(esc_html__('Contact storage could not be installed. Check database permissions and reactivate the plugin.', 'js-tools'));
 		}
 	}
 }

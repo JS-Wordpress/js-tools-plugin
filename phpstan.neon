@@ -12,6 +12,9 @@ parameters:
 		- src/Schema.php
 		- src/Workspace.php
 		- src/Team
+		- src/Contact
+		- src/Forms
+		- src/Notifications
 		- js-tools.php
 	scanFiles:
 		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php

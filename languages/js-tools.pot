@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T22:18:39+00:00\n"
+"POT-Creation-Date: 2026-12-09T18:15:49+00:00\n"
 "Project-Id-Version: JS Tools 0.1.0-dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/js-tools\n"
 "X-Domain: js-tools\n"
@@ -21,6 +21,7 @@ msgstr ""
 #: src/Workspace.php:110
 #: src/Workspace.php:117
 #: src/Workspace.php:146
+#: src/Workspace.php:163
 msgid "JS Tools"
 msgstr ""
 
@@ -66,16 +67,432 @@ msgstr ""
 msgid "JS Tools frontend asset is missing or invalid. Rebuild the frontend."
 msgstr ""
 
-#: src/Plugin.php:31
+#: src/Contact/Api.php:32
+#: src/Contact/Settings.php:122
+msgid "Invalid contact recipient search or pagination."
+msgstr ""
+
+#: src/Contact/Api.php:50
+#: src/Contact/Inbox.php:169
+msgid "Invalid inbox filter or pagination."
+msgstr ""
+
+#: src/Contact/Api.php:64
+#: src/Contact/Inbox.php:207
+msgid "Choose a valid inbox status and positive revision."
+msgstr ""
+
+#: src/Contact/Api.php:73
+msgid "The contact request is too large."
+msgstr ""
+
+#: src/Contact/Api.php:77
+#: src/Forms/Api.php:63
+#: src/RestApi.php:229
+msgid "A JSON object is required."
+msgstr ""
+
+#: src/Contact/Api.php:85
+#: src/Contact/Api.php:89
+msgid "Invalid contact pagination or message ID."
+msgstr ""
+
+#: src/Contact/Block.php:36
+#: src/Contact/Inbox.php:63
+msgid "The contact form is currently unavailable."
+msgstr ""
+
+#: src/Contact/Block.php:38
+msgid "Configure the contact form in JS Tools."
+msgstr ""
+
+#: src/Contact/Block.php:44
+msgid "Send message"
+msgstr ""
+
+#: src/Contact/Block.php:45
+msgid "Sending message…"
+msgstr ""
+
+#: src/Contact/Block.php:46
+#: src/Forms/Block.php:49
+msgid "Check submission"
+msgstr ""
+
+#: src/Contact/Block.php:47
+msgid "Your message has been received by the team."
+msgstr ""
+
+#: src/Contact/Block.php:48
+msgid "We could not confirm receipt. Your message is kept on this page. Choose Check submission to retry the same submission safely."
+msgstr ""
+
+#: src/Contact/Block.php:49
+msgid "This submission could not be verified. Copy your message and reload the page before trying again."
+msgstr ""
+
+#: src/Contact/Block.php:50
+msgid "Check your contact details and try again."
+msgstr ""
+
+#: src/Contact/Block.php:51
+msgid "Use at most 100 characters for your name and 5000 for your message."
+msgstr ""
+
+#: src/Contact/Block.php:52
+msgid "Open this website over HTTPS to send a message securely."
+msgstr ""
+
+#: src/Contact/Block.php:54
+msgid "Contact form"
+msgstr ""
+
+#: src/Contact/Block.php:55
+msgid "Contact the team"
+msgstr ""
+
+#: src/Contact/Block.php:56
+msgid "Name"
+msgstr ""
+
+#: src/Contact/Block.php:57
+msgid "Email"
+msgstr ""
+
+#: src/Contact/Block.php:58
+msgid "Message"
+msgstr ""
+
+#: src/Contact/Block.php:59
+#: src/Forms/Block.php:85
+msgid "Leave this field empty"
+msgstr ""
+
+#: src/Contact/Block.php:60
+msgid "Your message is stored for the selected team members. Please do not include sensitive information."
+msgstr ""
+
+#: src/Contact/Block.php:63
+#: src/Forms/Block.php:89
+msgid "Privacy policy"
+msgstr ""
+
+#: src/Contact/Block.php:66
+#: src/Forms/Block.php:92
+msgid "JavaScript is required to send this form. Please enable it and reload the page."
+msgstr ""
+
+#: src/Contact/Failure.php:14
+msgid "Contact storage is unavailable. Please try again later."
+msgstr ""
+
+#: src/Contact/Failure.php:18
+msgid "This contact record changed. Reload before saving."
+msgstr ""
+
+#: src/Contact/Failure.php:22
+msgid "Contact message not found."
+msgstr ""
+
+#: src/Contact/Inbox.php:43
+msgid "This submission ID was already used for a different message."
+msgstr ""
+
+#: src/Contact/Inbox.php:130
+msgid "Too many contact attempts. Please try again later."
+msgstr ""
+
+#: src/Contact/Settings.php:60
+msgid "Contact settings require a revision, enabled flag and up to 20 recipients."
+msgstr ""
+
+#: src/Contact/Settings.php:65
+#: src/Contact/Settings.php:82
+msgid "Choose current team members as contact recipients."
+msgstr ""
+
+#: src/Contact/Settings.php:69
+msgid "Choose between 1 and 20 unique recipients before enabling contact."
+msgstr ""
+
+#: src/Contact/Settings.php:114
+msgid "Deleted user"
+msgstr ""
+
+#: src/Contact/Submission.php:22
+msgid "Check the contact form fields and their lengths."
+msgstr ""
+
+#: src/Contact/Submission.php:26
+msgid "The contact submission is invalid."
+msgstr ""
+
+#: src/Contact/Submission.php:32
+msgid "Enter a name, valid email address and message."
+msgstr ""
+
+#: src/Forms/Api.php:47
+msgid "Invalid recipient search."
+msgstr ""
+
+#: src/Forms/Api.php:61
+#: src/Forms/Forms.php:203
+msgid "The form request is too large."
+msgstr ""
+
+#: src/Forms/Api.php:69
+#: src/Forms/Api.php:71
+msgid "Invalid forms pagination or ID."
+msgstr ""
+
+#: src/Forms/Block.php:39
+msgid "This form is currently unavailable."
+msgstr ""
+
+#: src/Forms/Block.php:41
+msgid "Create a form in JS Tools, then select it in this block."
+msgstr ""
+
+#: src/Forms/Block.php:47
+msgid "Submit form"
+msgstr ""
+
+#: src/Forms/Block.php:48
+msgid "Submitting…"
+msgstr ""
+
+#: src/Forms/Block.php:50
+msgid "Your submission has been received."
+msgstr ""
+
+#: src/Forms/Block.php:51
+msgid "We could not confirm receipt. Your answers are kept on this page. Choose Check submission to retry the same submission safely."
+msgstr ""
+
+#: src/Forms/Block.php:52
+msgid "The form changed or this submission could not be verified. Copy your answers and reload the page before trying again."
+msgstr ""
+
+#: src/Forms/Block.php:53
+msgid "Check your answers and try again."
+msgstr ""
+
+#: src/Forms/Block.php:54
+msgid "This answer is too long. Please shorten it."
+msgstr ""
+
+#: src/Forms/Block.php:55
+msgid "Open this website over HTTPS to submit securely."
+msgstr ""
+
+#: src/Forms/Block.php:72
+msgid "Choose an option"
+msgstr ""
+
+#: src/Forms/Block.php:86
+msgid "Your answers are stored and shared through the notifications configured for this form. Please do not include sensitive information."
+msgstr ""
+
+#: src/Forms/Definition.php:13
+msgid "A safe positive integer is required."
+msgstr ""
+
+#: src/Forms/Definition.php:20
+msgid "Choose a stable ASCII field or output ID."
+msgstr ""
+
+#: src/Forms/Definition.php:28
+msgid "Unknown form properties are not allowed."
+msgstr ""
+
+#: src/Forms/Definition.php:34
+msgid "Use bounded plain text for titles, labels and options."
+msgstr ""
+
+#: src/Forms/Definition.php:44
+msgid "A form needs an enabled flag, up to 20 fields and up to 5 outputs."
+msgstr ""
+
+#: src/Forms/Definition.php:50
+msgid "Invalid field definition."
+msgstr ""
+
+#: src/Forms/Definition.php:56
+msgid "Use unique IDs, supported types and boolean required flags."
+msgstr ""
+
+#: src/Forms/Definition.php:63
+msgid "Select fields need between 1 and 30 unique options."
+msgstr ""
+
+#: src/Forms/Definition.php:67
+msgid "Select options must be unique."
+msgstr ""
+
+#: src/Forms/Definition.php:71
+msgid "Only select fields have options."
+msgstr ""
+
+#: src/Forms/Definition.php:79
+msgid "Invalid output definition."
+msgstr ""
+
+#: src/Forms/Definition.php:84
+msgid "Choose a supported output with a unique ID."
+msgstr ""
+
+#: src/Forms/Forms.php:79
+msgid "Form not found."
+msgstr ""
+
+#: src/Forms/Forms.php:100
+msgid "Invalid forms pagination."
+msgstr ""
+
+#: src/Forms/Forms.php:120
+msgid "New forms do not have a revision yet."
+msgstr ""
+
+#: src/Forms/Forms.php:143
+msgid "The form revision is exhausted."
+msgstr ""
+
+#: src/Forms/Forms.php:202
+#: src/Forms/Submission.php:17
+msgid "The form submission is invalid."
+msgstr ""
+
+#: src/Forms/Forms.php:230
+msgid "The form is currently unavailable."
+msgstr ""
+
+#: src/Forms/Notification.php:24
+msgid "Notifications require channels and between 1 and 20 current team recipients."
+msgstr ""
+
+#: src/Forms/Notification.php:27
+msgid "Choose email or PWA notification channels."
+msgstr ""
+
+#: src/Forms/Notification.php:31
+msgid "Choose current team members as notification recipients."
+msgstr ""
+
+#: src/Forms/Notification.php:34
+msgid "Channels and recipients must be unique."
+msgstr ""
+
+#: src/Forms/Submission.php:28
+msgid "Unknown answer fields are not allowed."
+msgstr ""
+
+#: src/Forms/Submission.php:36
+#: src/Forms/Submission.php:55
+#: src/Forms/Submission.php:62
+msgid "Complete every required field."
+msgstr ""
+
+#: src/Forms/Submission.php:42
+msgid "Check the required checkboxes."
+msgstr ""
+
+#: src/Forms/Submission.php:49
+msgid "Check answer types and lengths."
+msgstr ""
+
+#: src/Forms/Submission.php:67
+msgid "Enter a valid email address."
+msgstr ""
+
+#: src/Forms/Submission.php:73
+msgid "Enter a valid calendar date."
+msgstr ""
+
+#: src/Forms/Submission.php:76
+msgid "Choose a configured option."
+msgstr ""
+
+#: src/Forms/Submission.php:86
+msgid "Enter a bounded decimal number."
+msgstr ""
+
+#: src/Forms/Submission.php:92
+msgid "The number is outside the supported range."
+msgstr ""
+
+#: src/Notifications/Api.php:18
+#: src/Notifications/Api.php:147
+msgid "Current team membership is required."
+msgstr ""
+
+#: src/Notifications/Api.php:55
+msgid "A browser push subscription is required."
+msgstr ""
+
+#: src/Notifications/Api.php:72
+msgid "This device subscription belongs to another account."
+msgstr ""
+
+#: src/Notifications/Api.php:85
+msgid "Remove a saved device before adding another (maximum 10)."
+msgstr ""
+
+#: src/Notifications/Api.php:107
+msgid "Invalid subscription ID."
+msgstr ""
+
+#: src/Notifications/Api.php:118
+msgid "Device subscription not found."
+msgstr ""
+
+#: src/Notifications/Api.php:155
+msgid "Push subscriptions are temporarily unavailable."
+msgstr ""
+
+#: src/Notifications/Delivery.php:134
+msgid "New form submission"
+msgstr ""
+
+#: src/Notifications/Delivery.php:157
+msgid "There is a new message in your inbox."
+msgstr ""
+
+#: src/Notifications/Endpoint.php:13
+msgid "Invalid browser push endpoint."
+msgstr ""
+
+#: src/Notifications/Endpoint.php:18
+msgid "Unsupported browser push provider."
+msgstr ""
+
+#: src/Notifications/Endpoint.php:44
+msgid "Unsafe browser push provider address."
+msgstr ""
+
+#: src/Notifications/Endpoint.php:57
+#: src/Notifications/Endpoint.php:61
+#: src/Notifications/Endpoint.php:69
+msgid "Invalid browser push keys."
+msgstr ""
+
+#: src/Notifications/Endpoint.php:76
+msgid "Invalid browser push public key."
+msgstr ""
+
+#: src/Plugin.php:46
 msgid "JS Tools team storage is unavailable. Database schema verification or its upgrade lock failed; team reads and writes are disabled. Check database permissions and retry."
 msgstr ""
 
-#: src/Plugin.php:40
+#: src/Plugin.php:55
 msgid "Activate JS Tools separately for each site, not network-wide."
 msgstr ""
 
-#: src/Plugin.php:44
+#: src/Plugin.php:59
 msgid "JS Tools schema installation failed. No schema version was advanced. Check database permissions and reactivate the plugin."
+msgstr ""
+
+#: src/Plugin.php:62
+msgid "Contact storage could not be installed. Check database permissions and reactivate the plugin."
 msgstr ""
 
 #: src/RestApi.php:50
@@ -113,10 +530,6 @@ msgstr ""
 
 #: src/RestApi.php:215
 msgid "page must be positive and perPage must be between 1 and 100."
-msgstr ""
-
-#: src/RestApi.php:229
-msgid "A JSON object is required."
 msgstr ""
 
 #: src/Team/CardColors.php:34
@@ -241,6 +654,38 @@ msgstr ""
 msgid "Workspace access denied."
 msgstr ""
 
+#: src/Workspace.php:164
+msgid "There is a new notification in your private inbox."
+msgstr ""
+
+#: assets/contact-form/editor.js:5
+msgid "JS Tools form"
+msgstr ""
+
+#: assets/contact-form/editor.js:8
+msgid "Display a versioned form with configured notification outputs."
+msgstr ""
+
+#: assets/contact-form/editor.js:22
+msgid "Form"
+msgstr ""
+
+#: assets/contact-form/editor.js:23
+msgid "Select a form"
+msgstr ""
+
+#: assets/contact-form/editor.js:24
+msgid "Form ID"
+msgstr ""
+
+#: assets/contact-form/editor.js:24
+msgid "Use the ID shown in JS Tools to select a form outside this list."
+msgstr ""
+
+#: assets/contact-form/editor.js:25
+msgid "Edit fields and notification outputs in JS Tools → Forms. This is a preview; submissions can only be sent on the public website."
+msgstr ""
+
 #: assets/team-block.js:5
 msgid "Team"
 msgstr ""
@@ -257,4 +702,14 @@ msgstr ""
 #: assets/block.json
 msgctxt "block description"
 msgid "Approved public team profiles."
+msgstr ""
+
+#: assets/contact-form/block.json
+msgctxt "block title"
+msgid "JS Tools form"
+msgstr ""
+
+#: assets/contact-form/block.json
+msgctxt "block description"
+msgid "Display a versioned form with configured notification outputs."
 msgstr ""

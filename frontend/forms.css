@@ -1,0 +1,46 @@
+/* Feature layout only. Inputs, buttons, colors and focus use the unified workspace CSS. */
+.js-tools-app .jt-forms-list { padding: 0; }
+.js-tools-app .jt-forms-list > ul,
+.js-tools-app .jt-forms-stack,
+.js-tools-app .jt-forms-directory,
+.js-tools-app .jt-forms-recipients { list-style: none; margin: 0; padding: 0; }
+.js-tools-app .jt-forms-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 20px 26px; border-bottom: 1px solid var(--jt-border); }
+.js-tools-app .jt-forms-row > div { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.js-tools-app .jt-forms-row .jt-text-link { margin: 0; }
+.js-tools-app .jt-forms-editor { display: grid; gap: 24px; }
+.js-tools-app .jt-forms-editor > .jt-fieldset { display: grid; gap: 22px; }
+.js-tools-app .jt-forms-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 22px; }
+.js-tools-app .jt-forms-section { min-width: 0; }
+.js-tools-app .jt-forms-section > h2,
+.js-tools-app .jt-forms-section > p,
+.js-tools-app .jt-forms-item > p { margin-bottom: 18px; }
+.js-tools-app .jt-forms-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; overflow-wrap: anywhere; }
+.js-tools-app .jt-forms-stack { display: grid; gap: 18px; margin-bottom: 20px; }
+.js-tools-app .jt-forms-item { min-width: 0; border: 1px solid var(--jt-border); border-radius: var(--jt-radius); padding: 18px; }
+.js-tools-app .jt-forms-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
+.js-tools-app .jt-forms-choice input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--jt-brand); }
+.js-tools-app .jt-forms-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.js-tools-app .jt-forms-channels { margin: 18px 0; }
+.js-tools-app .jt-forms-channels legend { font-size: 14px; font-weight: 600; }
+.js-tools-app .jt-forms-recipients { margin: 10px 0 20px; }
+.js-tools-app .jt-forms-recipients li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--jt-border); }
+.js-tools-app .jt-forms-recipients li > span { min-width: 0; overflow-wrap: anywhere; }
+.js-tools-app .jt-forms-search { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin: 20px 0; }
+.js-tools-app .jt-forms-search > .jt-field { flex: 1 1 180px; margin-bottom: 0; }
+.js-tools-app .jt-forms-recovery { margin-bottom: 24px; }
+.js-tools-app .jt-forms-recovery > p,
+.js-tools-app .jt-forms-recovery > details { margin: 12px 0; }
+.js-tools-app .jt-forms-snapshot { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow: auto; font-size: 13px; }
+.js-tools-app .jt-push-settings { margin-bottom: 24px; }
+.js-tools-app .jt-push-settings > p,
+.js-tools-app .jt-push-settings > .jt-notice { margin-top: 12px; }
+@media (max-width: 1080px) {
+	.js-tools-app .jt-forms-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 500px) {
+	.js-tools-app .jt-forms-row { padding: 18px; }
+	.js-tools-app .jt-forms-item { padding: 12px; }
+	.js-tools-app .jt-forms-inline { align-items: stretch; }
+	.js-tools-app .jt-forms-inline > .jt-button { flex: 1 1 auto; }
+	.js-tools-app .jt-forms-inline > span { width: 100%; }
+}

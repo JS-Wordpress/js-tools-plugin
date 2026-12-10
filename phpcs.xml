@@ -4,6 +4,9 @@
 	<file>js-tools.php</file>
 	<file>src/AppIcons.php</file><file>src/Assets.php</file><file>src/Plugin.php</file><file>src/RestApi.php</file><file>src/Schema.php</file><file>src/Workspace.php</file><file>src/Team</file>
 	<file>tests/php</file>
+	<file>src/Contact</file>
+	<file>src/Forms</file>
+	<file>src/Notifications</file>
 	<arg name="extensions" value="php"/>
 	<rule ref="Generic.PHP.Syntax"/>
 	<rule ref="Generic.WhiteSpace.DisallowSpaceIndent"/>

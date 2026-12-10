@@ -1,106 +1,486 @@
-#
 msgid ""
-msgstr ""
-"Project-Id-Version: JS Tools 0.1.0-dev\n"
-"Language: de_DE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: JS Tools 0.1.0-dev\nLanguage: de_DE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: js-tools.php:3 src/Workspace.php:35 src/Workspace.php:70
-#: src/Workspace.php:110 src/Workspace.php:117 src/Workspace.php:146
+#. Plugin Name of the plugin
+#: js-tools.php:3
+#: src/Workspace.php:35
+#: src/Workspace.php:70
+#: src/Workspace.php:110
+#: src/Workspace.php:117
+#: src/Workspace.php:146
+#: src/Workspace.php:163
 msgid "JS Tools"
 msgstr "JS Tools"
 
+#. Description of the plugin
 #: js-tools.php:4
 msgid "Account-linked team profiles and a protected team workspace."
-msgstr ""
-"Mit Benutzerkonten verknüpfte Teamprofile und ein geschützter "
-"Arbeitsbereich."
+msgstr "Mit Benutzerkonten verknüpfte Teamprofile und ein geschützter Arbeitsbereich."
 
+#. Author of the plugin
 #: js-tools.php:8
 msgid "JS WordPress"
 msgstr "JS WordPress"
 
 #: js-tools.php:28
-msgid ""
-"JS Tools cannot start: Composer autoload files are missing. Run composer "
-"install in the plugin directory."
-msgstr ""
-"JS Tools kann nicht starten: Die Composer-Autoload-Dateien fehlen. Führe "
-"composer install im Plugin-Verzeichnis aus."
+msgid "JS Tools cannot start: Composer autoload files are missing. Run composer install in the plugin directory."
+msgstr "JS Tools kann nicht starten: Die Composer-Autoload-Dateien fehlen. Führe composer install im Plugin-Verzeichnis aus."
 
 #: src/Assets.php:12
-msgid ""
-"JS Tools frontend build is missing. Run npm run build in the plugin "
-"directory."
-msgstr ""
-"Der Frontend-Build von JS Tools fehlt. Führe npm run build im Plugin-"
-"Verzeichnis aus."
+msgid "JS Tools frontend build is missing. Run npm run build in the plugin directory."
+msgstr "Der Frontend-Build von JS Tools fehlt. Führe npm run build im Plugin-Verzeichnis aus."
 
 #: src/Assets.php:17
 msgid "JS Tools frontend manifest is invalid. Rebuild the frontend."
-msgstr ""
-"Das Frontend-Manifest von JS Tools ist ungültig. Erstelle den Frontend-Build"
-" erneut."
+msgstr "Das Frontend-Manifest von JS Tools ist ungültig. Erstelle den Frontend-Build erneut."
 
 #: src/Assets.php:28
 msgid "JS Tools frontend manifest has an invalid chunk. Rebuild the frontend."
-msgstr ""
-"Das Frontend-Manifest von JS Tools enthält einen ungültigen Dateieintrag. "
-"Erstelle den Frontend-Build erneut."
+msgstr "Das Frontend-Manifest von JS Tools enthält einen ungültigen Dateieintrag. Erstelle den Frontend-Build erneut."
 
 #: src/Assets.php:33
-msgid ""
-"JS Tools frontend manifest has an invalid import. Rebuild the frontend."
-msgstr ""
-"Das Frontend-Manifest von JS Tools enthält einen ungültigen Import. Erstelle"
-" den Frontend-Build erneut."
+msgid "JS Tools frontend manifest has an invalid import. Rebuild the frontend."
+msgstr "Das Frontend-Manifest von JS Tools enthält einen ungültigen Import. Erstelle den Frontend-Build erneut."
 
 #: src/Assets.php:39
-msgid ""
-"JS Tools frontend manifest has an invalid stylesheet. Rebuild the frontend."
-msgstr ""
-"Das Frontend-Manifest von JS Tools enthält einen ungültigen Stylesheet-"
-"Eintrag. Erstelle den Frontend-Build erneut."
+msgid "JS Tools frontend manifest has an invalid stylesheet. Rebuild the frontend."
+msgstr "Das Frontend-Manifest von JS Tools enthält einen ungültigen Stylesheet-Eintrag. Erstelle den Frontend-Build erneut."
 
 #: src/Assets.php:46
 msgid "JS Tools frontend stylesheet is missing. Rebuild the frontend."
-msgstr ""
-"Das Frontend-Stylesheet von JS Tools fehlt. Erstelle den Frontend-Build "
-"erneut."
+msgstr "Das Frontend-Stylesheet von JS Tools fehlt. Erstelle den Frontend-Build erneut."
 
 #: src/Assets.php:53
 msgid "JS Tools frontend asset is missing or invalid. Rebuild the frontend."
-msgstr ""
-"Eine Frontend-Datei von JS Tools fehlt oder ist ungültig. Erstelle den "
-"Frontend-Build erneut."
+msgstr "Eine Frontend-Datei von JS Tools fehlt oder ist ungültig. Erstelle den Frontend-Build erneut."
 
-#: src/Plugin.php:31
-msgid ""
-"JS Tools team storage is unavailable. Database schema verification or its "
-"upgrade lock failed; team reads and writes are disabled. Check database "
-"permissions and retry."
-msgstr ""
-"Der Teamspeicher von JS Tools ist nicht verfügbar. Die Prüfung des "
-"Datenbankschemas oder dessen Aktualisierungssperre ist fehlgeschlagen. "
-"Teamdaten können nicht gelesen oder gespeichert werden. Prüfe die "
-"Datenbankberechtigungen und versuche es erneut."
+#: src/Contact/Api.php:32
+#: src/Contact/Settings.php:122
+msgid "Invalid contact recipient search or pagination."
+msgstr "Ungültige Empfängersuche oder Seitenauswahl."
 
-#: src/Plugin.php:40
+#: src/Contact/Api.php:50
+#: src/Contact/Inbox.php:169
+msgid "Invalid inbox filter or pagination."
+msgstr "Ungültiger Posteingangsfilter oder ungültige Seitenauswahl."
+
+#: src/Contact/Api.php:64
+#: src/Contact/Inbox.php:207
+msgid "Choose a valid inbox status and positive revision."
+msgstr "Wähle einen gültigen Nachrichtenstatus und eine positive Revision."
+
+#: src/Contact/Api.php:73
+msgid "The contact request is too large."
+msgstr "Die Kontaktanfrage ist zu groß."
+
+#: src/Contact/Api.php:77
+#: src/Forms/Api.php:63
+#: src/RestApi.php:229
+msgid "A JSON object is required."
+msgstr "Ein JSON-Objekt ist erforderlich."
+
+#: src/Contact/Api.php:85
+#: src/Contact/Api.php:89
+msgid "Invalid contact pagination or message ID."
+msgstr "Ungültige Seitenauswahl oder Nachrichten-ID."
+
+#: src/Contact/Block.php:36
+#: src/Contact/Inbox.php:63
+msgid "The contact form is currently unavailable."
+msgstr "Das Kontaktformular ist derzeit nicht verfügbar."
+
+#: src/Contact/Block.php:38
+msgid "Configure the contact form in JS Tools."
+msgstr "Das Kontaktformular in JS Tools einrichten."
+
+#: src/Contact/Block.php:44
+msgid "Send message"
+msgstr "Nachricht senden"
+
+#: src/Contact/Block.php:45
+msgid "Sending message…"
+msgstr "Nachricht wird gesendet…"
+
+#: src/Contact/Block.php:46
+#: src/Forms/Block.php:49
+msgid "Check submission"
+msgstr "Übermittlung prüfen"
+
+#: src/Contact/Block.php:47
+msgid "Your message has been received by the team."
+msgstr "Deine Nachricht ist beim Team eingegangen."
+
+#: src/Contact/Block.php:48
+msgid "We could not confirm receipt. Your message is kept on this page. Choose Check submission to retry the same submission safely."
+msgstr "Der Eingang konnte nicht bestätigt werden. Deine Nachricht bleibt auf dieser Seite erhalten. Wähle „Übermittlung prüfen“, um dieselbe Nachricht sicher erneut zu prüfen."
+
+#: src/Contact/Block.php:49
+msgid "This submission could not be verified. Copy your message and reload the page before trying again."
+msgstr "Die Übermittlung konnte nicht geprüft werden. Kopiere deine Nachricht und lade die Seite vor einem erneuten Versuch neu."
+
+#: src/Contact/Block.php:50
+msgid "Check your contact details and try again."
+msgstr "Prüfe deine Kontaktdaten und versuche es erneut."
+
+#: src/Contact/Block.php:51
+msgid "Use at most 100 characters for your name and 5000 for your message."
+msgstr "Verwende höchstens 100 Zeichen für deinen Namen und 5000 für deine Nachricht."
+
+#: src/Contact/Block.php:52
+msgid "Open this website over HTTPS to send a message securely."
+msgstr "Öffne diese Website über HTTPS, um eine Nachricht sicher zu senden."
+
+#: src/Contact/Block.php:54
+msgid "Contact form"
+msgstr "Kontaktformular"
+
+#: src/Contact/Block.php:55
+msgid "Contact the team"
+msgstr "Das Team kontaktieren"
+
+#: src/Contact/Block.php:56
+msgid "Name"
+msgstr "Name"
+
+#: src/Contact/Block.php:57
+msgid "Email"
+msgstr "E-Mail"
+
+#: src/Contact/Block.php:58
+msgid "Message"
+msgstr "Nachricht"
+
+#: src/Contact/Block.php:59
+#: src/Forms/Block.php:85
+msgid "Leave this field empty"
+msgstr "Dieses Feld leer lassen"
+
+#: src/Contact/Block.php:60
+msgid "Your message is stored for the selected team members. Please do not include sensitive information."
+msgstr "Deine Nachricht wird für die ausgewählten Teammitglieder gespeichert. Bitte sende keine sensiblen Informationen."
+
+#: src/Contact/Block.php:63
+#: src/Forms/Block.php:89
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+#: src/Contact/Block.php:66
+#: src/Forms/Block.php:92
+msgid "JavaScript is required to send this form. Please enable it and reload the page."
+msgstr "Zum Senden dieses Formulars ist JavaScript erforderlich. Bitte aktiviere es und lade die Seite neu."
+
+#: src/Contact/Failure.php:14
+msgid "Contact storage is unavailable. Please try again later."
+msgstr "Der Nachrichtenspeicher ist nicht verfügbar. Bitte versuche es später erneut."
+
+#: src/Contact/Failure.php:18
+msgid "This contact record changed. Reload before saving."
+msgstr "Dieser Datensatz wurde geändert. Lade den aktuellen Stand vor dem Speichern."
+
+#: src/Contact/Failure.php:22
+msgid "Contact message not found."
+msgstr "Kontaktnachricht nicht gefunden."
+
+#: src/Contact/Inbox.php:43
+msgid "This submission ID was already used for a different message."
+msgstr "Diese Übermittlungs-ID wurde bereits für eine andere Nachricht verwendet."
+
+#: src/Contact/Inbox.php:130
+msgid "Too many contact attempts. Please try again later."
+msgstr "Zu viele Kontaktversuche. Bitte versuche es später erneut."
+
+#: src/Contact/Settings.php:60
+msgid "Contact settings require a revision, enabled flag and up to 20 recipients."
+msgstr "Die Kontakteinstellungen benötigen eine Revision, einen Aktivierungsstatus und höchstens 20 Empfänger."
+
+#: src/Contact/Settings.php:65
+#: src/Contact/Settings.php:82
+msgid "Choose current team members as contact recipients."
+msgstr "Wähle aktuelle Teammitglieder als Kontaktempfänger."
+
+#: src/Contact/Settings.php:69
+msgid "Choose between 1 and 20 unique recipients before enabling contact."
+msgstr "Wähle vor dem Aktivieren des Kontaktformulars 1 bis 20 unterschiedliche Empfänger."
+
+#: src/Contact/Settings.php:114
+msgid "Deleted user"
+msgstr "Gelöschter Benutzer"
+
+#: src/Contact/Submission.php:22
+msgid "Check the contact form fields and their lengths."
+msgstr "Prüfe die Felder des Kontaktformulars und ihre Längen."
+
+#: src/Contact/Submission.php:26
+msgid "The contact submission is invalid."
+msgstr "Die Kontaktübermittlung ist ungültig."
+
+#: src/Contact/Submission.php:32
+msgid "Enter a name, valid email address and message."
+msgstr "Gib einen Namen, eine gültige E-Mail-Adresse und eine Nachricht ein."
+
+#: src/Forms/Api.php:47
+msgid "Invalid recipient search."
+msgstr "Ungültige Empfängersuche."
+
+#: src/Forms/Api.php:61
+#: src/Forms/Forms.php:203
+msgid "The form request is too large."
+msgstr "Die Formularanfrage ist zu gross."
+
+#: src/Forms/Api.php:69
+#: src/Forms/Api.php:71
+msgid "Invalid forms pagination or ID."
+msgstr "Ungültige Formularseitenzahl oder Kennung."
+
+#: src/Forms/Block.php:39
+msgid "This form is currently unavailable."
+msgstr "Dieses Formular ist derzeit nicht verfügbar."
+
+#: src/Forms/Block.php:41
+msgid "Create a form in JS Tools, then select it in this block."
+msgstr "Erstelle ein Formular in JS Tools und wähle es danach in diesem Block aus."
+
+#: src/Forms/Block.php:47
+msgid "Submit form"
+msgstr "Formular senden"
+
+#: src/Forms/Block.php:48
+msgid "Submitting…"
+msgstr "Formular wird gesendet…"
+
+#: src/Forms/Block.php:50
+msgid "Your submission has been received."
+msgstr "Deine Übermittlung ist eingegangen."
+
+#: src/Forms/Block.php:51
+msgid "We could not confirm receipt. Your answers are kept on this page. Choose Check submission to retry the same submission safely."
+msgstr "Der Eingang konnte nicht bestätigt werden. Deine Antworten bleiben auf dieser Seite erhalten. Wähle „Übermittlung prüfen“, um dieselbe Übermittlung sicher erneut zu prüfen."
+
+#: src/Forms/Block.php:52
+msgid "The form changed or this submission could not be verified. Copy your answers and reload the page before trying again."
+msgstr "Das Formular wurde geändert oder die Übermittlung konnte nicht bestätigt werden. Kopiere deine Antworten und lade die Seite vor einem erneuten Versuch neu."
+
+#: src/Forms/Block.php:53
+msgid "Check your answers and try again."
+msgstr "Prüfe deine Antworten und versuche es erneut."
+
+#: src/Forms/Block.php:54
+msgid "This answer is too long. Please shorten it."
+msgstr "Diese Antwort ist zu lang. Bitte kürze sie."
+
+#: src/Forms/Block.php:55
+msgid "Open this website over HTTPS to submit securely."
+msgstr "Öffne diese Website über HTTPS, um das Formular sicher zu übermitteln."
+
+#: src/Forms/Block.php:72
+msgid "Choose an option"
+msgstr "Option auswählen"
+
+#: src/Forms/Block.php:86
+msgid "Your answers are stored and shared through the notifications configured for this form. Please do not include sensitive information."
+msgstr "Deine Antworten werden gespeichert und über die für dieses Formular eingerichteten Benachrichtigungen geteilt. Bitte sende keine sensiblen Informationen."
+
+#: src/Forms/Definition.php:13
+msgid "A safe positive integer is required."
+msgstr "Eine sicher darstellbare positive ganze Zahl ist erforderlich."
+
+#: src/Forms/Definition.php:20
+msgid "Choose a stable ASCII field or output ID."
+msgstr "Wähle eine beständige ASCII-Kennung für das Feld oder die Ausgabe."
+
+#: src/Forms/Definition.php:28
+msgid "Unknown form properties are not allowed."
+msgstr "Unbekannte Formulareigenschaften sind nicht erlaubt."
+
+#: src/Forms/Definition.php:34
+msgid "Use bounded plain text for titles, labels and options."
+msgstr "Verwende begrenzten reinen Text für Titel, Beschriftungen und Optionen."
+
+#: src/Forms/Definition.php:44
+msgid "A form needs an enabled flag, up to 20 fields and up to 5 outputs."
+msgstr "Ein Formular benötigt einen Aktivierungsstatus, höchstens 20 Felder und höchstens 5 Ausgaben."
+
+#: src/Forms/Definition.php:50
+msgid "Invalid field definition."
+msgstr "Ungültige Felddefinition."
+
+#: src/Forms/Definition.php:56
+msgid "Use unique IDs, supported types and boolean required flags."
+msgstr "Verwende eindeutige Kennungen, unterstützte Typen und boolesche Pflichtfeldangaben."
+
+#: src/Forms/Definition.php:63
+msgid "Select fields need between 1 and 30 unique options."
+msgstr "Auswahlfelder benötigen 1 bis 30 unterschiedliche Optionen."
+
+#: src/Forms/Definition.php:67
+msgid "Select options must be unique."
+msgstr "Auswahloptionen dürfen nicht doppelt vorkommen."
+
+#: src/Forms/Definition.php:71
+msgid "Only select fields have options."
+msgstr "Nur Auswahlfelder besitzen Optionen."
+
+#: src/Forms/Definition.php:79
+msgid "Invalid output definition."
+msgstr "Ungültige Ausgabedefinition."
+
+#: src/Forms/Definition.php:84
+msgid "Choose a supported output with a unique ID."
+msgstr "Wähle eine unterstützte Ausgabe mit eindeutiger Kennung."
+
+#: src/Forms/Forms.php:79
+msgid "Form not found."
+msgstr "Formular nicht gefunden."
+
+#: src/Forms/Forms.php:100
+msgid "Invalid forms pagination."
+msgstr "Ungültige Formularseitenzahl."
+
+#: src/Forms/Forms.php:120
+msgid "New forms do not have a revision yet."
+msgstr "Neue Formulare besitzen noch keine Revision."
+
+#: src/Forms/Forms.php:143
+msgid "The form revision is exhausted."
+msgstr "Die maximale Formularrevision wurde erreicht."
+
+#: src/Forms/Forms.php:202
+#: src/Forms/Submission.php:17
+msgid "The form submission is invalid."
+msgstr "Die Formularübermittlung ist ungültig."
+
+#: src/Forms/Forms.php:230
+msgid "The form is currently unavailable."
+msgstr "Das Formular ist derzeit nicht verfügbar."
+
+#: src/Forms/Notification.php:24
+msgid "Notifications require channels and between 1 and 20 current team recipients."
+msgstr "Benachrichtigungen benötigen Kanäle und 1 bis 20 aktuelle Teamempfänger."
+
+#: src/Forms/Notification.php:27
+msgid "Choose email or PWA notification channels."
+msgstr "Wähle E-Mail oder PWA als Benachrichtigungskanal."
+
+#: src/Forms/Notification.php:31
+msgid "Choose current team members as notification recipients."
+msgstr "Wähle aktuelle Teammitglieder als Benachrichtigungsempfänger."
+
+#: src/Forms/Notification.php:34
+msgid "Channels and recipients must be unique."
+msgstr "Kanäle und Empfänger dürfen nicht doppelt vorkommen."
+
+#: src/Forms/Submission.php:28
+msgid "Unknown answer fields are not allowed."
+msgstr "Unbekannte Antwortfelder sind nicht erlaubt."
+
+#: src/Forms/Submission.php:36
+#: src/Forms/Submission.php:55
+#: src/Forms/Submission.php:62
+msgid "Complete every required field."
+msgstr "Fülle alle Pflichtfelder aus."
+
+#: src/Forms/Submission.php:42
+msgid "Check the required checkboxes."
+msgstr "Bestätige die erforderlichen Kontrollkästchen."
+
+#: src/Forms/Submission.php:49
+msgid "Check answer types and lengths."
+msgstr "Prüfe die Typen und Längen deiner Antworten."
+
+#: src/Forms/Submission.php:67
+msgid "Enter a valid email address."
+msgstr "Gib eine gültige E-Mail-Adresse ein."
+
+#: src/Forms/Submission.php:73
+msgid "Enter a valid calendar date."
+msgstr "Gib ein gültiges Kalenderdatum ein."
+
+#: src/Forms/Submission.php:76
+msgid "Choose a configured option."
+msgstr "Wähle eine der vorgegebenen Optionen."
+
+#: src/Forms/Submission.php:86
+msgid "Enter a bounded decimal number."
+msgstr "Gib eine Dezimalzahl innerhalb der erlaubten Grenzen ein."
+
+#: src/Forms/Submission.php:92
+msgid "The number is outside the supported range."
+msgstr "Die Zahl liegt ausserhalb des unterstützten Bereichs."
+
+#: src/Notifications/Api.php:18
+#: src/Notifications/Api.php:147
+msgid "Current team membership is required."
+msgstr "Eine aktuelle Teammitgliedschaft ist erforderlich."
+
+#: src/Notifications/Api.php:55
+msgid "A browser push subscription is required."
+msgstr "Ein Push-Abonnement des Browsers ist erforderlich."
+
+#: src/Notifications/Api.php:72
+msgid "This device subscription belongs to another account."
+msgstr "Dieses Geräteabonnement gehört zu einem anderen Benutzerkonto."
+
+#: src/Notifications/Api.php:85
+msgid "Remove a saved device before adding another (maximum 10)."
+msgstr "Entferne ein gespeichertes Gerät, bevor du ein weiteres hinzufügst (höchstens 10)."
+
+#: src/Notifications/Api.php:107
+msgid "Invalid subscription ID."
+msgstr "Ungültige Abonnementkennung."
+
+#: src/Notifications/Api.php:118
+msgid "Device subscription not found."
+msgstr "Geräteabonnement nicht gefunden."
+
+#: src/Notifications/Api.php:155
+msgid "Push subscriptions are temporarily unavailable."
+msgstr "Push-Abonnements sind vorübergehend nicht verfügbar."
+
+#: src/Notifications/Delivery.php:134
+msgid "New form submission"
+msgstr "Neue Formularübermittlung"
+
+#: src/Notifications/Delivery.php:157
+msgid "There is a new message in your inbox."
+msgstr "In deinem Posteingang liegt eine neue Nachricht vor."
+
+#: src/Notifications/Endpoint.php:13
+msgid "Invalid browser push endpoint."
+msgstr "Ungültiger Browser-Push-Endpunkt."
+
+#: src/Notifications/Endpoint.php:18
+msgid "Unsupported browser push provider."
+msgstr "Dieser Browser-Push-Anbieter wird nicht unterstützt."
+
+#: src/Notifications/Endpoint.php:44
+msgid "Unsafe browser push provider address."
+msgstr "Unsichere Adresse des Browser-Push-Anbieters."
+
+#: src/Notifications/Endpoint.php:57
+#: src/Notifications/Endpoint.php:61
+#: src/Notifications/Endpoint.php:69
+msgid "Invalid browser push keys."
+msgstr "Ungültige Browser-Push-Schlüssel."
+
+#: src/Notifications/Endpoint.php:76
+msgid "Invalid browser push public key."
+msgstr "Ungültiger öffentlicher Browser-Push-Schlüssel."
+
+#: src/Plugin.php:46
+msgid "JS Tools team storage is unavailable. Database schema verification or its upgrade lock failed; team reads and writes are disabled. Check database permissions and retry."
+msgstr "Der Teamspeicher von JS Tools ist nicht verfügbar. Die Prüfung des Datenbankschemas oder dessen Aktualisierungssperre ist fehlgeschlagen. Teamdaten können nicht gelesen oder gespeichert werden. Prüfe die Datenbankberechtigungen und versuche es erneut."
+
+#: src/Plugin.php:55
 msgid "Activate JS Tools separately for each site, not network-wide."
-msgstr ""
-"Aktiviere JS Tools für jede Website einzeln, nicht für das gesamte Netzwerk."
+msgstr "Aktiviere JS Tools für jede Website einzeln, nicht für das gesamte Netzwerk."
 
-#: src/Plugin.php:44
-msgid ""
-"JS Tools schema installation failed. No schema version was advanced. Check "
-"database permissions and reactivate the plugin."
-msgstr ""
-"Die Installation des JS-Tools-Datenbankschemas ist fehlgeschlagen. Die "
-"Schemaversion wurde nicht erhöht. Prüfe die Datenbankberechtigungen und "
-"aktiviere das Plugin erneut."
+#: src/Plugin.php:59
+msgid "JS Tools schema installation failed. No schema version was advanced. Check database permissions and reactivate the plugin."
+msgstr "Die Installation des JS-Tools-Datenbankschemas ist fehlgeschlagen. Die Schemaversion wurde nicht erhöht. Prüfe die Datenbankberechtigungen und aktiviere das Plugin erneut."
+
+#: src/Plugin.php:62
+msgid "Contact storage could not be installed. Check database permissions and reactivate the plugin."
+msgstr "Der Nachrichtenspeicher konnte nicht installiert werden. Prüfe die Datenbankberechtigungen und aktiviere das Plugin erneut."
 
 #: src/RestApi.php:50
 msgid "Sign in again to use JS Tools."
@@ -110,37 +490,34 @@ msgstr "Melde dich erneut an, um JS Tools zu verwenden."
 msgid "You do not have permission to access this resource."
 msgstr "Du hast keine Berechtigung, auf diese Daten zuzugreifen."
 
-#: src/RestApi.php:102 src/RestApi.php:120
+#: src/RestApi.php:102
+#: src/RestApi.php:120
 msgid "No profile exists for this team member."
 msgstr "Für dieses Teammitglied ist kein Profil vorhanden."
 
-#: src/RestApi.php:107 src/RestApi.php:141 src/RestApi.php:172
+#: src/RestApi.php:107
+#: src/RestApi.php:141
+#: src/RestApi.php:172
 #: src/RestApi.php:204
 msgid "This account is no longer a team member."
 msgstr "Dieses Benutzerkonto ist kein Teammitglied mehr."
 
 #: src/RestApi.php:117
-msgid ""
-"You may only change other team members with the required team permission."
-msgstr ""
-"Du darfst nur mit der erforderlichen Teamberechtigung andere Teammitglieder "
-"bearbeiten."
+msgid "You may only change other team members with the required team permission."
+msgstr "Du darfst nur mit der erforderlichen Teamberechtigung andere Teammitglieder bearbeiten."
 
 #: src/RestApi.php:134
 msgid "displayName and bio must be strings."
 msgstr "displayName und bio müssen Zeichenketten sein."
 
-#: src/RestApi.php:168 src/RestApi.php:237
+#: src/RestApi.php:168
+#: src/RestApi.php:237
 msgid "A positive integer revision is required."
 msgstr "Eine positive ganze Zahl als Revisionsnummer ist erforderlich."
 
 #: src/RestApi.php:215
 msgid "page must be positive and perPage must be between 1 and 100."
 msgstr "page muss positiv sein und perPage muss zwischen 1 und 100 liegen."
-
-#: src/RestApi.php:229
-msgid "A JSON object is required."
-msgstr "Ein JSON-Objekt ist erforderlich."
 
 #: src/Team/CardColors.php:34
 msgid "Choose a card color from the current website palette."
@@ -151,32 +528,20 @@ msgid "pictureStyle must be circle or portrait."
 msgstr "pictureStyle muss circle oder portrait sein."
 
 #: src/Team/Profile.php:43
-msgid ""
-"cardColor must be empty or a color slug of at most 64 letters, numbers or "
-"hyphens."
-msgstr ""
-"cardColor muss leer oder ein Farbschlüssel mit höchstens 64 Buchstaben, "
-"Ziffern oder Bindestrichen sein."
+msgid "cardColor must be empty or a color slug of at most 64 letters, numbers or hyphens."
+msgstr "cardColor muss leer oder ein Farbschlüssel mit höchstens 64 Buchstaben, Ziffern oder Bindestrichen sein."
 
 #: src/Team/Profile.php:51
-msgid ""
-"Use valid Unicode text: display name allows at most 100 characters, and "
-"biography at most 500 characters."
-msgstr ""
-"Verwende gültigen Unicode-Text: Der Anzeigename erlaubt höchstens 100 "
-"Zeichen, die Beschreibung höchstens 500 Zeichen."
+msgid "Use valid Unicode text: display name allows at most 100 characters, and biography at most 500 characters."
+msgstr "Verwende gültigen Unicode-Text: Der Anzeigename erlaubt höchstens 100 Zeichen, die Beschreibung höchstens 500 Zeichen."
 
 #: src/Team/Profile.php:55
 msgid "A display name is required."
 msgstr "Ein Anzeigename ist erforderlich."
 
 #: src/Team/Profile.php:69
-msgid ""
-"This profile changed. Reload the current profile before saving or approving "
-"it."
-msgstr ""
-"Dieses Profil wurde geändert. Lade den aktuellen Stand, bevor du es "
-"speicherst oder freigibst."
+msgid "This profile changed. Reload the current profile before saving or approving it."
+msgstr "Dieses Profil wurde geändert. Lade den aktuellen Stand, bevor du es speicherst oder freigibst."
 
 #: src/Team/ProfilePictures.php:11
 msgid "Choose a JPEG, PNG or WebP profile picture."
@@ -190,12 +555,15 @@ msgstr "Verwende ein JPEG-, PNG- oder WebP-Bild unter 5 MB und 20 Megapixeln."
 msgid "This image could not be read. Choose another picture."
 msgstr "Dieses Bild konnte nicht gelesen werden. Wähle ein anderes Bild."
 
-#: src/Team/ProfilePictures.php:29 src/Team/ProfilePictures.php:34
+#: src/Team/ProfilePictures.php:29
+#: src/Team/ProfilePictures.php:34
 msgid "The profile picture could not be resized."
 msgstr "Die Größe des Profilbilds konnte nicht angepasst werden."
 
-#: src/Team/ProfilePictures.php:38 src/Team/ProfilePictures.php:45
-#: src/Team/ProfilePictures.php:56 src/Team/ProfilePictures.php:59
+#: src/Team/ProfilePictures.php:38
+#: src/Team/ProfilePictures.php:45
+#: src/Team/ProfilePictures.php:56
+#: src/Team/ProfilePictures.php:59
 #: src/Team/ProfilePictures.php:69
 msgid "The profile picture could not be stored."
 msgstr "Das Profilbild konnte nicht gespeichert werden."
@@ -205,12 +573,8 @@ msgid "Team profile picture"
 msgstr "Teamprofilbild"
 
 #: src/Team/Profiles.php:14
-msgid ""
-"Team storage is unavailable. Ask an administrator to check the JS Tools "
-"database schema."
-msgstr ""
-"Der Teamspeicher ist nicht verfügbar. Bitte eine Administratorin oder einen "
-"Administrator, das Datenbankschema von JS Tools zu prüfen."
+msgid "Team storage is unavailable. Ask an administrator to check the JS Tools database schema."
+msgstr "Der Teamspeicher ist nicht verfügbar. Bitte eine Administratorin oder einen Administrator, das Datenbankschema von JS Tools zu prüfen."
 
 #: src/Team/Profiles.php:35
 msgid "Team member"
@@ -220,16 +584,17 @@ msgstr "Teammitglied"
 msgid "Could not create the team profile."
 msgstr "Das Teamprofil konnte nicht erstellt werden."
 
-#: src/Team/Profiles.php:52 src/Team/Profiles.php:94
+#: src/Team/Profiles.php:52
+#: src/Team/Profiles.php:94
 msgid "Could not save the team profile."
 msgstr "Das Teamprofil konnte nicht gespeichert werden."
 
-#: src/Team/Profiles.php:55 src/Team/Profiles.php:59 src/Team/Profiles.php:82
+#: src/Team/Profiles.php:55
+#: src/Team/Profiles.php:59
+#: src/Team/Profiles.php:82
 #: src/Team/Profiles.php:97
 msgid "This profile changed. Reload before saving or approving it."
-msgstr ""
-"Dieses Profil wurde geändert. Lade es erneut, bevor du es speicherst oder "
-"freigibst."
+msgstr "Dieses Profil wurde geändert. Lade es erneut, bevor du es speicherst oder freigibst."
 
 #: src/Team/Profiles.php:70
 msgid "Could not read the team profile."
@@ -261,37 +626,60 @@ msgstr "Schnupperleiter"
 
 #: src/Team/TeamBlock.php:31
 msgid "Team storage is unavailable. Check the JS Tools admin notice."
-msgstr ""
-"Der Teamspeicher ist nicht verfügbar. Beachte den Hinweis in der JS-Tools-"
-"Administration."
+msgstr "Der Teamspeicher ist nicht verfügbar. Beachte den Hinweis in der JS-Tools-Administration."
 
 #: src/Team/TeamBlock.php:36
 msgid "Our team"
 msgstr "Unser Team"
 
 #: src/Workspace.php:40
-msgid ""
-"JS Tools workspace is disabled because a WordPress page already uses its "
-"path. Change the js_tools_workspace_path filter or rename that page."
-msgstr ""
-"Der JS-Tools-Arbeitsbereich ist deaktiviert, da bereits eine WordPress-Seite"
-" diesen Pfad verwendet. Passe den Filter js_tools_workspace_path an oder "
-"benenne die Seite um."
+msgid "JS Tools workspace is disabled because a WordPress page already uses its path. Change the js_tools_workspace_path filter or rename that page."
+msgstr "Der JS-Tools-Arbeitsbereich ist deaktiviert, da bereits eine WordPress-Seite diesen Pfad verwendet. Passe den Filter js_tools_workspace_path an oder benenne die Seite um."
 
-#: src/Workspace.php:63 src/Workspace.php:101
+#: src/Workspace.php:63
+#: src/Workspace.php:101
 msgid "Workspace access denied."
 msgstr "Zugriff auf den Arbeitsbereich verweigert."
+
+#: src/Workspace.php:164
+msgid "There is a new notification in your private inbox."
+msgstr "In deinem privaten Posteingang liegt eine neue Benachrichtigung vor."
+
+#: assets/contact-form/editor.js:5
+msgid "JS Tools form"
+msgstr "JS-Tools-Formular"
+
+#: assets/contact-form/editor.js:8
+msgid "Display a versioned form with configured notification outputs."
+msgstr "Ein versioniertes Formular mit festgelegten Benachrichtigungsausgaben anzeigen."
+
+#: assets/contact-form/editor.js:22
+msgid "Form"
+msgstr "Formular"
+
+#: assets/contact-form/editor.js:23
+msgid "Select a form"
+msgstr "Formular auswählen"
+
+#: assets/contact-form/editor.js:24
+msgid "Form ID"
+msgstr "Formular-ID"
+
+#: assets/contact-form/editor.js:24
+msgid "Use the ID shown in JS Tools to select a form outside this list."
+msgstr "Verwende die in JS Tools angezeigte Kennung, um ein Formular ausserhalb dieser Liste auszuwählen."
+
+#: assets/contact-form/editor.js:25
+msgid "Edit fields and notification outputs in JS Tools → Forms. This is a preview; submissions can only be sent on the public website."
+msgstr "Felder und Benachrichtigungsausgaben unter JS Tools → Formulare bearbeiten. Dies ist eine Vorschau; Übermittlungen sind nur auf der öffentlichen Website möglich."
 
 #: assets/team-block.js:5
 msgid "Team"
 msgstr "Team"
 
 #: assets/team-block.js:8
-msgid ""
-"Approved public team profiles. Manage profiles and approvals in JS Tools."
-msgstr ""
-"Freigegebene öffentliche Teamprofile. Verwalte Profile und Freigaben in JS "
-"Tools."
+msgid "Approved public team profiles. Manage profiles and approvals in JS Tools."
+msgstr "Freigegebene öffentliche Teamprofile. Verwalte Profile und Freigaben in JS Tools."
 
 #: assets/block.json
 msgctxt "block title"
@@ -302,3 +690,13 @@ msgstr "Team"
 msgctxt "block description"
 msgid "Approved public team profiles."
 msgstr "Freigegebene öffentliche Teamprofile."
+
+#: assets/contact-form/block.json
+msgctxt "block title"
+msgid "JS Tools form"
+msgstr "JS-Tools-Formular"
+
+#: assets/contact-form/block.json
+msgctxt "block description"
+msgid "Display a versioned form with configured notification outputs."
+msgstr "Ein versioniertes Formular mit festgelegten Benachrichtigungsausgaben anzeigen."

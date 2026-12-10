@@ -1,0 +1,13 @@
+.js-tools-contact { min-width: 0; }
+.js-tools-contact .js-tools-contact__fields { display: grid; gap: 1.25rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.js-tools-contact .js-tools-contact__fields label { display: block; margin-bottom: .5rem; font-weight: 600; }
+.js-tools-contact .js-tools-contact__fields :where(input, textarea, select) { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; min-height: 3rem; font: inherit; }
+.js-tools-contact .js-tools-contact__fields .js-tools-contact__checkbox { display: flex; gap: .65rem; align-items: center; min-height: 3rem; }
+.js-tools-contact .js-tools-contact__checkbox input { width: auto; min-height: 0; flex: none; }
+.js-tools-contact .js-tools-contact__fields legend { margin-bottom: 1.25rem; font-weight: 600; }
+.js-tools-contact .js-tools-contact__fields textarea { min-height: 10rem; resize: vertical; }
+.js-tools-contact .js-tools-contact__legend { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.js-tools-contact .js-tools-contact__trap, .js-tools-contact [hidden] { display: none; }
+.js-tools-contact .js-tools-contact__help { font-size: .875em; margin: 1rem 0; }
+.js-tools-contact .js-tools-contact__feedback { padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; overflow-wrap: anywhere; }
+.js-tools-contact button:disabled { cursor: not-allowed; opacity: .6; }

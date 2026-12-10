@@ -1,0 +1,47 @@
+/* Module layout only; shared controls keep the workspace's existing jt styles. */
+.js-tools-app .jt-inbox-list { padding: 0; overflow: hidden; }
+.js-tools-app .jt-inbox-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 22px 26px; }
+.js-tools-app .jt-inbox-toolbar > .jt-field { margin: 0; min-width: 180px; }
+.js-tools-app .jt-inbox-padding { padding: 0 26px; }
+.js-tools-app .jt-inbox-rows { list-style: none; }
+.js-tools-app .jt-inbox-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 26px; border-top: 1px solid var(--jt-border); color: var(--jt-ink); }
+.js-tools-app .jt-inbox-row:hover { background: var(--jt-page); color: var(--jt-ink); }
+.js-tools-app .jt-inbox-row--unread { border-left: 3px solid var(--jt-brand); padding-left: 23px; background: var(--jt-cloud); }
+.js-tools-app .jt-inbox-summary { min-width: 0; }
+.js-tools-app .jt-inbox-summary > strong { display: block; overflow-wrap: anywhere; }
+.js-tools-app .jt-inbox-preview { display: block; max-width: 65ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--jt-muted); font-size: 14px; margin-top: 4px; }
+.js-tools-app .jt-inbox-meta { display: grid; flex-shrink: 0; gap: 4px; font-size: 12px; text-align: right; color: var(--jt-muted); }
+.js-tools-app .jt-inbox-detail { max-width: 900px; }
+.js-tools-app .jt-inbox-detail-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; overflow-wrap: anywhere; }
+.js-tools-app .jt-inbox-detail-header > div { min-width: 0; }
+.js-tools-app .jt-inbox-body { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 75ch; margin: 28px 0 32px; }
+.js-tools-app .jt-contact-layout { display: grid; gap: 22px; max-width: 920px; }
+.js-tools-app .jt-contact-section > p { margin: 10px 0 18px; }
+.js-tools-app .jt-contact-section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.js-tools-app .jt-contact-section-heading > span { font-size: 13px; }
+.js-tools-app .jt-contact-choice { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 0; cursor: pointer; overflow-wrap: anywhere; }
+.js-tools-app .jt-contact-choice > input { flex: 0 0 auto; }
+.js-tools-app .jt-contact-choice > span { min-width: 0; }
+.js-tools-app .jt-contact-selected { margin: 20px 0 24px; padding: 18px; background: var(--jt-page); border: 1px solid var(--jt-border); border-radius: 8px; }
+.js-tools-app .jt-contact-selected > h3 { margin-bottom: 8px; }
+.js-tools-app .jt-contact-people { list-style: none; }
+.js-tools-app .jt-contact-people > li + li { border-top: 1px solid var(--jt-border); }
+.js-tools-app .jt-contact-person { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.js-tools-app .jt-contact-person > div { min-width: 0; overflow-wrap: anywhere; }
+.js-tools-app .jt-contact-search { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.js-tools-app .jt-contact-search > .jt-field { flex: 1 1 220px; margin: 0; }
+.js-tools-app .jt-contact-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 18px; margin-top: 12px; border-top: 1px solid var(--jt-border); font-size: 13px; }
+.js-tools-app .jt-contact-pagination > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.js-tools-app .jt-contact-empty { padding: 22px 0; color: var(--jt-muted); }
+.js-tools-app .jt-contact-validation { margin-top: 18px; color: var(--jt-danger); }
+.js-tools-app .jt-contact-actions { padding-bottom: 4px; }
+@media (max-width: 600px) {
+	.js-tools-app .jt-inbox-row { align-items: flex-start; flex-direction: column; gap: 10px; padding: 16px 18px; }
+	.js-tools-app .jt-inbox-row--unread { padding-left: 15px; }
+	.js-tools-app .jt-inbox-summary { width: 100%; }
+	.js-tools-app .jt-inbox-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; width: 100%; text-align: left; }
+	.js-tools-app .jt-inbox-toolbar { padding: 18px; }
+	.js-tools-app .jt-inbox-toolbar > .jt-field { width: 100%; }
+	.js-tools-app .jt-contact-person { align-items: flex-start; flex-wrap: wrap; }
+	.js-tools-app .jt-contact-selected { padding: 14px; }
+}

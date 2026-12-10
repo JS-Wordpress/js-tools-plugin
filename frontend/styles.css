@@ -161,7 +161,7 @@
 .js-tools-app .jt-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .js-tools-app .jt-field { margin-bottom: 24px; }
 .js-tools-app .jt-field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--jt-ink); }
-.js-tools-app .jt-field :where(input, textarea) { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 46px; margin: 0; padding: 11px 12px; color: var(--jt-ink); background: var(--jt-surface); border: 1px solid var(--jt-input-border); border-radius: 7px; box-shadow: none; line-height: 1.5; }
+.js-tools-app .jt-field :where(input, textarea, select) { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 46px; margin: 0; padding: 11px 12px; color: var(--jt-ink); background: var(--jt-surface); border: 1px solid var(--jt-input-border); border-radius: 7px; box-shadow: none; line-height: 1.5; }
 .js-tools-app .jt-field textarea { resize: vertical; min-height: 138px; }
 .js-tools-app .jt-fieldset:disabled :where(input, textarea, select) { background: var(--jt-page); color: var(--jt-muted); }
 .js-tools-app .jt-field .jt-help { color: var(--jt-muted); font-size: 12px; margin-top: 7px; }
@@ -198,7 +198,7 @@
 	.js-tools-app .jt-shell { display: flex; flex-direction: column; }
 	.js-tools-app .jt-sidebar, .js-tools-app .jt-shell--admin .jt-sidebar { position: static; width: 100%; min-height: 0; padding: 20px 20px 12px; border-right: 0; border-bottom: 1px solid var(--jt-border); }
 	.js-tools-app .jt-brand { padding: 0 0 20px; }
-	.js-tools-app .jt-navigation { flex-direction: row; gap: 6px; }
+	.js-tools-app .jt-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 	.js-tools-app .jt-navigation .jt-nav-link { flex: 1 1 0; justify-content: center; padding: 10px 7px; gap: 7px; font-size: 13px; }
 	.js-tools-app .jt-sidebar-footer { display: none; }
 	.js-tools-app .jt-topbar { padding: 14px 24px; min-height: 56px; font-size: 12px; }
@@ -218,7 +218,7 @@
 	.js-tools-app .jt-team-table .jt-row-action { margin-left: auto; }
 	.js-tools-app .jt-team-header, .js-tools-app .jt-pagination { padding-inline: 24px; }
 	.js-tools-app .jt-profile-layout { gap: 16px; }
-	.js-tools-app .jt-field :where(input, textarea) { font-size: 16px; }
+	.js-tools-app .jt-field :where(input, textarea, select) { font-size: 16px; }
 }
 @media (max-width: 390px) {
 	.js-tools-app .jt-sidebar { padding-inline: 12px; }

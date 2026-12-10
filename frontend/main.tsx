@@ -7,6 +7,8 @@ import { Api, readBootstrap } from './api';
 import { createI18n, I18nProvider } from './i18n';
 import type { Translate } from './i18n';
 import './styles.css';
+import './contact.css';
+import './forms.css';
 
 class AppBoundary extends Component<{ children: ReactNode; t: Translate }, { failed: boolean }> {
 	state = { failed: false };

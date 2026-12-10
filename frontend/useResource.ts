@@ -3,7 +3,7 @@ import { Api, errorMessage } from './api';
 import { useI18n } from './i18n';
 
 /** One cancellable server read; reloading never retries a write. */
-export function useResource<T>(api: Api, path: string, page?: number) {
+export function useResource<T>(api: Api, path: string, page?: number, query?: Record<string, string>) {
 	const { t } = useI18n();
 	const controller = useRef<AbortController | null>(null);
 	const [data, setData] = useState<T | null>(null);
@@ -18,7 +18,7 @@ export function useResource<T>(api: Api, path: string, page?: number) {
 		try {
 			const result = await api.request<T>(path, {
 				signal: request.signal,
-				query: page === undefined ? undefined : { page: String(page) },
+				query: { ...query, ...(page === undefined ? {} : { page: String(page) }) },
 			});
 			if (!request.signal.aborted) setData(result);
 			return result;
@@ -28,7 +28,7 @@ export function useResource<T>(api: Api, path: string, page?: number) {
 		} finally {
 			if (!request.signal.aborted) setLoading(false);
 		}
-	}, [api, path, page, t]);
+	}, [api, path, page, query, t]);
 	useEffect(() => {
 		void reload().catch(() => {});
 		return () => controller.current?.abort();

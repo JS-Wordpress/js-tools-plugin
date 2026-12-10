@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "js-tools/contact-form",
+	"title": "JS Tools form",
+	"category": "widgets",
+	"icon": "email-alt",
+	"description": "Display a versioned form with configured notification outputs.",
+	"attributes": {"formId": {"type": "integer", "default": 0}},
+	"textdomain": "js-tools",
+	"editorScript": "js-tools-contact-editor",
+	"viewScript": "js-tools-contact-view",
+	"style": "js-tools-contact",
+	"supports": {"html": false, "align": ["wide", "full"], "spacing": {"margin": true, "padding": true}}
+}

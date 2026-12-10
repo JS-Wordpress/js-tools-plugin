@@ -152,12 +152,19 @@ final class Workspace {
 	}
 
 	private function worker(): never {
+		if (is_user_logged_in()) {
+			switch_to_user_locale(get_current_user_id());
+		}
 		nocache_headers();
 		status_header(200);
 		header('Content-Type: text/javascript; charset=UTF-8');
 		header('X-Content-Type-Options: nosniff');
-		// Network only: no private HTML, API responses, or user data enters CacheStorage.
-		echo "self.addEventListener('install',function(){self.skipWaiting();});\nself.addEventListener('activate',function(event){event.waitUntil(self.clients.claim());});\nself.addEventListener('fetch',function(event){event.respondWith(fetch(event.request));});\n";
+		echo 'self.jsToolsNotification=' . wp_json_encode([
+			'title' => __('JS Tools', 'js-tools'),
+			'body' => __('There is a new notification in your private inbox.', 'js-tools'),
+			'url' => $this->basePath() . 'inbox',
+		], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ";\n";
+		readfile(JS_TOOLS_PATH . 'assets/workspace-worker.js');
 		exit;
 	}
 }
