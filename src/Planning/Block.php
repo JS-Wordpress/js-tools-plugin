@@ -27,7 +27,7 @@ final class Block {
 		// Page caches must not retain events after publication/visibility is revoked.
 		if (!defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); }
 		if (!headers_sent()) { nocache_headers(); }
-		$wrapper = '<section ' . get_block_wrapper_attributes(['class' => 'js-tools-agenda'] + self::cardStyle($attributes['cardColor'] ?? '')) . '>';
+		$wrapper = '<section ' . get_block_wrapper_attributes(['class' => 'js-tools-agenda'] + self::colorStyle($attributes)) . '>';
 		try {
 			$calendarId = $this->attribute($attributes, 'calendarId', 0, 0, PHP_INT_MAX);
 			$semesterId = $this->attribute($attributes, 'semesterId', 0, 0, PHP_INT_MAX);
@@ -70,9 +70,22 @@ final class Block {
 		}
 	}
 
-	/** Only plain hex colours reach the style attribute; anything else falls back to the theme-derived tint. @return array{style?:string} */
-	private static function cardStyle(mixed $color): array {
-		return is_string($color) && preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD', $color) === 1 ? ['style' => '--js-tools-agenda-card:' . strtolower($color)] : [];
+	/**
+	 * Optional card colours as custom properties. Only plain hex colours reach the style attribute;
+	 * anything else falls back to the colours derived from the theme's text colour.
+	 *
+	 * @param array<string,mixed> $attributes
+	 * @return array{style?:string}
+	 */
+	private static function colorStyle(array $attributes): array {
+		$properties = [];
+		foreach (['cardColor' => 'card', 'cardTextColor' => 'card-text', 'cardMutedColor' => 'card-muted', 'badgeColor' => 'badge'] as $attribute => $name) {
+			$color = $attributes[$attribute] ?? '';
+			if (is_string($color) && preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD', $color) === 1) {
+				$properties[] = '--js-tools-agenda-' . $name . ':' . strtolower($color);
+			}
+		}
+		return $properties === [] ? [] : ['style' => implode(';', $properties)];
 	}
 
 	/** @param array<string,mixed> $attributes */

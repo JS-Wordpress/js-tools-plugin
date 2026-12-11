@@ -8,7 +8,7 @@
 		title: __('Agenda', 'js-tools'),
 		category: 'widgets',
 		icon: 'calendar-alt',
-		attributes: {calendarId: {type: 'integer', default: 0}, semesterId: {type: 'integer', default: 0}, limit: {type: 'integer', default: 20}, cardColor: {type: 'string', default: ''}},
+		attributes: {calendarId: {type: 'integer', default: 0}, semesterId: {type: 'integer', default: 0}, limit: {type: 'integer', default: 20}, cardColor: {type: 'string', default: ''}, cardTextColor: {type: 'string', default: ''}, cardMutedColor: {type: 'string', default: ''}, badgeColor: {type: 'string', default: ''}},
 		supports: {html: false, align: ['wide', 'full'], color: {text: true, background: true, link: true}, spacing: {margin: true, padding: true, blockGap: true}, typography: {fontSize: true, lineHeight: true}},
 		edit: function (props) {
 			var state = wp.element.useState({calendars: [], loading: true, error: false});
@@ -45,11 +45,19 @@
 						}}),
 						el('p', null, __('Only public calendars and published or cancelled events appear here.', 'js-tools'))
 					),
-					el(wp.blockEditor.PanelColorSettings, {title: __('Card color', 'js-tools'), initialOpen: false, disableCustomGradients: true, colorSettings: [{
-						label: __('Card background', 'js-tools'),
-						value: props.attributes.cardColor || undefined,
-						onChange: function (value) { props.setAttributes({cardColor: typeof value === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? value : ''}); }
-					}]})
+					el(wp.blockEditor.PanelColorSettings, {title: __('Card colors', 'js-tools'), initialOpen: false, disableCustomGradients: true, colorSettings: [
+						['cardColor', __('Card background', 'js-tools')],
+						['cardTextColor', __('Text', 'js-tools')],
+						['cardMutedColor', __('Secondary text', 'js-tools')],
+						['badgeColor', __('Date badge background', 'js-tools')]
+					].map(function (setting) {
+						return {label: setting[1], value: props.attributes[setting[0]] || undefined, onChange: function (value) {
+							var update = {};
+							// Only plain hex colours are stored; clearing restores the theme-derived colour.
+							update[setting[0]] = typeof value === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? value : '';
+							props.setAttributes(update);
+						}};
+					})})
 				),
 				el(ServerSideRender, {block: 'js-tools/agenda', attributes: props.attributes})
 			);

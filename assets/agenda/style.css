@@ -60,6 +60,8 @@
 	border: 1px solid var(--js-tools-agenda-line);
 	border-radius: 14px;
 	background: var(--js-tools-agenda-card, var(--js-tools-agenda-tint));
+	color: var(--js-tools-agenda-card-text, inherit);
+	--js-tools-agenda-muted: var(--js-tools-agenda-card-muted, color-mix(in srgb, currentColor 70%, transparent));
 }
 .js-tools-agenda .js-tools-agenda__date {
 	display: flex;
@@ -69,7 +71,7 @@
 	min-inline-size: 4rem;
 	padding: .5rem .375rem;
 	border-radius: 10px;
-	background: var(--js-tools-agenda-accent);
+	background: var(--js-tools-agenda-badge, var(--js-tools-agenda-accent));
 	line-height: 1.15;
 	text-align: center;
 }

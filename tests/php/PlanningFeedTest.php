@@ -198,6 +198,8 @@ final class PlanningFeedTest extends TestCase {
 		$block = new Block($this->planning);
 		self::assertStringContainsString('style="padding:2rem;--js-tools-agenda-card:#1e40af"', $block->render(['cardColor' => '#1E40AF']));
 		self::assertStringContainsString('--js-tools-agenda-card:#fed', $block->render(['cardColor' => '#fed']));
+		self::assertStringContainsString('style="padding:2rem;--js-tools-agenda-card:#ffffff;--js-tools-agenda-card-text:#111111;--js-tools-agenda-card-muted:#555555;--js-tools-agenda-badge:#ffcc00"', $block->render(['cardColor' => '#ffffff', 'cardTextColor' => '#111111', 'cardMutedColor' => '#555555', 'badgeColor' => '#FFCC00']));
+		self::assertStringContainsString('style="padding:2rem;--js-tools-agenda-badge:#0a0"', $block->render(['cardTextColor' => 'red', 'badgeColor' => '#0a0']));
 		foreach (['red;background:url(x)', 'var(--x)', '#12345', 42, ''] as $value) {
 			$html = $block->render(['cardColor' => $value]);
 			self::assertStringContainsString('style="padding:2rem"', $html);

@@ -770,11 +770,11 @@ msgstr "%s abonnieren"
 msgid "The agenda is currently unavailable."
 msgstr "Die Agenda ist derzeit nicht verfügbar."
 
-#: src/Planning/Block.php:101
+#: src/Planning/Block.php:114
 msgid "Cancelled"
 msgstr "Abgesagt"
 
-#: src/Planning/Block.php:140
+#: src/Planning/Block.php:153
 msgid "All day"
 msgstr "Ganztägig"
 
@@ -1324,12 +1324,24 @@ msgid "Only public calendars and published or cancelled events appear here."
 msgstr "Hier erscheinen nur öffentliche Kalender und veröffentlichte oder abgesagte Termine."
 
 #: assets/agenda/editor.js:48
-msgid "Card color"
-msgstr "Kartenfarbe"
+msgid "Card colors"
+msgstr "Kartenfarben"
 
 #: assets/agenda/editor.js:49
 msgid "Card background"
 msgstr "Kartenhintergrund"
+
+#: assets/agenda/editor.js:50
+msgid "Text"
+msgstr "Text"
+
+#: assets/agenda/editor.js:51
+msgid "Secondary text"
+msgstr "Sekundärtext"
+
+#: assets/agenda/editor.js:52
+msgid "Date badge background"
+msgstr "Datumsfeld-Hintergrund"
 
 #: assets/contact-form/editor.js:5
 msgid "JS Tools form"

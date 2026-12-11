@@ -12,7 +12,10 @@
 		"calendarId": {"type": "integer", "default": 0},
 		"semesterId": {"type": "integer", "default": 0},
 		"limit": {"type": "integer", "default": 20},
-		"cardColor": {"type": "string", "default": ""}
+		"cardColor": {"type": "string", "default": ""},
+		"cardTextColor": {"type": "string", "default": ""},
+		"cardMutedColor": {"type": "string", "default": ""},
+		"badgeColor": {"type": "string", "default": ""}
 	},
 	"supports": {
 		"html": false,
